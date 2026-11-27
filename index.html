@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mearewright: AI engineering that stays within your bounds</title>
+<meta name="description" content="Mearewright is an AI data engineering platform that runs inside your own environment. Every change comes with proof, and a person decides what merges.">
+<meta name="theme-color" content="#13202A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Mearewright">
+<meta property="og:description" content="AI engineering that stays within your bounds.">
+<meta property="og:image" content="https://mearewright.com/og.png">
+<meta property="og:url" content="https://mearewright.com/">
+<style>
+@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --ink: #13202A;
+  --ink-2: #1A2B37;
+  --light: #E8EEF0;
+  --muted: #9FB0B8;
+  --stake: #3FBF9C;
+  --line-x: clamp(28px, 9vw, 132px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ink); color: var(--light); }
+body {
+  min-height: 100vh;
+  font-family: "Plex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+}
+/* The boundary: one green stake down the full height of the page. Everything sits on its inside. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; bottom: 0;
+  left: var(--line-x);
+  width: 3px;
+  background: var(--stake);
+  opacity: 0.85;
+}
+header, main, footer { padding-left: calc(var(--line-x) + clamp(24px, 4vw, 56px)); padding-right: clamp(24px, 6vw, 80px); }
+header { padding-top: clamp(28px, 5vh, 56px); }
+header img { height: 40px; width: auto; display: block; }
+main { align-self: center; padding-top: 8vh; padding-bottom: 8vh; max-width: 980px; }
+h1 {
+  font-weight: 600;
+  font-size: clamp(36px, 6.2vw, 76px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+  color: #fff;
+}
+.lede { margin-top: 32px; max-width: 56ch; font-size: clamp(18px, 1.6vw, 21px); color: var(--light); }
+.lede + .lede { margin-top: 16px; color: var(--muted); }
+.contact { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; }
+.contact a {
+  color: #fff;
+  font-weight: 500;
+  font-size: 20px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--stake);
+  padding-bottom: 2px;
+}
+.contact a:hover { color: var(--stake); }
+.contact a:focus-visible { outline: 2px solid var(--stake); outline-offset: 4px; border-radius: 2px; }
+.contact span { color: var(--muted); font-size: 16px; }
+footer { padding-bottom: 28px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 24px; }
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  header img { height: 32px; }
+  main { padding-top: 6vh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before { transform-origin: top; animation: stake 900ms cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes stake { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="/logo.svg" alt="Mearewright" width="200" height="40">
+</header>
+<main>
+  <h1>AI engineering that stays within your bounds.</h1>
+  <p class="lede">Mearewright takes data engineering tickets and returns finished changes, each with proof of what was read, changed and tested. It runs inside your own environment, follows your rules, and a person always decides what merges.</p>
+  <p class="lede">Built for SQL Server teams in regulated firms. Currently in development.</p>
+  <p class="contact">
+    <a href="mailto:hello@mearewright.com">hello@mearewright.com</a>
+    <span>For early access or a conversation.</span>
+  </p>
+</main>
+<footer>
+  <span>&copy; 2026 Mearewright</span>
+  <span>Said &ldquo;meer-right&rdquo;: a mere is a boundary, a wright is a maker.</span>
+</footer>
+</body>
+</html>
