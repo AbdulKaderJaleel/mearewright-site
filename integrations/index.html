@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrations: what Mearewright connects to, and how</title>
+<meta name="description" content="The ticketing tools, code hosts, data platforms and models Mearewright works with, what each needs from your team, and how a change is proved on each.">
+<meta name="theme-color" content="#13202A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://mearewright.com/integrations/">
+<meta property="og:title" content="Mearewright integrations">
+<meta property="og:description" content="What Mearewright connects to, and what each connection needs from your team.">
+<meta property="og:image" content="https://mearewright.com/og.png">
+<meta property="og:url" content="https://mearewright.com/integrations/">
+<style>
+@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --ink: #13202A; --ink-2: #1A2B37; --ink-3: #22384A; --light: #E8EEF0; --muted: #9FB0B8; --stake: #3FBF9C;
+  --line-x: clamp(20px, 7vw, 132px); --gap: clamp(20px, 4vw, 56px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ink); color: var(--light); scroll-behavior: smooth; }
+body { font-family: "Plex", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; position: relative; }
+body::before { content: ""; position: fixed; top: 0; bottom: 0; left: var(--line-x); width: 3px; background: var(--stake); opacity: .85; }
+header, main, footer { padding-left: calc(var(--line-x) + var(--gap)); padding-right: clamp(20px, 6vw, 80px); }
+header { padding-top: clamp(28px, 5vh, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; }
+header img { height: 36px; width: auto; display: block; }
+header nav a { color: var(--muted); text-decoration: none; font-size: 16px; }
+header nav a:hover { color: #fff; }
+main { max-width: 1180px; padding-bottom: 12vh; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--stake); outline-offset: 3px; border-radius: 2px; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; color: #fff;
+  background: var(--ink-3); padding: .08em .35em; border-radius: 3px; overflow-wrap: anywhere; }
+
+.intro { padding-top: 9vh; max-width: 64ch; }
+h1 { font-weight: 600; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.06; letter-spacing: -.025em; color: #fff; max-width: 18ch; }
+.lede { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); }
+.lede + .lede { margin-top: 14px; color: var(--muted); }
+
+/* Sections sit on the boundary: a square marker on the stake line, like a survey post. */
+h2 { position: relative; font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.015em; color: #fff; line-height: 1.2; }
+h2::before { content: ""; position: absolute; left: calc(-1 * var(--gap) - 6px); top: .38em; width: 15px; height: 15px;
+  background: var(--ink); border: 3px solid var(--stake); }
+.steps-wrap { margin-top: 11vh; }
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; margin-top: 28px; }
+.steps li { counter-increment: step; }
+.steps h3 { font-weight: 600; font-size: 19px; color: #fff; display: flex; gap: 12px; align-items: baseline; }
+.steps h3::before { content: counter(step); color: var(--stake); font-weight: 600; }
+.steps p { margin-top: 8px; color: var(--muted); font-size: 16.5px; }
+
+.toolbar { margin-top: 11vh; position: sticky; top: 0; z-index: 2; background: var(--ink); padding: 14px 0; border-bottom: 1px solid var(--ink-3);
+  display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.toolbar p { color: var(--muted); font-size: 15px; margin-right: 4px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: inherit; font-size: 15px; color: var(--light); background: transparent; border: 1px solid var(--ink-3);
+  border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.filters button span { color: var(--muted); margin-left: 4px; }
+.filters button:hover { border-color: var(--muted); }
+.filters button[aria-pressed="true"] { background: var(--stake); border-color: var(--stake); color: var(--ink); }
+.filters button[aria-pressed="true"] span { color: var(--ink); }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.jump a { color: var(--muted); text-decoration: none; }
+.jump a:hover { color: #fff; }
+
+.group { margin-top: 72px; scroll-margin-top: 120px; }
+.group-note { margin-top: 8px; color: var(--muted); max-width: 64ch; font-size: 16.5px; }
+.tools { margin-top: 20px; border-top: 1px solid var(--ink-3); }
+.tool { border-bottom: 1px solid var(--ink-3); scroll-margin-top: 120px; }
+.tool[hidden] { display: none; }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(170px, 15rem) 1fr auto; gap: 4px 28px;
+  align-items: baseline; padding: 16px 4px 16px 0; }
+summary::-webkit-details-marker { display: none; }
+summary:hover .name { color: var(--stake); }
+.name { font-weight: 500; color: #fff; font-size: 18.5px; display: flex; gap: 10px; align-items: baseline; }
+.name::before { content: "+"; color: var(--stake); font-weight: 500; width: .8em; display: inline-block; }
+details[open] .name::before { content: "\2212"; }
+.role { color: var(--muted); font-size: 16.5px; }
+.status { font-size: 14px; font-weight: 500; white-space: nowrap; border-radius: 999px; padding: 2px 11px; border: 1px solid transparent; }
+.s-live { background: var(--stake); color: var(--ink); }
+.s-tested { border-color: var(--stake); color: var(--stake); }
+.s-runner { border-color: var(--muted); color: var(--light); }
+.s-planned { border: 1px dashed var(--muted); color: var(--muted); }
+dl { padding: 4px 0 26px calc(min(15rem, 30%) + 28px); display: grid; gap: 14px; max-width: 980px; }
+dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 4px 20px; }
+dt { color: var(--muted); font-size: 15px; padding-top: 2px; }
+dd { font-size: 16.5px; }
+dd ul { list-style: none; display: grid; gap: 6px; }
+dd li { padding-left: 16px; position: relative; }
+dd li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 2px; background: var(--stake); }
+
+.legend { margin-top: 80px; }
+.legend ul { list-style: none; display: grid; gap: 10px; margin-top: 20px; font-size: 16px; color: var(--muted); }
+.legend .status { margin-right: 8px; }
+.contact { margin-top: 56px; font-size: 19px; }
+.contact a { color: #fff; font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--stake); padding-bottom: 2px; }
+.contact a:hover { color: var(--stake); }
+.empty { margin-top: 24px; color: var(--muted); }
+footer { padding-bottom: 28px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  summary { grid-template-columns: 1fr auto; }
+  .role { grid-column: 1 / -1; grid-row: 2; padding-left: calc(.8em + 10px); }
+  dl { padding-left: calc(.8em + 10px); }
+  dl > div { grid-template-columns: 1fr; }
+  .jump { display: none; }
+  .toolbar { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before { transform-origin: top; animation: stake 900ms cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes stake { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="/"><img src="/logo.svg" alt="Mearewright home" width="180" height="36"></a>
+  <nav><a href="mailto:hello@mearewright.com">hello@mearewright.com</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>What Mearewright connects to, and how.</h1>
+    <p class="lede">Mearewright takes a ticket from your tracker, works in your repository and proves each change on your non-production data platform. Every connection uses its own identity, the least access that does the job, and nothing in production.</p>
+    <p class="lede">Open any tool below to see what your team sets up, what Mearewright needs in its settings, and how a change is proved there.</p>
+  </div>
+
+  <section class="steps-wrap" aria-labelledby="h-steps">
+    <h2 id="h-steps">Every connection is set up the same way</h2>
+    <ol class="steps"><li><h3>Create two identities</h3><p>An author that does the work and a verifier that checks it, as two separate principals. In Microsoft Entra ID each has a certificate, not a secret. Mearewright's script can create both with one admin sign-in.</p></li><li><h3>Grant them non-production access</h3><p>Only the projects, workspaces and schemas you agree, in non-production. Each tool below lists the exact rights.</p></li><li><h3>Check from the console</h3><p>The Connections page signs in as both agents with read-only calls. When something is missing it says who must fix what, in plain words.</p></li></ol>
+  </section>
+
+  <div class="toolbar" role="region" aria-label="Filter integrations">
+    <p>40 integrations. Show:</p>
+    <div class="filters"><button type="button" data-filter="live" aria-pressed="false">Proven live <span>12</span></button><button type="button" data-filter="tested" aria-pressed="false">Built and tested <span>10</span></button><button type="button" data-filter="runner" aria-pressed="false">Checked in the runner <span>9</span></button><button type="button" data-filter="planned" aria-pressed="false">Planned <span>9</span></button></div>
+    <nav class="jump" aria-label="Jump to a group"><a href="#where-work-comes-from">Where work comes from</a><a href="#where-code-lives">Where code lives</a><a href="#what-the-agents-read">What the agents read</a><a href="#data-platforms">Data platforms</a><a href="#checked-in-the-runner">Checked in the runner</a><a href="#the-model">The model</a><a href="#security-and-audit">Security and audit</a><a href="#coming-next">Coming next</a></nav>
+  </div>
+  <p class="empty" hidden>Nothing matches that filter.</p>
+
+  <section class="group" id="where-work-comes-from" aria-labelledby="h-where-work-comes-from">
+    <h2 id="h-where-work-comes-from">Where work comes from</h2><p class="group-note">A person assigns a ticket to the Mearewright agent. Nothing starts any other way.</p>
+    <div class="tools">
+    <details class="tool" id="azure-devops-boards" data-status="live">
+      <summary>
+        <span class="name">Azure DevOps Boards</span>
+        <span class="role">Work items assigned to the agent</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Add the author and verifier identities to the pilot project only.</li><li>Optional: a service hook for “work item updated”, or let Mearewright poll.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>azure_devops.organization</code>, <code>azure_devops.project</code>. The policy's <code>assigners</code> list says who may hand work to the agent.</dd></div><div><dt>Network</dt><dd>dev.azure.com, login.microsoftonline.com</dd></div></dl>
+    </details>
+    <details class="tool" id="jira-cloud-and-data-center" data-status="live">
+      <summary>
+        <span class="name">Jira Cloud and Data Center</span>
+        <span class="role">Issues assigned to the agent user</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>A dedicated agent user that can browse, comment, attach, edit and move issues in the pilot projects only.</li><li>An API token (Cloud) or personal access token (Data Center), kept in your Key Vault.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>atlassian.base_url</code>, <code>atlassian.jira_project</code>, <code>atlassian.email</code>.</dd></div><div><dt>Network</dt><dd>your Jira address</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="where-code-lives" aria-labelledby="h-where-code-lives">
+    <h2 id="h-where-code-lives">Where code lives</h2><p class="group-note">Agents work on their own branches and open pull requests. A person always merges.</p>
+    <div class="tools">
+    <details class="tool" id="azure-repos" data-status="live">
+      <summary>
+        <span class="name">Azure Repos</span>
+        <span class="role">Branches and pull requests</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Author may push to <code>mearewright/*</code> branches and open pull requests; verifier may read and comment.</li><li>A branch policy that needs at least one human reviewer. The agents never count as reviewers.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd>Comes with the Azure DevOps settings above.</dd></div><div><dt>Network</dt><dd>dev.azure.com</dd></div></dl>
+    </details>
+    <details class="tool" id="github" data-status="tested">
+      <summary>
+        <span class="name">GitHub</span>
+        <span class="role">Branches and pull requests</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Author and verifier accounts with the same rights as on Azure Repos.</li><li>Branch protection with a required human review.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>code.host: github</code>, the repository and its address.</dd></div><div><dt>Network</dt><dd>github.com or your GitHub Enterprise address</dd></div></dl>
+    </details>
+    <details class="tool" id="gitlab" data-status="tested">
+      <summary>
+        <span class="name">GitLab</span>
+        <span class="role">Branches and merge requests</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Author and verifier accounts, and a protected branch that needs a human approval.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>code.host: gitlab</code>, the project and its address.</dd></div><div><dt>Network</dt><dd>your GitLab address</dd></div></dl>
+    </details>
+    <details class="tool" id="bitbucket-data-center" data-status="tested">
+      <summary>
+        <span class="name">Bitbucket Data Center</span>
+        <span class="role">Branches and pull requests</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Author and verifier accounts, and a merge check that needs a human approval.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>code.host: bitbucket</code>, the project and its address.</dd></div><div><dt>Network</dt><dd>your Bitbucket address</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="what-the-agents-read" aria-labelledby="h-what-the-agents-read">
+    <h2 id="h-what-the-agents-read">What the agents read</h2><p class="group-note">Your standards and design notes, read only, from the spaces you choose.</p>
+    <div class="tools">
+    <details class="tool" id="confluence" data-status="live">
+      <summary>
+        <span class="name">Confluence</span>
+        <span class="role">Standards, designs and runbooks</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Read-only access for the agent user to the agreed spaces only.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>confluence.base_url</code>, <code>confluence.spaces</code>, <code>confluence.permission_mode: agent_spaces</code>.</dd></div><div><dt>Network</dt><dd>your Confluence address</dd></div></dl>
+    </details>
+    <details class="tool" id="azure-devops-wiki" data-status="live">
+      <summary>
+        <span class="name">Azure DevOps wiki</span>
+        <span class="role">The project wiki</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Nothing beyond the Azure DevOps access above.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>azure_devops.wiki: true</code>.</dd></div><div><dt>Network</dt><dd>dev.azure.com</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="data-platforms" aria-labelledby="h-data-platforms">
+    <h2 id="h-data-platforms">Data platforms</h2><p class="group-note">Where changes are made and proved. Non-production only, in the schemas and workspaces you name.</p>
+    <div class="tools">
+    <details class="tool" id="sql-server" data-status="live">
+      <summary>
+        <span class="name">SQL Server</span>
+        <span class="role">Tables, views, procedures, functions, triggers, indexes, data fixes and SQL Agent jobs</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>A Windows login for the service account on the non-production database.</li><li>Grants in the agreed schemas only: <code>VIEW DEFINITION</code>, <code>SELECT</code>, <code>CREATE</code>, <code>ALTER</code>, and <code>EXECUTE</code> if tests call procedures. Never <code>db_owner</code>.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>sqlserver.server</code>, <code>sqlserver.driver</code>. Policy: <code>nonprod_database</code>, <code>schemas</code>.</dd></div><div><dt>How a change is proved</dt><dd>Every change and its tests run inside one transaction that is rolled back. Each migration's rollback script is run and checked too.</dd></div><div><dt>Network</dt><dd>the SQL Server host, port 1433</dd></div></dl>
+    </details>
+    <details class="tool" id="azure-sql-database" data-status="live">
+      <summary>
+        <span class="name">Azure SQL Database</span>
+        <span class="role">As SQL Server, with Microsoft Entra sign-in</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li><code>CREATE USER [mearewright-author] FROM EXTERNAL PROVIDER</code>, and the same for the verifier.</li><li>The same schema-level grants as SQL Server.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd>As SQL Server, with the server's Azure address.</dd></div><div><dt>How a change is proved</dt><dd>A rolled-back rehearsal, as for SQL Server.</dd></div><div><dt>Network</dt><dd>&lt;server&gt;.database.windows.net, port 1433</dd></div></dl>
+    </details>
+    <details class="tool" id="azure-synapse-analytics" data-status="live">
+      <summary>
+        <span class="name">Azure Synapse Analytics</span>
+        <span class="role">Dedicated and serverless SQL pools, pipelines, Spark notebooks, triggers, loading from the lake</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Add both agent identities to the non-production workspace, and as users in the dedicated pool and the serverless database.</li><li>List the lake folders the agents may read from in the policy (<code>lake_locations</code>).</li><li>Pause the dedicated pool when nobody is working, to save cost.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>synapse.workspace</code>. Policy: <code>platform</code>, <code>schemas</code>, packs for pipelines, notebooks and triggers.</dd></div><div><dt>How a change is proved</dt><dd>SQL is rehearsed and rolled back. Pipelines and notebooks run as temporary copies in the workspace, and Spark tables are put back afterwards.</dd></div><div><dt>Network</dt><dd>&lt;workspace&gt;.dev.azuresynapse.net, &lt;workspace&gt;.sql.azuresynapse.net, &lt;workspace&gt;-ondemand.sql.azuresynapse.net</dd></div></dl>
+    </details>
+    <details class="tool" id="microsoft-fabric" data-status="live">
+      <summary>
+        <span class="name">Microsoft Fabric</span>
+        <span class="role">Warehouse SQL, data pipelines, notebooks, Spark job definitions, Dataflow Gen2, lakehouses and shortcuts, environments, Copy jobs, variable libraries, schedules</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>A Fabric admin turns on “Service principals can call Fabric public APIs”, ideally for a group holding the two agents.</li><li>Add both agents as Contributor on one non-production workspace.</li><li>Create any connections pipelines and shortcuts use, and list their ids in the policy (<code>fabric_connections</code>). Mearewright never creates a connection or holds a credential.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>fabric.workspace</code>, <code>fabric.warehouse_server</code> (setup finds it). Policy: <code>platform: fabric_warehouse</code> and the packs you want.</dd></div><div><dt>How a change is proved</dt><dd>Warehouse SQL is rehearsed and rolled back. Every other item is deployed as a temporary copy, checked, and deleted; it is run first only if you turn on <code>prove_by_running</code>.</dd></div><div><dt>Stays with a person</dt><dd>Fabric does not let a service principal refresh a Dataflow Gen2, so a person refreshes it once after merge. Data access roles and custom library uploads stay with a person.</dd></div><div><dt>Network</dt><dd>api.fabric.microsoft.com, *.datawarehouse.fabric.microsoft.com</dd></div></dl>
+    </details>
+    <details class="tool" id="databricks" data-status="live">
+      <summary>
+        <span class="name">Databricks</span>
+        <span class="role">Unity Catalog tables, views and functions, notebooks, and jobs through Asset Bundles</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Add the author as a service principal in the development workspace.</li><li><code>USE CATALOG</code>, <code>USE SCHEMA</code>, <code>SELECT</code> and browse on the agreed development catalog only, and <code>CAN USE</code> on one SQL warehouse.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>databricks.host</code>, <code>databricks.warehouse_id</code>. Policy: <code>platform: databricks</code>.</dd></div><div><dt>How a change is proved</dt><dd>SQL is rehearsed safely; notebooks are imported to a scratch folder, run as a one-time job, and the tables they touched are put back.</dd></div><div><dt>Stays with a person</dt><dd>Declarative pipelines (Delta Live Tables) and SQL scripts with <code>BEGIN … END</code> are not built yet.</dd></div><div><dt>Network</dt><dd>your workspace address</dd></div></dl>
+    </details>
+    <details class="tool" id="snowflake" data-status="tested">
+      <summary>
+        <span class="name">Snowflake</span>
+        <span class="role">Metadata and safe profiles for planning</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>A service user with key-pair sign-in, and a role with <code>USAGE</code> on one warehouse and the agreed database and schemas.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>snowflake.account</code>, <code>user</code>, <code>private_key_path</code>, <code>warehouse</code>, <code>role</code>.</dd></div><div><dt>Network</dt><dd>&lt;account&gt;.snowflakecomputing.com</dd></div></dl>
+    </details>
+    <details class="tool" id="duckdb" data-status="tested">
+      <summary>
+        <span class="name">DuckDB</span>
+        <span class="role">SQL views, macros and migrations in a DuckDB file</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>No sign-up. A non-production DuckDB file the service account can read and write.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>duckdb.path</code>, or <code>duckdb.databases_dir</code> for a folder of files. Policy: <code>platform: duckdb</code>.</dd></div><div><dt>How a change is proved</dt><dd>One transaction that is rolled back, structure included. Files, the network, extensions and settings are refused.</dd></div><div><dt>Network</dt><dd>none</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="checked-in-the-runner" aria-labelledby="h-checked-in-the-runner">
+    <h2 id="h-checked-in-the-runner">Checked in the runner</h2><p class="group-note">These are checked inside an isolated container with fixed commands the agents cannot change. They need no access to your systems.</p>
+    <div class="tools">
+    <details class="tool" id="dbt" data-status="runner">
+      <summary>
+        <span class="name">dbt</span>
+        <span class="role">Models, tests and documentation</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>dbt</code> in the repository's policy.</dd></div></dl>
+    </details>
+    <details class="tool" id="python" data-status="runner">
+      <summary>
+        <span class="name">Python</span>
+        <span class="role">Code, tests and linting</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>python</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="apache-airflow" data-status="runner">
+      <summary>
+        <span class="name">Apache Airflow</span>
+        <span class="role">Every DAG imports, and its tests pass</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>airflow</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="terraform" data-status="runner">
+      <summary>
+        <span class="name">Terraform</span>
+        <span class="role">Format, validate and lint</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>terraform</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="docker" data-status="runner">
+      <summary>
+        <span class="name">Docker</span>
+        <span class="role">Dockerfile checks</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>docker</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="kubernetes" data-status="runner">
+      <summary>
+        <span class="name">Kubernetes</span>
+        <span class="role">Manifests checked against the schemas</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>kubernetes</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="azure-data-factory" data-status="runner">
+      <summary>
+        <span class="name">Azure Data Factory</span>
+        <span class="role">Pipeline definitions checked</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>adf</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="databricks-asset-bundles" data-status="runner">
+      <summary>
+        <span class="name">Databricks Asset Bundles</span>
+        <span class="role">Bundle validation</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>databricks_bundle</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="sqlfluff" data-status="runner">
+      <summary>
+        <span class="name">SQLFluff</span>
+        <span class="role">SQL style, with your rules</span>
+        <span class="status s-runner" title="Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.">Checked in the runner</span>
+      </summary>
+      <dl><div><dt>Mearewright settings</dt><dd>Pack <code>sqlfluff</code>.</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="the-model" aria-labelledby="h-the-model">
+    <h2 id="h-the-model">The model</h2><p class="group-note">Claude, through an endpoint in your own account. Your data does not pass through Mearewright's own systems.</p>
+    <div class="tools">
+    <details class="tool" id="amazon-bedrock" data-status="tested">
+      <summary>
+        <span class="name">Amazon Bedrock</span>
+        <span class="role">Claude in your AWS account, including the London region</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Model access for Claude in your AWS account, and a role the Mearewright service can assume.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>models.provider: bedrock</code> and the region.</dd></div></dl>
+    </details>
+    <details class="tool" id="claude-api" data-status="live">
+      <summary>
+        <span class="name">Claude API</span>
+        <span class="role">Your own Anthropic API key</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>An API key in your Anthropic workspace, kept in your Key Vault.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>models.provider: anthropic</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="microsoft-foundry" data-status="tested">
+      <summary>
+        <span class="name">Microsoft Foundry</span>
+        <span class="role">Claude in your Azure tenant, with Entra sign-in</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>A Claude deployment in your Foundry project.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>models.provider: foundry</code>, with <code>use_entra_id</code> to sign in without a key.</dd></div></dl>
+    </details>
+    <details class="tool" id="google-vertex-ai" data-status="tested">
+      <summary>
+        <span class="name">Google Vertex AI</span>
+        <span class="role">Claude in your Google Cloud project</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Claude enabled in your project, and a service account with access to it.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>models.provider: vertex</code>.</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="security-and-audit" aria-labelledby="h-security-and-audit">
+    <h2 id="h-security-and-audit">Security and audit</h2>
+    <div class="tools">
+    <details class="tool" id="microsoft-entra-id" data-status="live">
+      <summary>
+        <span class="name">Microsoft Entra ID</span>
+        <span class="role">The agents' identities, with certificates instead of secrets</span>
+        <span class="status s-live" title="A real ticket has gone through it on the real service.">Proven live</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Two app registrations, <code>mearewright-author</code> and <code>mearewright-verifier</code>, each with a certificate. On an Azure VM, managed identities instead.</li><li>A sign-in app for the console with the roles Admin, Assigner, Reviewer and Auditor.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>agents.author</code>, <code>agents.verifier</code>, <code>agents.broker: entra</code>.</dd></div></dl>
+    </details>
+    <details class="tool" id="azure-key-vault" data-status="tested">
+      <summary>
+        <span class="name">Azure Key Vault</span>
+        <span class="role">Tokens for tools that have no Entra sign-in</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>A vault the service account can read, holding the Jira and Confluence tokens.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd>The vault's address and secret names.</dd></div></dl>
+    </details>
+    <details class="tool" id="your-siem" data-status="tested">
+      <summary>
+        <span class="name">Your SIEM</span>
+        <span class="role">Every action, as a JSON-lines audit stream</span>
+        <span class="status s-tested" title="Built and tested against the documented API or a real engine. No live ticket yet.">Built and tested</span>
+      </summary>
+      <dl><div><dt>Your team sets up</dt><dd><ul><li>Ship <code>audit.siem_jsonl</code> to Sentinel, Splunk or another SIEM, kept where the service account cannot change it.</li></ul></dd></div><div><dt>Mearewright settings</dt><dd><code>audit.siem_jsonl</code>.</dd></div></dl>
+    </details>
+    </div>
+  </section>
+  <section class="group" id="coming-next" aria-labelledby="h-coming-next">
+    <h2 id="h-coming-next">Coming next</h2><p class="group-note">Being built now. Each needs a non-production account on your side.</p>
+    <div class="tools">
+    <details class="tool" id="postgresql" data-status="planned">
+      <summary>
+        <span class="name">PostgreSQL</span>
+        <span class="role">A data platform, as SQL Server</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A non-production database and a role limited to the agreed schemas.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="google-bigquery-and-cloud-storage" data-status="planned">
+      <summary>
+        <span class="name">Google BigQuery and Cloud Storage</span>
+        <span class="role">A data platform, and a lake location</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A Google Cloud project, and a service account with BigQuery Job User and Data Editor on one non-production dataset.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="amazon-redshift-athena-and-s3" data-status="planned">
+      <summary>
+        <span class="name">Amazon Redshift, Athena and S3</span>
+        <span class="role">A data platform with the Glue catalogue, and a lake location</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>An IAM role the service can assume, and a non-production Redshift Serverless or Athena workgroup.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="salesforce" data-status="planned">
+      <summary>
+        <span class="name">Salesforce</span>
+        <span class="role">Object and field definitions as a source (metadata only)</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A connected app with certificate sign-in, and an integration user that can view setup and read the agreed objects.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="mambu" data-status="planned">
+      <summary>
+        <span class="name">Mambu</span>
+        <span class="role">Entity and custom field definitions as a source</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A sandbox tenant and an API consumer with a read-only role.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="mongodb" data-status="planned">
+      <summary>
+        <span class="name">MongoDB</span>
+        <span class="role">Collection names and field types as a source</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A database user with <code>read</code> on the agreed database, and Mearewright's address in the access list.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="apache-kafka" data-status="planned">
+      <summary>
+        <span class="name">Apache Kafka</span>
+        <span class="role">Topics and their schemas as a source</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>Read access to the Schema Registry.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="jenkins" data-status="planned">
+      <summary>
+        <span class="name">Jenkins</span>
+        <span class="role">The build of the agent's branch, added to the evidence</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A user with read on the job, and an API token.</li></ul></dd></div></dl>
+    </details>
+    <details class="tool" id="airflow-and-kubernetes-live" data-status="planned">
+      <summary>
+        <span class="name">Airflow and Kubernetes, live</span>
+        <span class="role">A DAG test run and a server-side dry run in your non-production environment</span>
+        <span class="status s-planned" title="Not built yet. What it will need is listed so you can prepare.">Planned</span>
+      </summary>
+      <dl><div><dt>What you prepare</dt><dd><ul><li>A non-production Airflow, or a cluster with a service account limited to dry runs in one namespace.</li></ul></dd></div></dl>
+    </details>
+    </div>
+  </section>
+
+  <section class="legend" aria-labelledby="h-legend">
+    <h2 id="h-legend">What the labels mean</h2>
+    <ul><li><span class="status s-live">Proven live</span> A real ticket has gone through it on the real service.</li><li><span class="status s-tested">Built and tested</span> Built and tested against the documented API or a real engine. No live ticket yet.</li><li><span class="status s-runner">Checked in the runner</span> Checked inside Mearewright&#x27;s isolated runner, with no connection to your systems.</li><li><span class="status s-planned">Planned</span> Not built yet. What it will need is listed so you can prepare.</li></ul>
+  </section>
+
+  <p class="contact">Need a tool that is not here? <a href="mailto:hello@mearewright.com?subject=Integration%20request">Tell us which one</a></p>
+</main>
+<footer>
+  <span>&copy; 2026 Mearewright</span>
+  <span>Currently in development. This page lists what is built today.</span>
+</footer>
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll(".filters button")];
+  const tools = [...document.querySelectorAll(".tool")];
+  const groups = [...document.querySelectorAll(".group")];
+  const empty = document.querySelector(".empty");
+  const apply = (status) => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === status)));
+    tools.forEach(t => { t.hidden = !!status && t.dataset.status !== status; });
+    groups.forEach(g => { g.hidden = !g.querySelector(".tool:not([hidden])"); });
+    empty.hidden = groups.some(g => !g.hidden);
+  };
+  buttons.forEach(b => b.addEventListener("click", () => apply(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.filter)));
+  const open = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; };
+  window.addEventListener("hashchange", open); open();
+})();
+</script>
+</body>
+</html>

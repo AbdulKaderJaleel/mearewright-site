@@ -61,6 +61,8 @@ h1 {
 }
 .lede { margin-top: 32px; max-width: 56ch; font-size: clamp(18px, 1.6vw, 21px); color: var(--light); }
 .lede + .lede { margin-top: 16px; color: var(--muted); }
+.lede a { color: #fff; text-decoration-color: var(--stake); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lede a:hover { color: var(--stake); }
 .contact { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; }
 .contact a {
   color: #fff;
@@ -93,6 +95,7 @@ footer { padding-bottom: 28px; font-size: 14px; color: var(--muted); display: fl
   <h1>AI engineering that stays within your bounds.</h1>
   <p class="lede">Mearewright takes data engineering tickets and returns finished changes, each with proof of what was read, changed and tested. It runs inside your own environment, follows your rules, and a person always decides what merges.</p>
   <p class="lede">Built for data engineering teams in regulated firms, whatever they run on: SQL Server, Azure, Databricks, Microsoft Fabric, Snowflake, Google Cloud, Docker and Kubernetes. Currently in development.</p>
+  <p class="lede"><a href="/integrations/">See every integration, and what each needs from your team</a></p>
   <p class="contact">
     <a href="mailto:hello@mearewright.com">hello@mearewright.com</a>
     <span>For early access or a conversation.</span>
