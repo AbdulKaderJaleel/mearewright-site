@@ -2098,10 +2098,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#next-release-not-built-yet" class="md-nav__link">
+  <a href="#0412-not-built-yet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next release (not built yet)
+        0.4.12 (not built yet)
       
     </span>
   </a>
@@ -2275,10 +2275,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#next-release-not-built-yet" class="md-nav__link">
+  <a href="#0412-not-built-yet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next release (not built yet)
+        0.4.12 (not built yet)
       
     </span>
   </a>
@@ -2437,8 +2437,20 @@
 <h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>One section per release, newest first. Each says what changed, what to check after installing it, and whether the
 service must be restarted. The installer and <code>Update-Mearewright.ps1</code> restart it themselves.</p>
-<h2 id="next-release-not-built-yet">Next release (not built yet)<a class="headerlink" href="#next-release-not-built-yet" title="Permanent link">&para;</a></h2>
-<p>Nothing yet.</p>
+<h2 id="0412-not-built-yet">0.4.12 (not built yet)<a class="headerlink" href="#0412-not-built-yet" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Splits: approve the design once.</strong> When a ticket is split, the plan it was split from is the design every part
+  is built to, approved with the split. Every part is assigned and planned at once; a part's plan that stays within
+  the design is approved by that approval and says so on the ticket and the Plan tab, and one that departs comes to
+  a person with the differences. A part is built once every part it comes after has merged, after its plan's facts
+  are checked again on the merged branch. The split proposal names what each part delivers and needs. Settings:
+  <code>limits.plan_ahead</code> (on) and <code>limits.split_parts_need_approval</code> (off).</li>
+<li><strong>Tickets that depend on open work</strong> are planned now and built after it merges, with the same check; the
+  waiting banner says so and offers "Build now without waiting".</li>
+<li>The plan check holds a plan to the rules on its tickets and to the design, not only to its counts and names.</li>
+</ul>
+<p>After installing: nothing to set. Teams that want every part's plan approved by a person add
+<code>split_parts_need_approval: true</code> under <code>limits</code> in the policy.</p>
 <h2 id="0411-13-december-2026">0.4.11 (13 December 2026)<a class="headerlink" href="#0411-13-december-2026" title="Permanent link">&para;</a></h2>
 <p>For rehearsal R9: the rest of the documentation fix found on ticket 110, plan facts checked before a plan is
 posted, the fixes from the 13 December full test, and the three installer findings from the independent security
@@ -2788,7 +2800,7 @@ items you want worked.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.11.
+      Copyright &copy; 2026 Mearewright. Version 0.4.12.
     </div>
   
   
