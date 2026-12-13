@@ -2448,6 +2448,10 @@ service must be restarted. The installer and <code>Update-Mearewright.ps1</code>
 <li><strong>Tickets that depend on open work</strong> are planned now and built after it merges, with the same check; the
   waiting banner says so and offers "Build now without waiting".</li>
 <li>The plan check holds a plan to the rules on its tickets and to the design, not only to its counts and names.</li>
+<li><strong>Migrations: the platform makes the inventory of the source.</strong> Tables, columns, types, identity, system
+  versioning, routines with what they read, write and throw, and the column names that carry more than one type,
+  read from the source's SQL by a parser. The agents plan from it and save it beside the migration map
+  (<code>inventory.md</code>, <code>inventory.json</code>) instead of copying tables by hand. SQL Server and Synapse sources.</li>
 </ul>
 <p>After installing: nothing to set. Teams that want every part's plan approved by a person add
 <code>split_parts_need_approval: true</code> under <code>limits</code> in the policy.</p>
