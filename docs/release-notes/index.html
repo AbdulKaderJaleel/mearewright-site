@@ -2465,6 +2465,10 @@ review. An installation of 0.4.10 or earlier can be updated to it with <code>Upd
 <li>On a phone the audit page's filter wraps instead of pushing the page sideways.</li>
 <li>The migration playbook covers Azure Synapse: SQL Server to a dedicated pool, and Synapse to Fabric.</li>
 <li>The help assistant knows the split view, migrations, the plan check and documentation-only tickets.</li>
+<li>Timing checks ("one full run finishes within N minutes") now time Databricks jobs and SQL Server Agent jobs after
+  the merge, as well as Fabric items. A job a timing check names is run once after the merge whatever the
+  repository's run-on-deploy setting says.</li>
+<li>The migration playbook also covers SQL Server to Snowflake and Microsoft Fabric to Databricks.</li>
 </ul>
 <p><strong>What changed</strong></p>
 <ul>
