@@ -2114,7 +2114,7 @@
 <ul>
 <li>"Why did this stop?" asks for an explanation in plain words (one small model call).</li>
 <li>"Repair" runs the stopped step again, up to three times. Use it when a tool was briefly unavailable.</li>
-<li>"Send back with guidance" returns the work to the agents with your instruction.</li>
+<li>"Send back with guidance" returns the work to the agents with your instruction. It goes back to engineering only when the task stopped after planning and the current plan's approval stands (the dialog names the plan version and who approved it); otherwise to planning, and the dialog says why. A resume renews the task's token budget: the budget per task counts from the last resume, three quarters spent is said on the ticket, and a task with less than a quarter left asks before it starts a build rather than stopping part-way.</li>
 <li>"Assign it to me" takes the ticket over: the agents stop and the ticket is assigned to you.</li>
 <li>"Steer the agents" adds guidance to a task that is still running.</li>
 </ul>
