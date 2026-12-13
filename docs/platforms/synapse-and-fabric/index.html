@@ -1,0 +1,5254 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+  
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to use, install and trust Mearewright, the governed AI data engineering platform.">
+      
+      
+      
+        <link rel="canonical" href="https://mearewright.com/docs/platforms/synapse-and-fabric/">
+      
+      
+        <link rel="prev" href="../../reference/where-secrets-are-kept/">
+      
+      
+        <link rel="next" href="../../release-notes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/mearewright-favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+  <meta property="og:site_name" content="Mearewright documentation">
+  <meta property="og:image" content="https://mearewright.com/og.png">
+
+    
+      
+        <title>Synapse and Fabric, task by task - Mearewright documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/mearewright.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#synapse-and-fabric-task-by-task" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Mearewright documentation" class="md-header__button md-logo" aria-label="Mearewright documentation" data-md-component="logo">
+      
+  <img src="../../assets/mearewright-mark-reversed.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mearewright documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Synapse and Fabric, task by task
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../using/what-mearewright-does/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Using Mearewright
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../console/the-menu-and-the-top-bar/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  The console
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../install/windows-server/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Install and run
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/overview/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../reference/adding-a-repository/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Platforms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../release-notes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Release notes
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Mearewright documentation" class="md-nav__button md-logo" aria-label="Mearewright documentation" data-md-component="logo">
+      
+  <img src="../../assets/mearewright-mark-reversed.svg" alt="logo">
+
+    </a>
+    Mearewright documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Mearewright
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using Mearewright
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/what-mearewright-does/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Mearewright does
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/give-it-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Give it work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console's pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/a-tasks-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A task's page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/when-a-task-has-stopped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When a task has stopped
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/reviewing-a-pull-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing a pull request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/learning-from-earlier-tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning from earlier tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/estimates-and-splits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estimates and tickets that are too large
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/plans-checked-before-posting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plans checked before anyone sees them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/documentation-tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/autonomy-levels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autonomy levels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/stopping-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stopping work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/deadlines-and-budgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deadlines and budgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/what-the-agents-will-not-do/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the agents will not do
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/if-something-looks-wrong/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    If something looks wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The console
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/the-menu-and-the-top-bar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The menu and the top bar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/sign-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sign in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/plan-approvals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan approvals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/a-task-s-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A task's page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/raise-a-ticket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raise a ticket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/estate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/what-the-words-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the words mean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/audit-trail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit trail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/set-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/shadow-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadow mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/help-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install and run
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Install and run
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/windows-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on Windows Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/evaluate-on-a-dev-box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate on a dev box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platforms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platforms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/adding-a-repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/connecting-your-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connecting your tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/what-kinds-of-work-the-agents-do/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What kinds of work the agents do
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/what-mearewright-can-be-connected-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Mearewright can be connected to
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/where-secrets-are-kept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where secrets are kept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synapse and Fabric, task by task
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synapse and Fabric, task by task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-synapse-analytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Synapse Analytics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Synapse Analytics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dedicated-sql-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dedicated SQL pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serverless-sql-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serverless SQL pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spark-pools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spark pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-explorer-and-synapse-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Explorer and Synapse Link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations-cicd-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations, CI/CD, governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cross-cutting-ticket-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-cutting ticket types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microsoft-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Fabric
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Microsoft Fabric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lakehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lakehouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notebooks-spark-job-definitions-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notebooks, Spark job definitions, environments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-pipelines-and-data-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data pipelines and Data Factory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mirroring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mirroring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Intelligence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#semantic-models-the-data-engineers-part" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantic models (the data engineer's part)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-database-functions-variable-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL database, functions, variable libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations-cicd-governance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations, CI/CD, governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typical-ticket-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical ticket types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-being-built-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is being built, in order
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-synapse-analytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Synapse Analytics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Synapse Analytics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dedicated-sql-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dedicated SQL pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serverless-sql-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serverless SQL pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spark-pools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spark pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-explorer-and-synapse-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Explorer and Synapse Link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations-cicd-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations, CI/CD, governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cross-cutting-ticket-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-cutting ticket types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microsoft-fabric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Fabric
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Microsoft Fabric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lakehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lakehouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warehouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warehouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notebooks-spark-job-definitions-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notebooks, Spark job definitions, environments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-pipelines-and-data-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data pipelines and Data Factory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mirroring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mirroring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Intelligence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#semantic-models-the-data-engineers-part" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantic models (the data engineer's part)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-database-functions-variable-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL database, functions, variable libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations-cicd-governance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations, CI/CD, governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typical-ticket-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical ticket types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-being-built-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is being built, in order
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="synapse-and-fabric-task-by-task">Synapse and Fabric: task by task<a class="headerlink" href="#synapse-and-fabric-task-by-task" title="Permanent link">&para;</a></h1>
+<p>Checked on 4 December 2026 against two research catalogues of the work data teams do on each platform (Microsoft
+Learn as the main source): 133 Synapse tasks and 143 Fabric tasks plus 17 typical ticket types. Each task was checked three ways:</p>
+<ol>
+<li><strong>Ticket:</strong> can someone raise it in Jira or Azure DevOps and assign it to the agent? Every task can, so this column
+   is left out below. What differs is what happens next.</li>
+<li><strong>Placed:</strong> does Mearewright know where the work goes? A <code>repo:</code> tag places any of them. Without a tag, the
+   estate map places work on warehouse and SQL pool objects. Lakehouse tables are known by name, so they can be
+   placed but not analysed.</li>
+<li><strong>Finished:</strong> can the agent build the change, prove it in non-production, and hand over a pull request (or an
+   answer)?</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Can</strong></td>
+<td>The agent finishes it today: change, proof, pull request</td>
+</tr>
+<tr>
+<td><strong>Partly</strong></td>
+<td>It does the main part; what is missing is named</td>
+</tr>
+<tr>
+<td><strong>Building</strong></td>
+<td>A gap being closed in this round, in the order of the list at the end</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>A gap on the list, not in this round</td>
+</tr>
+<tr>
+<td><strong>Person</strong></td>
+<td>Needs credentials, admin rights or a production action. By design the agent does not hold these. It says so on the ticket, names who must act and, where it helps, drafts the script or request</td>
+</tr>
+<tr>
+<td><strong>Retired</strong></td>
+<td>Microsoft has retired the feature</td>
+</tr>
+</tbody>
+</table>
+<p>Frequency (VC very common, C common, O occasional, R rare) is the researchers' judgement, not Microsoft's.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Synapse (133 tasks)</th>
+<th>Fabric (160 tasks, including 17 ticket types)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can</td>
+<td>58 (43 at the start of 4 Dec)</td>
+<td>54 (34)</td>
+</tr>
+<tr>
+<td>Partly</td>
+<td>24</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Building (this round)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>15</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Person (by design)</td>
+<td>33</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Retired</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Every gap found on 4 Dec has been built (B0 to B15). Of the very common tasks, the agent now finishes 24 of 29
+on Synapse and 26 of 35 on Fabric outright; the rest are Partly (the part left is named in each row, usually a
+connection, a gateway or a credential a person sets up) or, on Fabric, a person's by design: Teams and Outlook
+notifications (they need a person's own connection), report visuals (BI work), workspace roles and access
+requests (security). "Later" holds what is rare or outside data engineering (Real-Time Intelligence, mirroring
+setup, Data Explorer), listed as L1 to L19 below.</p>
+<hr />
+<h2 id="azure-synapse-analytics">Azure Synapse Analytics<a class="headerlink" href="#azure-synapse-analytics" title="Permanent link">&para;</a></h2>
+<h3 id="dedicated-sql-pool">Dedicated SQL pool<a class="headerlink" href="#dedicated-sql-pool" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Create table (distribution, index, partitions)</td>
+<td>VC</td>
+<td>Can</td>
+<td>Script or SQL project (B4, done 4 Dec)</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Add, alter or drop a column</td>
+<td>VC</td>
+<td>Partly</td>
+<td>Adding a column works; a type change is a rebuild proved on a copy (B5). Dropping a column loses data: a person's sign-off, under the destructive-change rules</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Create or change a view</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>New ELT stored procedure</td>
+<td>VC</td>
+<td>Can</td>
+<td>Procedure bodies with INSERT, UPDATE and MERGE, tested by calling them</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Change logic in an existing procedure</td>
+<td>VC</td>
+<td>Can</td>
+<td>Before-and-after measures prove the difference</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>CTAS and rename swap</td>
+<td>VC</td>
+<td>Can</td>
+<td>B5: proved on a copy of the table in a scratch schema (every row kept, tests and rollback script run on the copy); the real table changes only after merge</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>Change distribution</td>
+<td>C</td>
+<td>Can</td>
+<td>B5, as 1.6. EXPLAIN plans before and after are evidence too</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>Fix data skew</td>
+<td>O</td>
+<td>Can</td>
+<td>B5, as 1.6. Skew is measured with an analysis query per distribution</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>Replicated tables</td>
+<td>C</td>
+<td>Can</td>
+<td>Row changes to an existing replicated table are refused before the rehearsal (found live)</td>
+</tr>
+<tr>
+<td>1.10</td>
+<td>Partition SPLIT and SWITCH</td>
+<td>C</td>
+<td>Person</td>
+<td>SWITCH moves every row of a partition, so the guard refuses it. A person runs it with the agent's script</td>
+</tr>
+<tr>
+<td>1.11</td>
+<td>Columnstore and index maintenance</td>
+<td>O</td>
+<td>Can</td>
+<td>Procedure plus a trigger (B2)</td>
+</tr>
+<tr>
+<td>1.12</td>
+<td>Statistics</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>1.13</td>
+<td>Materialized views</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>1.14</td>
+<td>Result-set caching</td>
+<td>O</td>
+<td>Person</td>
+<td>ALTER DATABASE in master</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td>Workload groups and classifiers</td>
+<td>O</td>
+<td>Person</td>
+<td>Database-level settings; refused by the guard</td>
+</tr>
+<tr>
+<td>1.16</td>
+<td>COPY INTO load from the lake</td>
+<td>VC</td>
+<td>Can</td>
+<td>B6, done 4 Dec: from addresses under <code>lake_locations</code>, no credential or the managed identity</td>
+</tr>
+<tr>
+<td>1.17</td>
+<td>PolyBase external tables</td>
+<td>C</td>
+<td>Can</td>
+<td>B6, done 4 Dec: data source under <code>lake_locations</code>, or one named in <code>lake_data_sources</code></td>
+</tr>
+<tr>
+<td>1.18</td>
+<td>Master key and scoped credential</td>
+<td>O</td>
+<td>Person</td>
+<td>Credentials</td>
+</tr>
+<tr>
+<td>1.19</td>
+<td>Users, roles, grants</td>
+<td>C</td>
+<td>Person</td>
+<td>Access is a person's decision</td>
+</tr>
+<tr>
+<td>1.20</td>
+<td>Row-level security</td>
+<td>O</td>
+<td>Later</td>
+<td>Today the guard refuses it. L1: allowed with mandatory plan approval and tests that run as test users</td>
+</tr>
+<tr>
+<td>1.21</td>
+<td>Column-level security</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>1.22</td>
+<td>Dynamic data masking</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>1.23</td>
+<td>Pause, resume and scale automation</td>
+<td>C</td>
+<td>Partly</td>
+<td>Mearewright itself starts the dedicated pool when a task needs it and pauses it after 30 idle minutes (B67). Pausing from a customer pipeline, and scaling, act on infrastructure and stay with a person</td>
+</tr>
+<tr>
+<td>1.24</td>
+<td>Query tuning</td>
+<td>C</td>
+<td>Partly</td>
+<td>EXPLAIN evidence before and after. No access to the query history views (DMVs) yet</td>
+</tr>
+<tr>
+<td>1.25</td>
+<td>Runaway or blocked queries</td>
+<td>O</td>
+<td>Person</td>
+<td>Production incident</td>
+</tr>
+<tr>
+<td>1.26</td>
+<td>Large DML redesign (batches)</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>1.27</td>
+<td>Retention purge</td>
+<td>O</td>
+<td>Partly</td>
+<td>Can be written and tested. A plan approval from the data owner is required, because it deletes</td>
+</tr>
+<tr>
+<td>1.28</td>
+<td>Functions</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>1.29</td>
+<td>Restore points and restore</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>1.30</td>
+<td>SQL database project maintenance</td>
+<td>C</td>
+<td>Partly</td>
+<td>B4: declarative files turned into statements and rehearsed. The .sqlproj itself is not built (no dotnet in the proof); drift against production not compared</td>
+</tr>
+<tr>
+<td>1.31</td>
+<td>CETAS export to the lake</td>
+<td>O</td>
+<td>Later</td>
+<td>CETAS writes files the rehearsal cannot take back: refused (L20)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="serverless-sql-pool">Serverless SQL pool<a class="headerlink" href="#serverless-sql-pool" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Serverless database and schemas</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>External data source</td>
+<td>C</td>
+<td>Can</td>
+<td>B6, done 4 Dec (marked Can too early on 4 Dec morning: external objects were refused until B6)</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>External file format</td>
+<td>O</td>
+<td>Can</td>
+<td>B6, done 4 Dec</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Credentials</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>OPENROWSET view over Parquet or CSV</td>
+<td>VC</td>
+<td>Can</td>
+<td>Live on ticket #77</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>View over Delta</td>
+<td>VC</td>
+<td>Partly</td>
+<td>Works. Not yet checked: that the Delta table uses only Delta 1.0 features (serverless cannot read deletion vectors). L2</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>External table</td>
+<td>C</td>
+<td>Can</td>
+<td>B6, done 4 Dec</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>CETAS</td>
+<td>O</td>
+<td>Later</td>
+<td>CETAS refused: it writes files the rehearsal cannot take back (L20)</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>Lake database tables from Spark</td>
+<td>C</td>
+<td>Can</td>
+<td>Through Spark notebooks</td>
+</tr>
+<tr>
+<td>2.10</td>
+<td>Lake database designer (<code>database/</code>)</td>
+<td>O</td>
+<td>Later</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>2.11</td>
+<td>Access to views and lake</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>2.12</td>
+<td>Serverless performance (types, file layout)</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>2.13</td>
+<td>Serverless cost cap</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>2.14</td>
+<td>Fix serverless query errors</td>
+<td>C</td>
+<td>Can</td>
+<td>The error is read from the rehearsal</td>
+</tr>
+<tr>
+<td>2.15</td>
+<td>Cosmos analytical store</td>
+<td>R</td>
+<td>Person</td>
+<td>Needs a key</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spark-pools">Spark pools<a class="headerlink" href="#spark-pools" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>New ingestion or transform notebook</td>
+<td>VC</td>
+<td>Can</td>
+<td>Proved by running; tables put back afterwards</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Change notebook logic</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Spark SQL and Delta DDL</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Delta MERGE, upsert, SCD2</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Delta schema evolution</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Delta maintenance (OPTIMIZE, VACUUM)</td>
+<td>C</td>
+<td>Can</td>
+<td>B8 and B2, done 4 Dec: OPTIMIZE, VACUUM at 7 days or more, on a trigger</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Parameterise a notebook for a pipeline</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>Shared utility notebooks</td>
+<td>C</td>
+<td>Can</td>
+<td><code>%run</code> of repository notebooks</td>
+</tr>
+<tr>
+<td>3.9</td>
+<td>Scala or Java code</td>
+<td>O</td>
+<td>Later</td>
+<td>Python and Spark SQL cells only. L4</td>
+</tr>
+<tr>
+<td>3.10</td>
+<td>Spark job definition</td>
+<td>O</td>
+<td>Can</td>
+<td>B9: <code>sparkJobDefinition/&lt;Name&gt;.json</code> with its Python in <code>sparkjobs/&lt;Name&gt;/</code>; the platform uploads the code to <code>synapse_job_code</code>; proved by running a temporary copy twice, tables put back</td>
+</tr>
+<tr>
+<td>3.11</td>
+<td>Library management</td>
+<td>C</td>
+<td>Person</td>
+<td>Pool packages live in infrastructure code, not the workspace</td>
+</tr>
+<tr>
+<td>3.12</td>
+<td>Pool configuration</td>
+<td>O</td>
+<td>Person</td>
+<td>Infrastructure code</td>
+</tr>
+<tr>
+<td>3.13</td>
+<td>Runtime upgrade (to 3.5)</td>
+<td>O</td>
+<td>Partly</td>
+<td>Notebook fixes yes; the pool change is infrastructure</td>
+</tr>
+<tr>
+<td>3.14</td>
+<td>Secrets in notebooks</td>
+<td>C</td>
+<td>Partly</td>
+<td>Can move a hard-coded secret to a Key Vault lookup by name; creating the secret is a person's</td>
+</tr>
+<tr>
+<td>3.15</td>
+<td>Spark performance tuning</td>
+<td>C</td>
+<td>Partly</td>
+<td>Code changes yes; production volumes are not available to prove the gain</td>
+</tr>
+<tr>
+<td>3.16</td>
+<td>Data quality checks in Spark</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>3.17</td>
+<td>Spark to and from the dedicated pool</td>
+<td>O</td>
+<td>Partly</td>
+<td>The connector call is allowed; the proof restores Spark tables, not pool tables</td>
+</tr>
+<tr>
+<td>3.18</td>
+<td>Spark failure investigation</td>
+<td>C</td>
+<td>Can</td>
+<td>Run history and step errors (built today)</td>
+</tr>
+<tr>
+<td>3.19</td>
+<td>Structured streaming</td>
+<td>R</td>
+<td>Later</td>
+<td>A stream never finishes, so it cannot be proved by one run. L5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pipelines">Pipelines<a class="headerlink" href="#pipelines" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>New Copy ingestion</td>
+<td>VC</td>
+<td>Can</td>
+<td>With a linked service that already exists</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Linked service</td>
+<td>C</td>
+<td>Person</td>
+<td>Needs a credential. L6: the agent drafts the definition with Key Vault references only, for a person to complete</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Dataset (parameterised)</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Self-hosted integration runtime</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Azure or managed VNet integration runtime</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Schedule trigger</td>
+<td>VC</td>
+<td>Can</td>
+<td>B2, done 4 Dec: checked, next fire times shown, proved as a stopped copy, put in place stopped after merge</td>
+</tr>
+<tr>
+<td>4.7</td>
+<td>Tumbling window trigger</td>
+<td>O</td>
+<td>Can</td>
+<td>B2, done 4 Dec</td>
+</tr>
+<tr>
+<td>4.8</td>
+<td>Storage event trigger</td>
+<td>O</td>
+<td>Can</td>
+<td>B2, done 4 Dec: only folders under <code>lake_locations</code></td>
+</tr>
+<tr>
+<td>4.9</td>
+<td>Custom event trigger</td>
+<td>R</td>
+<td>Person</td>
+<td>Event Grid topic</td>
+</tr>
+<tr>
+<td>4.10</td>
+<td>Parameters and variables</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.11</td>
+<td>Control-flow activities</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.12</td>
+<td>Execute Pipeline orchestration</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.13</td>
+<td>Stored procedure activity</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.14</td>
+<td>Notebook / Spark job activity</td>
+<td>VC</td>
+<td>Can</td>
+<td>Pipeline and notebooks proved together</td>
+</tr>
+<tr>
+<td>4.15</td>
+<td>Script activity</td>
+<td>C</td>
+<td>Can</td>
+<td>SQL checked by the guard</td>
+</tr>
+<tr>
+<td>4.16</td>
+<td>Web / Webhook activity</td>
+<td>C</td>
+<td>Partly</td>
+<td>B7, done 4 Dec: a Web step may refresh a Power BI dataset with the workspace identity; any other outside call is a person's</td>
+</tr>
+<tr>
+<td>4.17</td>
+<td>Get Metadata, Validation, Delete</td>
+<td>C</td>
+<td>Partly</td>
+<td>Get Metadata and Validation work. Delete is refused: files a proof deletes are not put back</td>
+</tr>
+<tr>
+<td>4.18</td>
+<td>Other activities (Function, Databricks, SSIS)</td>
+<td>O</td>
+<td>Later</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>4.19</td>
+<td>Error handling and retries</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.20</td>
+<td>Metadata-driven framework (config rows)</td>
+<td>VC</td>
+<td>Partly</td>
+<td>Pipeline yes. A config row is a data change in a migration; on Synapse a row change to a replicated config table is refused (found live)</td>
+</tr>
+<tr>
+<td>4.21</td>
+<td>Incremental / watermark load</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.22</td>
+<td>CDC from a source</td>
+<td>O</td>
+<td>Person</td>
+<td>The source DBA enables CDC</td>
+</tr>
+<tr>
+<td>4.23</td>
+<td>Mapping data flow</td>
+<td>C</td>
+<td>Can</td>
+<td>B10: <code>dataflow/&lt;Name&gt;.json</code> over repository datasets; proved through the pipeline that calls it (temporary copies), or on its own through a one-step pipeline. Sinks that recreate or truncate, and pre/post SQL, are a person's</td>
+</tr>
+<tr>
+<td>4.24</td>
+<td>Copy and data flow performance</td>
+<td>O</td>
+<td>Partly</td>
+<td>Settings yes; volume not available</td>
+</tr>
+<tr>
+<td>4.25</td>
+<td>Copy fault tolerance and logging</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>4.26</td>
+<td>Source schema drift</td>
+<td>C</td>
+<td>Partly</td>
+<td>Within one repository yes. When the layers live in two repositories it needs one ticket split across both (L8)</td>
+</tr>
+<tr>
+<td>4.27</td>
+<td>File ingestion patterns</td>
+<td>C</td>
+<td>Partly</td>
+<td>With an existing linked service</td>
+</tr>
+<tr>
+<td>4.28</td>
+<td>REST API ingestion</td>
+<td>O</td>
+<td>Person</td>
+<td>API credential</td>
+</tr>
+<tr>
+<td>4.29</td>
+<td>Failed run investigation and rerun</td>
+<td>VC</td>
+<td>Can</td>
+<td>Run history and step errors (built today). A rerun in production is a person's</td>
+</tr>
+<tr>
+<td>4.30</td>
+<td>Pipeline alerting</td>
+<td>C</td>
+<td>Later</td>
+<td>Alerts live in Azure Monitor (infrastructure). A failure branch that calls a notification pipeline is Can</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-explorer-and-synapse-link">Data Explorer and Synapse Link<a class="headerlink" href="#data-explorer-and-synapse-link" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Data Explorer pools</td>
+<td>R</td>
+<td>Retired</td>
+<td>Retired 7 Oct 2025</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Synapse Link for Cosmos DB</td>
+<td>R</td>
+<td>Retired</td>
+<td>Not for new projects; replaced by Fabric mirroring</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Synapse Link for SQL</td>
+<td>O</td>
+<td>Person</td>
+<td>Fabric mirroring is recommended instead</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Synapse Link for Dataverse</td>
+<td>O</td>
+<td>Retired</td>
+<td>Export to Data Lake stops 30 Nov 2026</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>Link troubleshooting</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="operations-cicd-governance">Operations, CI/CD, governance<a class="headerlink" href="#operations-cicd-governance" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Git integration setup</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Feature branch, pull request, publish</td>
+<td>VC</td>
+<td>Can</td>
+<td>That is the agent's whole route</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Release pipeline (YAML)</td>
+<td>O</td>
+<td>Later</td>
+<td>Release definitions are protected paths. L9</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Custom parameterisation file</td>
+<td>C</td>
+<td>Later</td>
+<td>L9</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>SQL project CI/CD</td>
+<td>C</td>
+<td>Partly</td>
+<td>B4 applies merged project changes to non-production; the customer's release pipeline still builds and publishes the dacpac</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>Infrastructure as code</td>
+<td>O</td>
+<td>Partly</td>
+<td>Terraform is checked with fmt and validate, never planned or applied</td>
+</tr>
+<tr>
+<td>6.7</td>
+<td>Synapse RBAC requests</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.8</td>
+<td>Storage access for the workspace</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.9</td>
+<td>Managed identity credentials</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.10</td>
+<td>Managed private endpoints</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.11</td>
+<td>Network hardening</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.12</td>
+<td>Key Vault and secret rotation</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.13</td>
+<td>Monitoring and diagnostics</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.14</td>
+<td>Purview integration</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.15</td>
+<td>Cost control</td>
+<td>O</td>
+<td>Partly</td>
+<td>Schedules (B2), maintenance and the pool's idle pause (B67); capacity and budgets are a person's</td>
+</tr>
+<tr>
+<td>6.16</td>
+<td>Auditing and compliance</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.17</td>
+<td>Backup and DR</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>6.18</td>
+<td>Workspace housekeeping</td>
+<td>O</td>
+<td>Can</td>
+<td>B3, done 4 Dec: retire in the plan, a person approves, nothing may still use it, removed from non-production after merge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cross-cutting-ticket-types">Cross-cutting ticket types<a class="headerlink" href="#cross-cutting-ticket-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ticket type</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1</td>
+<td>New source ingestion</td>
+<td>VC</td>
+<td>Partly</td>
+<td>With an existing linked service; a new connection is a person's (L6 drafts it)</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>New medallion object</td>
+<td>VC</td>
+<td>Can</td>
+<td>Ticket #83 will be the first live Synapse run</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>Schema change through the layers</td>
+<td>VC</td>
+<td>Partly</td>
+<td>One repository yes; two repositories need L8</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>Data quality rule</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>7.5</td>
+<td>Defect: wrong numbers</td>
+<td>VC</td>
+<td>Can</td>
+<td>B1, done 4 Dec: the planner and engineer run grouped read-only queries to find where the numbers break</td>
+</tr>
+<tr>
+<td>7.6</td>
+<td>Defect: failed run</td>
+<td>VC</td>
+<td>Can</td>
+<td>Built today</td>
+</tr>
+<tr>
+<td>7.7</td>
+<td>Performance problem</td>
+<td>C</td>
+<td>Partly</td>
+<td></td>
+</tr>
+<tr>
+<td>7.8</td>
+<td>Backfill / reprocessing</td>
+<td>C</td>
+<td>Later</td>
+<td>Running in production is a person's. L10: the agent prepares a parameterised rerun plan and proves it in non-production</td>
+</tr>
+<tr>
+<td>7.9</td>
+<td>Decommission</td>
+<td>O</td>
+<td>Can</td>
+<td>B3, done 4 Dec. Tables: dropping one loses data, so it stays with the destructive-change sign-off</td>
+</tr>
+<tr>
+<td>7.10</td>
+<td>Migration from SQL Server or SSIS</td>
+<td>C</td>
+<td>Partly</td>
+<td>Object by object yes; there is no SSIS reader</td>
+</tr>
+<tr>
+<td>7.11</td>
+<td>Migration to Fabric</td>
+<td>O</td>
+<td>Later</td>
+<td>L11</td>
+</tr>
+<tr>
+<td>7.12</td>
+<td>Documentation and lineage</td>
+<td>C</td>
+<td>Later</td>
+<td>L12: answered from the estate map and the repository</td>
+</tr>
+<tr>
+<td>7.13</td>
+<td>Ad hoc analysis</td>
+<td>C</td>
+<td>Can</td>
+<td>Built 4 Dec (warehouse and SQL pools)</td>
+</tr>
+<tr>
+<td>7.14</td>
+<td>Access request</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>7.15</td>
+<td>Upgrade and deprecation work</td>
+<td>O</td>
+<td>Partly</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="microsoft-fabric">Microsoft Fabric<a class="headerlink" href="#microsoft-fabric" title="Permanent link">&para;</a></h2>
+<h3 id="lakehouse">Lakehouse<a class="headerlink" href="#lakehouse" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LH-01</td>
+<td>Create a lakehouse</td>
+<td>O</td>
+<td>Can</td>
+<td>B11: the <code>.Lakehouse</code> item folder (pack <code>fabric_config</code>), proved as a temporary copy</td>
+</tr>
+<tr>
+<td>LH-02</td>
+<td>Create or evolve a Delta table</td>
+<td>VC</td>
+<td>Can</td>
+<td>In a notebook, proved by running, tables put back</td>
+</tr>
+<tr>
+<td>LH-03</td>
+<td>Add a schema</td>
+<td>C</td>
+<td>Can</td>
+<td>Setup notebook</td>
+</tr>
+<tr>
+<td>LH-04</td>
+<td>Land raw files in Files</td>
+<td>VC</td>
+<td>Partly</td>
+<td>By pipeline or notebook. Files written by a proof are not put back (only tables are)</td>
+</tr>
+<tr>
+<td>LH-05</td>
+<td>OneLake shortcut (internal)</td>
+<td>C</td>
+<td>Can</td>
+<td>B11: <code>shortcuts.metadata.json</code>, OneLake targets in the same workspace</td>
+</tr>
+<tr>
+<td>LH-06</td>
+<td>ADLS / Blob shortcut</td>
+<td>C</td>
+<td>Partly</td>
+<td>B11: ADLS Gen2 under <code>lake_locations</code> through a connection listed in <code>fabric_connections</code>; creating the connection is a person's</td>
+</tr>
+<tr>
+<td>LH-07</td>
+<td>S3 / GCS shortcut</td>
+<td>O</td>
+<td>Person</td>
+<td>Connection</td>
+</tr>
+<tr>
+<td>LH-08</td>
+<td>Dataverse shortcut</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>LH-09</td>
+<td>Shortcut through a gateway</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>LH-10</td>
+<td>OneDrive / SharePoint shortcut</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>LH-11</td>
+<td>Shortcut transformations</td>
+<td>O</td>
+<td>Person</td>
+<td>Not in Git</td>
+</tr>
+<tr>
+<td>LH-12</td>
+<td>Fix a broken shortcut</td>
+<td>C</td>
+<td>Partly</td>
+<td>The definition, yes (B11); an expired credential is a person's</td>
+</tr>
+<tr>
+<td>LH-13</td>
+<td>Table maintenance (OPTIMIZE, VACUUM)</td>
+<td>C</td>
+<td>Can</td>
+<td>B8 and B2, done 4 Dec: OPTIMIZE and VACUUM (7 days or more) in a notebook, on a schedule. The pipeline's lakehouse maintenance step is not in Fabric's published definition yet</td>
+</tr>
+<tr>
+<td>LH-14</td>
+<td>Write settings (V-Order, file size)</td>
+<td>O</td>
+<td>Can</td>
+<td>In the notebook</td>
+</tr>
+<tr>
+<td>LH-15</td>
+<td>SQL analytics endpoint views</td>
+<td>C</td>
+<td>Partly</td>
+<td>Rehearsed on the endpoint as warehouse SQL; the endpoint has no Git item (preview)</td>
+</tr>
+<tr>
+<td>LH-16</td>
+<td>Endpoint metadata sync</td>
+<td>C</td>
+<td>Later</td>
+<td>The Refresh SQL analytics endpoint step is not in Fabric's published pipeline definition, and Git sync has dropped its workspace id (fabric-cicd issue 1074). Revisit when documented</td>
+</tr>
+<tr>
+<td>LH-17</td>
+<td>Materialized lake view</td>
+<td>O</td>
+<td>Can</td>
+<td>Spark SQL in a notebook</td>
+</tr>
+<tr>
+<td>LH-18</td>
+<td>MLV refresh in a pipeline</td>
+<td>O</td>
+<td>Later</td>
+<td>As LH-16</td>
+</tr>
+<tr>
+<td>LH-19</td>
+<td>Change Data Feed / table properties</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>LH-20</td>
+<td>Restore a table after a bad load</td>
+<td>O</td>
+<td>Person</td>
+<td>A production action. The agent can prepare the statement</td>
+</tr>
+<tr>
+<td>LH-21</td>
+<td>OneLake security roles</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>LH-22</td>
+<td>ALM settings</td>
+<td>R</td>
+<td>Later</td>
+<td>B11 later</td>
+</tr>
+<tr>
+<td>LH-23</td>
+<td>Move tables between schemas</td>
+<td>R</td>
+<td>Partly</td>
+<td></td>
+</tr>
+<tr>
+<td>LH-24</td>
+<td>Decommission tables or a lakehouse</td>
+<td>O</td>
+<td>Partly</td>
+<td>B3 retires lakehouse items and notebooks; dropping a lakehouse table's data is a person's</td>
+</tr>
+</tbody>
+</table>
+<h3 id="warehouse">Warehouse<a class="headerlink" href="#warehouse" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WH-01</td>
+<td>Create a warehouse</td>
+<td>O</td>
+<td>Partly</td>
+<td>A new warehouse item is a person's; its SQL project files are B4</td>
+</tr>
+<tr>
+<td>WH-02</td>
+<td>Create or alter a table</td>
+<td>VC</td>
+<td>Can</td>
+<td>Script form, or Fabric's own declarative files (B4, done 4 Dec): added columns become ALTER TABLE ADD; retyping, removing and option changes are refused with a reason</td>
+</tr>
+<tr>
+<td>WH-03</td>
+<td>View</td>
+<td>VC</td>
+<td>Can</td>
+<td>Script or declarative (B4)</td>
+</tr>
+<tr>
+<td>WH-04</td>
+<td>Stored procedure</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-05</td>
+<td>Function</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-06</td>
+<td>COPY INTO</td>
+<td>C</td>
+<td>Can</td>
+<td>B6, done 4 Dec: COPY INTO from OneLake or ADLS addresses under <code>lake_locations</code></td>
+</tr>
+<tr>
+<td>WH-07</td>
+<td>CTAS, INSERT…SELECT, MERGE</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-08</td>
+<td>Cross-database query</td>
+<td>C</td>
+<td>Can</td>
+<td>Inside the same workspace</td>
+</tr>
+<tr>
+<td>WH-09</td>
+<td>Zero-copy clone</td>
+<td>O</td>
+<td>Can</td>
+<td>Used by B5 to prove a rebuild on a clone; a clone as the ticket's own goal is a migration (CREATE TABLE ... AS CLONE OF)</td>
+</tr>
+<tr>
+<td>WH-10</td>
+<td>Time travel query</td>
+<td>O</td>
+<td>Can</td>
+<td>As analysis</td>
+</tr>
+<tr>
+<td>WH-11</td>
+<td>Retention window</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-12</td>
+<td>Warehouse snapshot</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-13</td>
+<td>Statistics</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-14</td>
+<td>Object permissions</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-15</td>
+<td>Row-level security</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>WH-16</td>
+<td>Column-level security</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>WH-17</td>
+<td>Dynamic data masking</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>WH-18</td>
+<td>Item sharing</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-19</td>
+<td>Restore a dropped warehouse</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-20</td>
+<td>Fix SQL project build errors</td>
+<td>C</td>
+<td>Partly</td>
+<td>Name and schema errors are caught by the checks; the .sqlproj build itself is not run</td>
+</tr>
+<tr>
+<td>WH-21</td>
+<td>Query performance</td>
+<td>C</td>
+<td>Partly</td>
+<td></td>
+</tr>
+<tr>
+<td>WH-22</td>
+<td>Python UDF from T-SQL (preview)</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="notebooks-spark-job-definitions-environments">Notebooks, Spark job definitions, environments<a class="headerlink" href="#notebooks-spark-job-definitions-environments" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NB-01</td>
+<td>PySpark notebook</td>
+<td>VC</td>
+<td>Can</td>
+<td>Live, ticket #81</td>
+</tr>
+<tr>
+<td>NB-02</td>
+<td>Spark SQL notebook</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>NB-03</td>
+<td>Python (non-Spark) notebook</td>
+<td>C</td>
+<td>Partly</td>
+<td>Checked like PySpark; outside calls are refused, so API pulls are a person's connection</td>
+</tr>
+<tr>
+<td>NB-04</td>
+<td>T-SQL notebook</td>
+<td>O</td>
+<td>Later</td>
+<td>L13</td>
+</tr>
+<tr>
+<td>NB-05</td>
+<td>Parameterise a notebook</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>NB-06</td>
+<td>Default lakehouse and cross-stage references</td>
+<td>VC</td>
+<td>Can</td>
+<td>Logical ids across items</td>
+</tr>
+<tr>
+<td>NB-07</td>
+<td><code>runMultiple</code> orchestration</td>
+<td>C</td>
+<td>Partly</td>
+<td>Allowed for repository notebooks; the proof runs them for real</td>
+</tr>
+<tr>
+<td>NB-08</td>
+<td>notebookutils for files and secrets</td>
+<td>C</td>
+<td>Partly</td>
+<td>Secrets by name only</td>
+</tr>
+<tr>
+<td>NB-09</td>
+<td>mssparkutils to notebookutils</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>NB-10</td>
+<td>Shared code (helper notebook or wheel)</td>
+<td>C</td>
+<td>Partly</td>
+<td>Helper notebooks and pinned PyPI packages (B12); a custom wheel upload is refused, a person uploads it</td>
+</tr>
+<tr>
+<td>NB-11</td>
+<td>Environment libraries and Spark settings</td>
+<td>C</td>
+<td>Can</td>
+<td>B12: pinned <code>name==version</code> PyPI packages, <code>spark.sql.*</code> settings only</td>
+</tr>
+<tr>
+<td>NB-12</td>
+<td>Runtime upgrade</td>
+<td>O</td>
+<td>Can</td>
+<td>B12: <code>runtime_version</code> in <code>Setting/Sparkcompute.yml</code>, proved as a temporary copy</td>
+</tr>
+<tr>
+<td>NB-13</td>
+<td>Spark job definition</td>
+<td>O</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>NB-14</td>
+<td>High-concurrency sessions</td>
+<td>O</td>
+<td>Person</td>
+<td>Workspace setting</td>
+</tr>
+<tr>
+<td>NB-15</td>
+<td>Spark performance tuning</td>
+<td>C</td>
+<td>Partly</td>
+<td></td>
+</tr>
+<tr>
+<td>NB-16</td>
+<td>Streaming</td>
+<td>R</td>
+<td>Later</td>
+<td>L5</td>
+</tr>
+<tr>
+<td>NB-17</td>
+<td>Data quality checks</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>NB-18</td>
+<td>Unit tests (pytest)</td>
+<td>O</td>
+<td>Can</td>
+<td>Python pack in the runner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-pipelines-and-data-factory">Data pipelines and Data Factory<a class="headerlink" href="#data-pipelines-and-data-factory" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PL-01</td>
+<td>Copy from a cloud source</td>
+<td>VC</td>
+<td>Can</td>
+<td>With an existing connection the policy allows</td>
+</tr>
+<tr>
+<td>PL-02</td>
+<td>On-premises source through a gateway</td>
+<td>VC</td>
+<td>Partly</td>
+<td>With an existing gateway connection</td>
+</tr>
+<tr>
+<td>PL-03</td>
+<td>Copy job</td>
+<td>VC</td>
+<td>Can</td>
+<td>B13: <code>copyjob-content.json</code>, connections from <code>fabric_connections</code>, same workspace</td>
+</tr>
+<tr>
+<td>PL-04</td>
+<td>Metadata-driven framework</td>
+<td>VC</td>
+<td>Can</td>
+<td>Config rows as a migration in the warehouse</td>
+</tr>
+<tr>
+<td>PL-05</td>
+<td>Watermark load</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-06</td>
+<td>CDC ingestion</td>
+<td>C</td>
+<td>Partly</td>
+<td>Copy job CDC with B13; enabling CDC at the source is a person's</td>
+</tr>
+<tr>
+<td>PL-07</td>
+<td>Notebook, Spark job, procedure, script steps</td>
+<td>VC</td>
+<td>Can</td>
+<td>B7, done 4 Dec: the Spark job definition step is allowed, without code overrides</td>
+</tr>
+<tr>
+<td>PL-08</td>
+<td>Invoke child pipeline</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-09</td>
+<td>Control flow</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-10</td>
+<td>Parameters, variables, variable library</td>
+<td>VC</td>
+<td>Can</td>
+<td>Parameters and variables in pipelines; the variable library item is B14</td>
+</tr>
+<tr>
+<td>PL-11</td>
+<td>Web / Webhook</td>
+<td>C</td>
+<td>Person</td>
+<td>Calling an outside API needs a connection and a credential</td>
+</tr>
+<tr>
+<td>PL-12</td>
+<td>Teams / Outlook notifications</td>
+<td>VC</td>
+<td>Person</td>
+<td>Teams and Outlook steps need an Office 365 connection owned by a real user; a service principal cannot own one, so an agent's proof cannot run them</td>
+</tr>
+<tr>
+<td>PL-13</td>
+<td>Schedule a pipeline</td>
+<td>VC</td>
+<td>Can</td>
+<td>B2, done 4 Dec: <code>schedules/&lt;Item&gt;.&lt;Type&gt;.json</code>, put in place switched off after merge</td>
+</tr>
+<tr>
+<td>PL-14</td>
+<td>Event trigger (Activator)</td>
+<td>C</td>
+<td>Later</td>
+<td>L14</td>
+</tr>
+<tr>
+<td>PL-15</td>
+<td>Dataflow Gen2</td>
+<td>C</td>
+<td>Partly</td>
+<td>Proved by deploying a temporary copy; Fabric does not let a service principal refresh a dataflow, so a person refreshes it once after merge</td>
+</tr>
+<tr>
+<td>PL-16</td>
+<td>Dataflow parameters, incremental refresh</td>
+<td>O</td>
+<td>Partly</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-17</td>
+<td>Mapping data flow transforms in Dataflow Gen2</td>
+<td>O</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-18</td>
+<td>Connections and credentials</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-19</td>
+<td>Gateway install or upgrade</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-20</td>
+<td>Maintenance, endpoint refresh and MLV refresh steps</td>
+<td>C</td>
+<td>Partly</td>
+<td>Copy job and Spark job steps yes (B7). Maintenance, endpoint and MLV refresh steps: see LH-13, LH-16</td>
+</tr>
+<tr>
+<td>PL-21</td>
+<td>Failed run investigation, retries, timeouts</td>
+<td>VC</td>
+<td>Can</td>
+<td>Built today</td>
+</tr>
+<tr>
+<td>PL-22</td>
+<td>Airflow job</td>
+<td>R</td>
+<td>Later</td>
+<td>The Airflow pack checks DAGs in the runner; the Fabric item is L15</td>
+</tr>
+<tr>
+<td>PL-23</td>
+<td>dbt job</td>
+<td>O</td>
+<td>Partly</td>
+<td>The dbt pack builds and tests the project; the Fabric item is L15</td>
+</tr>
+<tr>
+<td>PL-24</td>
+<td>Mount ADF</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-25</td>
+<td>Functions activity (UDF)</td>
+<td>O</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>PL-26</td>
+<td>Approval activity</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="mirroring">Mirroring<a class="headerlink" href="#mirroring" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MR-01</td>
+<td>Mirror Azure SQL</td>
+<td>C</td>
+<td>Person</td>
+<td>Source permissions and a connection</td>
+</tr>
+<tr>
+<td>MR-02</td>
+<td>Mirror SQL Server</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>MR-03</td>
+<td>Mirror Snowflake</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>MR-04</td>
+<td>Mirror Cosmos DB</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>MR-05</td>
+<td>Mirror Databricks catalog</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>MR-06</td>
+<td>Other mirroring sources</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>MR-07</td>
+<td>Open mirroring</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>MR-08</td>
+<td>Add or remove mirrored tables</td>
+<td>C</td>
+<td>Later</td>
+<td>L16: the table list in <code>mirroring.json</code></td>
+</tr>
+<tr>
+<td>MR-09</td>
+<td>Silver on top of mirrored data</td>
+<td>C</td>
+<td>Can</td>
+<td>Notebooks and views over the mirrored tables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="real-time-intelligence">Real-Time Intelligence<a class="headerlink" href="#real-time-intelligence" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT-01</td>
+<td>Eventstream</td>
+<td>O</td>
+<td>Later</td>
+<td>L17</td>
+</tr>
+<tr>
+<td>RT-02</td>
+<td>Eventhouse and KQL database</td>
+<td>O</td>
+<td>Later</td>
+<td>L17</td>
+</tr>
+<tr>
+<td>RT-03</td>
+<td>KQL schema change</td>
+<td>O</td>
+<td>Later</td>
+<td>L17</td>
+</tr>
+<tr>
+<td>RT-04</td>
+<td>OneLake availability for KQL</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>RT-05</td>
+<td>KQL queryset</td>
+<td>O</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>RT-06</td>
+<td>Real-time dashboard</td>
+<td>O</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>RT-07</td>
+<td>Activator rule</td>
+<td>O</td>
+<td>Later</td>
+<td>L14</td>
+</tr>
+<tr>
+<td>RT-08</td>
+<td>Job-failure alerts</td>
+<td>C</td>
+<td>Later</td>
+<td>L14</td>
+</tr>
+<tr>
+<td>RT-09</td>
+<td>KQL activity</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="semantic-models-the-data-engineers-part">Semantic models (the data engineer's part)<a class="headerlink" href="#semantic-models-the-data-engineers-part" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PBI-01</td>
+<td>Direct Lake model over gold</td>
+<td>O</td>
+<td>Can</td>
+<td>B15: a new <code>.SemanticModel</code> folder in TMDL with Direct Lake partitions</td>
+</tr>
+<tr>
+<td>PBI-02</td>
+<td>Add or remove a table or column in the model</td>
+<td>VC</td>
+<td>Can</td>
+<td>B15: TMDL table files, proved as a temporary copy</td>
+</tr>
+<tr>
+<td>PBI-03</td>
+<td>Direct Lake fallback</td>
+<td>C</td>
+<td>Partly</td>
+<td>OPTIMIZE and V-Order in notebooks</td>
+</tr>
+<tr>
+<td>PBI-04</td>
+<td>Refresh after load</td>
+<td>VC</td>
+<td>Can</td>
+<td>The semantic model refresh step is allowed</td>
+</tr>
+<tr>
+<td>PBI-05</td>
+<td>Import refresh failures</td>
+<td>C</td>
+<td>Person</td>
+<td>Credentials and gateway</td>
+</tr>
+<tr>
+<td>PBI-06</td>
+<td>DAX measure</td>
+<td>VC</td>
+<td>Can</td>
+<td>B15. Measures are validated by Fabric when the temporary copy is created; their values are not yet tested</td>
+</tr>
+<tr>
+<td>PBI-07</td>
+<td>Model RLS roles</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>PBI-08</td>
+<td>Report visuals</td>
+<td>VC</td>
+<td>Person</td>
+<td>A BI developer's work, not data engineering</td>
+</tr>
+<tr>
+<td>PBI-09</td>
+<td>Rebind a report</td>
+<td>C</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>PBI-10</td>
+<td>Translytical task flow</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sql-database-functions-variable-libraries">SQL database, functions, variable libraries<a class="headerlink" href="#sql-database-functions-variable-libraries" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB-01</td>
+<td>Create a Fabric SQL database</td>
+<td>O</td>
+<td>Partly</td>
+<td>As WH-01</td>
+</tr>
+<tr>
+<td>DB-02</td>
+<td>Schema change in a SQL database</td>
+<td>C</td>
+<td>Can</td>
+<td>B4</td>
+</tr>
+<tr>
+<td>DB-03</td>
+<td>Reference data by post-deployment script</td>
+<td>O</td>
+<td>Later</td>
+<td>Pre and post-deployment scripts in a project are not run yet</td>
+</tr>
+<tr>
+<td>DB-04</td>
+<td>Database options</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>DB-05</td>
+<td>User data function</td>
+<td>O</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>DB-06</td>
+<td>Variable library</td>
+<td>C</td>
+<td>Can</td>
+<td>B14: <code>variables.json</code> and value sets; anything that looks like a secret is refused</td>
+</tr>
+<tr>
+<td>DB-07</td>
+<td>Replace hard-coded ids with variables</td>
+<td>C</td>
+<td>Can</td>
+<td>B14 with the pipeline and notebook packs</td>
+</tr>
+<tr>
+<td>DB-08</td>
+<td>GraphQL API</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+<tr>
+<td>DB-09</td>
+<td>Cosmos DB in Fabric</td>
+<td>R</td>
+<td>Later</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="operations-cicd-governance_1">Operations, CI/CD, governance<a class="headerlink" href="#operations-cicd-governance_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS-01</td>
+<td>Connect a workspace to Git</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-02</td>
+<td>Branch, commit, update</td>
+<td>VC</td>
+<td>Can</td>
+<td>The agent's route, with preview copies on the canvas</td>
+</tr>
+<tr>
+<td>OPS-03</td>
+<td>Deployment pipeline stages</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-04</td>
+<td>Deployment rules / <code>parameter.yml</code></td>
+<td>C</td>
+<td>Later</td>
+<td>L9</td>
+</tr>
+<tr>
+<td>OPS-05</td>
+<td>fabric-cicd release</td>
+<td>O</td>
+<td>Later</td>
+<td>L9</td>
+</tr>
+<tr>
+<td>OPS-06</td>
+<td>REST automation scripts</td>
+<td>C</td>
+<td>Partly</td>
+<td>Python pack; the scripts are not run</td>
+</tr>
+<tr>
+<td>OPS-07</td>
+<td>Workspace roles</td>
+<td>VC</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-08</td>
+<td>OneLake security for viewers</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>OPS-09</td>
+<td>Workspace settings</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-10</td>
+<td>Domains</td>
+<td>R</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-11</td>
+<td>Labels and Purview</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-12</td>
+<td>Capacity and cost</td>
+<td>C</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>OPS-13</td>
+<td>Workspace monitoring and alerts</td>
+<td>C</td>
+<td>Later</td>
+<td>L14</td>
+</tr>
+<tr>
+<td>OPS-14</td>
+<td>Lineage and documentation</td>
+<td>C</td>
+<td>Later</td>
+<td>L12</td>
+</tr>
+<tr>
+<td>OPS-15</td>
+<td>Rerun, backfill, rollback</td>
+<td>O</td>
+<td>Partly</td>
+<td>A revert is a pull request; running in production is a person's</td>
+</tr>
+<tr>
+<td>OPS-16</td>
+<td>Secrets and connection hand-over</td>
+<td>O</td>
+<td>Person</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="typical-ticket-types">Typical ticket types<a class="headerlink" href="#typical-ticket-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ticket type</th>
+<th>Freq</th>
+<th>Verdict</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TT-01</td>
+<td>New source ingestion</td>
+<td>VC</td>
+<td>Partly</td>
+<td>With an existing connection; Copy job B13</td>
+</tr>
+<tr>
+<td>TT-02</td>
+<td>Silver transformation</td>
+<td>VC</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>TT-03</td>
+<td>Gold model</td>
+<td>VC</td>
+<td>Can</td>
+<td>Tables, views and procedures, and the semantic model (B15)</td>
+</tr>
+<tr>
+<td>TT-04</td>
+<td>Schema change</td>
+<td>VC</td>
+<td>Partly</td>
+<td>Code layers and the semantic model (B15) yes; when the layers live in two repositories it needs L8</td>
+</tr>
+<tr>
+<td>TT-05</td>
+<td>Data quality rule</td>
+<td>C</td>
+<td>Can</td>
+<td></td>
+</tr>
+<tr>
+<td>TT-06</td>
+<td>Defect: wrong numbers</td>
+<td>VC</td>
+<td>Can</td>
+<td>B1, done 4 Dec</td>
+</tr>
+<tr>
+<td>TT-07</td>
+<td>Defect: failed run</td>
+<td>VC</td>
+<td>Can</td>
+<td>Built today</td>
+</tr>
+<tr>
+<td>TT-08</td>
+<td>Performance problem</td>
+<td>C</td>
+<td>Partly</td>
+<td></td>
+</tr>
+<tr>
+<td>TT-09</td>
+<td>Backfill</td>
+<td>C</td>
+<td>Later</td>
+<td>L10</td>
+</tr>
+<tr>
+<td>TT-10</td>
+<td>Decommission</td>
+<td>O</td>
+<td>Can</td>
+<td>B3, done 4 Dec</td>
+</tr>
+<tr>
+<td>TT-11</td>
+<td>Migration</td>
+<td>O</td>
+<td>Partly</td>
+<td>Object by object</td>
+</tr>
+<tr>
+<td>TT-12</td>
+<td>Lineage and documentation</td>
+<td>C</td>
+<td>Later</td>
+<td>L12</td>
+</tr>
+<tr>
+<td>TT-13</td>
+<td>Ad hoc analysis</td>
+<td>VC</td>
+<td>Partly</td>
+<td>Warehouse yes (built 4 Dec); lakehouse tables need a Spark path (L19)</td>
+</tr>
+<tr>
+<td>TT-14</td>
+<td>Access request</td>
+<td>VC</td>
+<td>Person</td>
+<td></td>
+</tr>
+<tr>
+<td>TT-15</td>
+<td>Environment and config change</td>
+<td>C</td>
+<td>Can</td>
+<td>B12 and B14</td>
+</tr>
+<tr>
+<td>TT-16</td>
+<td>Alerting</td>
+<td>C</td>
+<td>Person</td>
+<td>Teams and Outlook need a user-owned connection (PL-12); Activator rules are L14</td>
+</tr>
+<tr>
+<td>TT-17</td>
+<td>Security and compliance</td>
+<td>O</td>
+<td>Later</td>
+<td>L1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-is-being-built-in-order">What is being built, in order<a class="headerlink" href="#what-is-being-built-in-order" title="Permanent link">&para;</a></h2>
+<p>Synapse and Fabric only, ordered by how often the work comes up.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What</th>
+<th>Unlocks</th>
+<th>Platforms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td>Read a run's history and step errors</td>
+<td>Failed-run tickets (the most common on both)</td>
+<td>Both. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B1</td>
+<td>The engineer can run grouped, read-only queries while fixing a defect</td>
+<td>Wrong-numbers defects</td>
+<td>Both. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Schedules and triggers</td>
+<td>Schedule changes, maintenance jobs, event-driven loads</td>
+<td>Synapse <code>trigger/</code>; Fabric item schedules. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Retire an existing object, with a dependency check and plan approval</td>
+<td>Decommission, housekeeping</td>
+<td>Both. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B4</td>
+<td>SQL database projects (declarative <code>.sql</code>, turned into statements and rehearsed; <strong>done 4 Dec</strong>, the .sqlproj build itself not run)</td>
+<td>Fabric Warehouse and SQL database in their own Git format; Synapse pools kept as <code>.sqlproj</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Table rebuilds proved on a copy (CTAS and rename, distribution change, column type change)</td>
+<td>Distribution, skew and type changes</td>
+<td>Synapse; Fabric via clone. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B6</td>
+<td>COPY INTO and external tables within <code>lake_locations</code> (<strong>done 4 Dec</strong>; CETAS left out: it writes files a rehearsal cannot take back)</td>
+<td>Loads from the lake into a pool or warehouse</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>B7 (<strong>done 4 Dec</strong>, narrower than planned: Spark job and Copy job steps on Fabric, a Power BI refresh Web step on Synapse; Teams/Outlook need a user-owned connection, Delete is not reversible in a proof, maintenance and endpoint refresh steps are not in Fabric's published definition)</td>
+<td>More pipeline steps: Delete in the lake; lakehouse maintenance; SQL endpoint and MLV refresh; Spark job definition; Teams and Outlook with an existing connection; Web to listed Microsoft hosts</td>
+<td>Maintenance, notifications, Power BI refresh, pause and resume</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>VACUUM at the default retention (7 days) or longer</td>
+<td>Delta maintenance</td>
+<td>Both. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B9</td>
+<td>Synapse Spark job definitions</td>
+<td>Batch Spark jobs</td>
+<td>Synapse. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B10</td>
+<td>Synapse mapping data flows</td>
+<td>Visual transforms</td>
+<td>Synapse. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B11</td>
+<td>Lakehouse item: creation, OneLake shortcuts, shortcuts over existing connections</td>
+<td>Shortcut tickets</td>
+<td>Fabric. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B12</td>
+<td>Environment item: libraries and Spark settings</td>
+<td>Library and runtime tickets</td>
+<td>Fabric. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B13</td>
+<td>Copy job item</td>
+<td>The most common Fabric ingestion route</td>
+<td>Fabric. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B14</td>
+<td>Variable library item</td>
+<td>Environment-specific values</td>
+<td>Fabric. <strong>Done 4 Dec</strong></td>
+</tr>
+<tr>
+<td>B15</td>
+<td>Semantic model (TMDL): tables, columns, measures</td>
+<td>Model changes after a gold change</td>
+<td>Fabric. <strong>Done 4 Dec</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Later (L1–L19): security objects with mandatory approval; Delta feature checks for serverless; lake database designer;
+Scala cells; streaming; drafted linked services; other activities; one ticket across several repositories; release
+definitions; backfill plans; Synapse-to-Fabric migration; lineage and documentation answers; T-SQL notebooks;
+Activator and alerts; dbt and Airflow Fabric items; mirroring table lists; Real-Time Intelligence; analysis over
+lakehouse tables.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../reference/where-secrets-are-kept/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Where secrets are kept">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Where secrets are kept
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../release-notes/" class="md-footer__link md-footer__link--next" aria-label="Next: Release notes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Release notes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mearewright. Version 0.4.11.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

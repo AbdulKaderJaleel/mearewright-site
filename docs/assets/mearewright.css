@@ -1,0 +1,43 @@
+/* Mearewright documentation: the brand's ink, light and stake green on Material for MkDocs. Plex is served by the
+   site itself (/fonts), the same files the home page uses, so no outside font host is called. */
+@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --md-primary-fg-color: #13202A;
+  --md-primary-fg-color--light: #1A2B37;
+  --md-primary-fg-color--dark: #0C161D;
+  --md-primary-bg-color: #E8EEF0;
+  --md-accent-fg-color: #0B7A63;
+  --md-accent-fg-color--transparent: rgba(11, 122, 99, .1);
+  --md-typeset-a-color: #0B7A63;
+  --md-text-font: "Plex";
+  --md-code-font: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #13202A;
+  --md-default-fg-color: #E8EEF0;
+  --md-default-fg-color--light: #C9D4D9;
+  --md-default-fg-color--lighter: #9FB0B8;
+  --md-default-fg-color--lightest: #4A5B66;
+  --md-code-bg-color: #1A2B37;
+  --md-accent-fg-color: #3FBF9C;
+  --md-typeset-a-color: #3FBF9C;
+  --md-footer-bg-color: #0C161D;
+}
+.md-header, .md-tabs { background-color: #13202A; }
+.md-header__title { font-weight: 600; letter-spacing: -0.01em; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { font-weight: 600; letter-spacing: -0.015em; }
+.md-typeset h1 { color: var(--md-default-fg-color); }
+.md-typeset { font-size: .8rem; line-height: 1.6; }
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) th { background: var(--md-code-bg-color); font-weight: 600; }
+.mw-hero { padding: .5rem 0 1rem; max-width: 46rem; }
+.mw-hero h1 { font-size: 2rem; margin-bottom: .6rem; }
+.mw-hero p { font-size: .95rem; }
+.md-typeset .grid.cards > ul > li { border-color: rgba(11, 122, 99, .25); }
+.md-typeset .grid.cards > ul > li:hover { border-color: #0B7A63; box-shadow: none; }
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li { border-color: rgba(63, 191, 156, .25); }
+.md-typeset .grid.cards > ul > li hr { border-color: rgba(11, 122, 99, .25); }
+.md-footer-meta { font-size: .64rem; }
