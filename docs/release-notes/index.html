@@ -2452,6 +2452,13 @@ service must be restarted. The installer and <code>Update-Mearewright.ps1</code>
   versioning, routines with what they read, write and throw, and the column names that carry more than one type,
   read from the source's SQL by a parser. The agents plan from it and save it beside the migration map
   (<code>inventory.md</code>, <code>inventory.json</code>) instead of copying tables by hand. SQL Server and Synapse sources.</li>
+<li>A ticket that depends on another ticket this installation already merged no longer waits for the work item to
+  be closed in the ticketing tool.</li>
+<li><strong>Token budget.</strong> A resume renews a task's budget; a task with under a quarter left asks before it builds; three
+  quarters spent is said on the ticket; the stop message no longer repeats an earlier run's failed checks.</li>
+<li><strong>Send back</strong> offers engineering only when the stop came after planning and the plan's approval stands, and
+  says which plan version it would build.</li>
+<li>Agents' notebooks may import <code>random</code> (and bisect, heapq, operator, copy, textwrap, difflib).</li>
 </ul>
 <p>After installing: nothing to set. Teams that want every part's plan approved by a person add
 <code>split_parts_need_approval: true</code> under <code>limits</code> in the policy.</p>
