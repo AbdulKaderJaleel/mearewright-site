@@ -1,0 +1,3011 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+  
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to use, install and trust Mearewright, the governed AI data engineering platform.">
+      
+      
+      
+        <link rel="canonical" href="https://mearewright.com/docs/install/evaluate-on-a-dev-box/">
+      
+      
+        <link rel="prev" href="../windows-server/">
+      
+      
+        <link rel="next" href="../updates/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/mearewright-favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+  <meta property="og:site_name" content="Mearewright documentation">
+  <meta property="og:image" content="https://mearewright.com/og.png">
+
+    
+      
+        <title>Evaluate on a dev box - Mearewright documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/mearewright.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#evaluate-on-a-dev-box" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Mearewright documentation" class="md-header__button md-logo" aria-label="Mearewright documentation" data-md-component="logo">
+      
+  <img src="../../assets/mearewright-mark-reversed.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mearewright documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Evaluate on a dev box
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../using/what-mearewright-does/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Using Mearewright
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../console/the-menu-and-the-top-bar/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  The console
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../windows-server/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Install and run
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../security/overview/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/adding-a-repository/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Platforms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../release-notes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Release notes
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Mearewright documentation" class="md-nav__button md-logo" aria-label="Mearewright documentation" data-md-component="logo">
+      
+  <img src="../../assets/mearewright-mark-reversed.svg" alt="logo">
+
+    </a>
+    Mearewright documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Mearewright
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using Mearewright
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/what-mearewright-does/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Mearewright does
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/give-it-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Give it work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console's pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/a-tasks-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A task's page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/when-a-task-has-stopped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When a task has stopped
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/reviewing-a-pull-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing a pull request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/learning-from-earlier-tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning from earlier tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/estimates-and-splits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estimates and tickets that are too large
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/plans-checked-before-posting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plans checked before anyone sees them
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/documentation-tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/autonomy-levels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autonomy levels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/stopping-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stopping work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/deadlines-and-budgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deadlines and budgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/what-the-agents-will-not-do/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the agents will not do
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using/if-something-looks-wrong/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    If something looks wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The console
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/the-menu-and-the-top-bar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The menu and the top bar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/sign-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sign in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/plan-approvals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan approvals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/a-task-s-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A task's page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/raise-a-ticket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raise a ticket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/estate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/what-the-words-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the words mean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/audit-trail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit trail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/set-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/shadow-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadow mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console/help-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install and run
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Install and run
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on Windows Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate on a dev box
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate on a dev box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-has-to-exist-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What has to exist first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-settings-for-this-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Settings for this installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Settings for this installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-the-sign-in-application-evaluation-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without the sign-in application (evaluation only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-as-a-user-account-evaluation-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents as a user account (evaluation only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fabric-as-applications-azure-devops-as-a-user-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fabric as applications, Azure DevOps as a user account
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-policy-for-this-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Policy for this installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-prove-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Prove it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dry-run-before-a-demonstration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Dry run (before a demonstration)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-operating-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Operating it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-what-this-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. What this is not
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platforms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platforms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/adding-a-repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/connecting-your-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connecting your tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/what-kinds-of-work-the-agents-do/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What kinds of work the agents do
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/what-mearewright-can-be-connected-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Mearewright can be connected to
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/where-secrets-are-kept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where secrets are kept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platforms/synapse-and-fabric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synapse and Fabric, task by task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-has-to-exist-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What has to exist first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-settings-for-this-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Settings for this installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Settings for this installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-the-sign-in-application-evaluation-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without the sign-in application (evaluation only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-as-a-user-account-evaluation-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents as a user account (evaluation only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fabric-as-applications-azure-devops-as-a-user-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fabric as applications, Azure DevOps as a user account
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-policy-for-this-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Policy for this installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-prove-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Prove it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dry-run-before-a-demonstration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Dry run (before a demonstration)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-operating-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Operating it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-what-this-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. What this is not
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="evaluate-on-a-dev-box">Evaluate on a dev box<a class="headerlink" href="#evaluate-on-a-dev-box" title="Permanent link">&para;</a></h1>
+<p>For an evaluation or a demonstration inside a customer's own tenant, run by one person on their own Windows
+machine. It is the real product, not a test mode: people sign in with Microsoft Entra ID, the agents are service
+principals with certificates, and everything is recorded as on a server. The differences from a server
+installation (<a href="../windows-server/">INSTALL-WINDOWS.md</a>`) are that it runs as you instead of a service account, only while you are
+signed in to Windows, and the console is opened on that machine only.</p>
+<p>Scope of this guide: Microsoft Fabric for the data, Azure DevOps for tickets and code. Nothing else is needed.</p>
+<p><strong>Status: written 9 December 2026 and not yet run end to end.</strong> The single-user installer option and the
+single-computer sign-in are new, and Azure DevOps has only ever been reached with a personal token in our own
+tests, never as a service principal. Do one dry run before anyone watches (see "Dry run").</p>
+<h2 id="1-what-has-to-exist-first">1. What has to exist first<a class="headerlink" href="#1-what-has-to-exist-first" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Who</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The machine</td>
+<td>You</td>
+<td>Windows 10/11 or Server 2019+, local administrator, persistent. Nothing else needs installing first: the bundle carries Python, Git and the ODBC driver, and the installer adds whichever is missing (see step 3). Where the agents work as a user account (evaluation only), Azure CLI as well.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Outbound access</td>
+<td>Network team</td>
+<td><code>login.microsoftonline.com</code>, <code>dev.azure.com</code>, <code>api.fabric.microsoft.com</code>, <code>*.datawarehouse.fabric.microsoft.com</code> port 1433, and the model endpoint (<code>api.anthropic.com</code>, or your Foundry or Bedrock address).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Two agent identities</td>
+<td>Entra admin</td>
+<td>App registrations <code>mearewright-author</code> and <code>mearewright-verifier</code>, each with its own certificate, no client secrets. <code>deploy\it\1-entra-agent-identities.ps1</code> creates them. Put both in one security group.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A sign-in application</td>
+<td>Entra admin</td>
+<td>App registration <code>mearewright-console</code>. Redirect address (Web): <code>http://localhost:8080/auth/callback</code>. App roles <code>Mearewright.Admin</code>, <code>Mearewright.Assigner</code>, <code>Mearewright.Reviewer</code>, <code>Mearewright.Auditor</code>; assign yourself Admin and the reviewer their role; require assignment. A client secret for it.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fabric</td>
+<td>Fabric admin</td>
+<td>Tenant setting "Service principals can call Fabric public APIs", scoped to the group in item 3. A development workspace and a preview workspace on a running capacity, both agents Contributor on both. A lakehouse in the development workspace.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Azure DevOps</td>
+<td>Project admin</td>
+<td>Both agents added to the project, each with Basic access (Stakeholder does not include Repos). Author: read and comment on work items, create and push branches under the agreed prefix, raise pull requests. Verifier: read, comment, post statuses. Neither may push to main, bypass policies or complete a pull request. A repository with a first commit on main and a branch policy requiring a human reviewer.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Model access</td>
+<td>Cloud or AI team</td>
+<td>A key or route for Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5, with a monthly limit.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The release bundle and a licence file</td>
+<td>Mearewright</td>
+<td>The signed bundle, <code>mearewright-windows-bundle-&lt;version&gt;-signed.zip</code> (the <code>SHA256SUMS.txt</code> inside it lists every file); the bundle's SHA-256, sent to you separately from the bundle; and <code>licence.json</code> for your organisation: for an evaluation installation, an <strong>evaluation licence</strong>, which Mearewright makes with <code>--evaluation</code> (see step 7 of "Install").</td>
+</tr>
+</tbody>
+</table>
+<p>For a full installation the sign-in application (item 4) is required. Without it, an evaluation installation is
+possible under an evaluation licence (see "Without the sign-in application" below).</p>
+<h2 id="2-install">2. Install<a class="headerlink" href="#2-install" title="Permanent link">&para;</a></h2>
+<p>Every PowerShell command below is typed in Windows PowerShell. Windows does not run scripts that came from
+another computer until it is told to, so in <strong>each</strong> PowerShell window you open for these steps, first type:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="k">Process</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="n">-Force</span>
+</code></pre></div>
+<p>It applies to that window only and ends when the window is closed. If it answers that the setting is overridden
+by a policy, your organisation decides how scripts run: ask your desktop team before going on.</p>
+<ol>
+<li>Copy the bundle to the machine, for example to <code>C:\Temp</code>. In PowerShell, first print the zip's SHA-256 (the
+   second line below) and compare it with the value Mearewright sent you separately: if they differ, stop and tell
+   Mearewright. That comparison is the only check on a first installation that the zip is the one Mearewright
+   made; <code>SHA256SUMS.txt</code> travels inside the same zip, so it finds damage, not a replaced bundle. The installer
+   makes the same comparison itself and stops if the zip differs: give it the value as <code>-ExpectedSha256</code> in step 3.
+   Then mark the zip as safe to open, unzip it, go into the unzipped folder and check every file against
+   <code>SHA256SUMS.txt</code> (this prints nothing when every file is as it was built, and <code>CHANGED</code> with the file's name when
+   one is not):</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Temp</span>
+<span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="p">.\</span><span class="n">mearewright-windows-bundle</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span><span class="n">-signed</span><span class="p">.</span><span class="n">zip</span><span class="p">).</span><span class="n">Hash</span>
+<span class="nb">Unblock-File</span> <span class="p">.\</span><span class="n">mearewright-windows-bundle</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span><span class="n">-signed</span><span class="p">.</span><span class="n">zip</span>
+<span class="nb">Expand-Archive</span> <span class="p">.\</span><span class="n">mearewright-windows-bundle</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span><span class="n">-signed</span><span class="p">.</span><span class="n">zip</span> <span class="n">-DestinationPath</span> <span class="p">.</span>
+<span class="nb">cd </span><span class="p">.\</span><span class="n">mearewright</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span>
+<span class="nb">Get-Content</span> <span class="p">.\</span><span class="n">SHA256SUMS</span><span class="p">.</span><span class="n">txt</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$h</span><span class="p">,</span> <span class="nv">$f</span> <span class="p">=</span> <span class="nv">$_</span> <span class="n">-split</span> <span class="s1">'  '</span><span class="p">,</span> <span class="n">2</span><span class="p">;</span> <span class="k">if</span> <span class="p">((</span><span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="nv">$f</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-ne</span> <span class="nv">$h</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"CHANGED: $f"</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>"The unzipped folder" below is this one, <code>C:\Temp\mearewright-&lt;version&gt;</code>.
+2. Copy <code>mearewright.template.yaml</code> to <code>mearewright.yaml</code> in the unzipped folder and make it match "Settings for
+   this installation" below (and, for an evaluation installation or where Azure DevOps is a user account, the
+   sections after it that apply). The machine check
+   in the next step reads it to know what your settings need.
+3. Check the machine. In any PowerShell (no administrator rights needed), in the unzipped folder:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="nb">Install-Mearewright</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-CheckOnly</span> <span class="n">-Settings</span> <span class="p">.\</span><span class="n">mearewright</span><span class="p">.</span><span class="n">yaml</span>
+</code></pre></div>
+<p>It changes nothing. It lists, for this machine: administrator rights; Python of the version the bundle needs;
+   Git; the ODBC driver; Azure CLI where the settings need it; and whether Microsoft sign-in, Azure DevOps, Fabric,
+   the Fabric SQL endpoint and the model can be reached the way the service will reach them. Each line says
+   "ok", "will install" (the bundle carries it and the installer adds it), "MISSING" or "BLOCKED", with what to
+   do. ("NEEDED" beside administrator rights only means the installation in step 4 needs an elevated PowerShell.)
+   The report is also saved as <code>machine-check.txt</code>; send it to Mearewright if anything is not ok.</p>
+<p>What the installer adds, if missing: a private Python inside <code>C:\Program Files\Mearewright\python</code> (not on the
+   machine's PATH, no other Python touched); MinGit inside <code>C:\Program Files\Mearewright\git</code>, used by Mearewright
+   only; and Microsoft's ODBC Driver 18 for SQL Server with the Visual C++ runtime it needs. Those two are
+   Microsoft's software under Microsoft's licence terms, so the installer asks you to accept them (or give
+   <code>-AcceptMicrosoftLicences</code>). Each file is checked for a valid signature from its publisher before it is run.
+4. Open PowerShell as administrator (right-click, Run as administrator), type the <code>Set-ExecutionPolicy</code> line above,
+   go to the unzipped folder and install:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Temp</span><span class="p">\</span><span class="n">mearewright</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span>
+<span class="p">.\</span><span class="nb">Install-Mearewright</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-SingleUser</span> <span class="n">-Settings</span> <span class="p">.\</span><span class="n">mearewright</span><span class="p">.</span><span class="n">yaml</span> <span class="n">-ExpectedSha256</span> <span class="p">&lt;</span><span class="n">the</span> <span class="n">SHA</span><span class="p">-</span><span class="n">256</span> <span class="n">Mearewright</span> <span class="n">sent</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>The installer first checks the zip (which it finds next to the unzipped folder; otherwise give <code>-Bundle</code>) against
+   that SHA-256 and stops before anything from the bundle is run if it differs. For an evaluation on your own
+   machine with no fingerprint to hand, <code>-SkipFingerprint</code> installs anyway and says so in red.</p>
+<p>Mearewright runs as the person signed in to Windows on this machine, normally you: "you" below is that person.
+   If Windows asked for a separate administrator account when you opened this window, the installer still sets
+   Mearewright up for the person signed in to Windows, and prints a warning naming both accounts. To name the
+   account yourself, add <code>-User</code> with the account as <code>whoami</code> prints it in that person's ordinary PowerShell
+   window, for example <code>-User 'AzureAD\JaneDoe'</code>.</p>
+<p>It installs into <code>C:\Program Files\Mearewright</code>, keeps data in <code>C:\ProgramData\Mearewright</code> (readable by you
+   and administrators only), and registers a task named <strong>Mearewright</strong> that starts when you sign in to Windows.
+   The first run ends at the setup check, because the secrets are not there yet: it lists what is missing and says
+   the task is registered but not started. That is expected. Keep this administrator window open for steps 5 to 7.
+5. Put the secrets in <code>C:\ProgramData\Mearewright\secrets</code>, one file per secret, the file named exactly as the
+   setting names it, with no extension. Only administrators can write in that folder (Mearewright itself can only
+   read it), so write them from the administrator window, for example:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$s</span> <span class="p">=</span> <span class="s1">'C:\ProgramData\Mearewright\secrets'</span>
+<span class="nv">$b</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">byte</span><span class="p">[]</span> <span class="n">48</span><span class="p">;</span> <span class="no">[Security.Cryptography.RandomNumberGenerator]</span><span class="p">::</span><span class="n">Create</span><span class="p">().</span><span class="n">GetBytes</span><span class="p">(</span><span class="nv">$b</span><span class="p">)</span>
+<span class="nb">Set-Content</span> <span class="n">-NoNewline</span> <span class="n">-Encoding</span> <span class="n">ascii</span> <span class="n">-Path</span> <span class="s2">"$s\MEAREWRIGHT_SESSION_SECRET"</span> <span class="n">-Value</span> <span class="p">(</span><span class="no">[Convert]</span><span class="p">::</span><span class="n">ToBase64String</span><span class="p">(</span><span class="nv">$b</span><span class="p">))</span>
+<span class="nv">$k</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Paste the model API key'</span> <span class="n">-AsSecureString</span>
+<span class="nb">Set-Content</span> <span class="n">-NoNewline</span> <span class="n">-Encoding</span> <span class="n">ascii</span> <span class="n">-Path</span> <span class="s2">"$s\MEAREWRIGHT_MODEL_KEY"</span> <span class="n">-Value</span> <span class="p">(</span><span class="no">[Net.NetworkCredential]</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="nv">$k</span><span class="p">).</span><span class="n">Password</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MEAREWRIGHT_SESSION_SECRET</code></td>
+<td>64 random characters (the second and third lines above make them)</td>
+</tr>
+<tr>
+<td><code>MEAREWRIGHT_OIDC_CLIENT_SECRET</code></td>
+<td>The sign-in application's client secret. Not needed for an evaluation installation without it</td>
+</tr>
+<tr>
+<td><code>mearewright-author.pfx</code>, <code>mearewright-verifier.pfx</code></td>
+<td>Each agent's certificate with its private key, as <code>deploy\it\1-entra-agent-identities.ps1</code> (or the PowerShell in the identity set-up guide) exports it. Not needed where the agents work as a user account</td>
+</tr>
+<tr>
+<td><code>MEAREWRIGHT_AUTHOR_CERT_PASSWORD</code>, <code>MEAREWRIGHT_VERIFIER_CERT_PASSWORD</code></td>
+<td>The password typed when each certificate file was exported. Not needed where the agents work as a user account</td>
+</tr>
+<tr>
+<td><code>MEAREWRIGHT_MODEL_KEY</code></td>
+<td>The model API key, where your Claude access is by key (the Claude API, or Foundry with a key). Not needed for Bedrock, or Foundry with Entra sign-in</td>
+</tr>
+<tr>
+<td><code>MEAREWRIGHT_ADO_TOKEN</code>, <code>MEAREWRIGHT_CHECKER_TOKEN</code></td>
+<td>Only where "Agents as a user account" below uses a personal access token instead of Azure CLI, or where Azure DevOps alone is a user account ("Fabric as applications, Azure DevOps as a user account" below)</td>
+</tr>
+</tbody>
+</table>
+<p>Mearewright's people never need to see any of these, and the help assistant is never given them.
+6. Write <code>C:\ProgramData\Mearewright\policy.yaml</code> (for example <code>notepad C:\ProgramData\Mearewright\policy.yaml</code>)
+   with the content of "Policy for this installation" below, your names and ids filled in: who may assign work,
+   and the repository. (<code>policy.example.yaml</code> in the bundle explains every setting; do not start from it, because
+   its three sample repositories would each be checked too.)
+7. Copy <code>licence.json</code> next to <code>mearewright.yaml</code> in <code>C:\ProgramData\Mearewright</code>. For an evaluation installation
+   (no sign-in application) it must be an evaluation licence: if it is not, the setup check in step 9 says
+   <code>FAIL  licence</code> and "only an evaluation licence allows", and the service does not start. Ask Mearewright for an
+   evaluation licence then. Mearewright makes one on its own machine, where the signing key is, with:</p>
+<p><div class="highlight"><pre><span></span><code>python tools/release/make_licence.py "&lt;your organisation&gt;" &lt;last day, yyyy-mm-dd&gt; --key &lt;Mearewright's private key&gt; --key-id prod-2026 --evaluation
+</code></pre></div>
+8. Steps 8 and 9 are done in an ordinary PowerShell window, not as administrator: Mearewright runs as you without
+   administrator rights, and the check should see exactly what it will see. Where the agents work as a user
+   account, sign Azure CLI in as that account now, as "Agents as a user account" below says.
+9. Run the check until every line says <code>ok</code>. It checks the settings, the licence, that Microsoft sign-in can be
+   reached from this machine, and each connection the console's Connections page checks (Azure DevOps as both
+   agents, the wiki, the Fabric workspaces). A line that says <code>FAIL</code> is followed by what to fix:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&amp;</span> <span class="s1">'C:\Program Files\Mearewright\venv\Scripts\mearewright.exe'</span> <span class="n">setup-check</span> <span class="p">-</span><span class="n">-config</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">Mearewright</span><span class="p">\</span><span class="n">mearewright</span><span class="p">.</span><span class="n">yaml</span>
+</code></pre></div>
+<p>Make every change to <code>mearewright.yaml</code> and <code>policy.yaml</code> in the <strong>administrator window</strong>, for example
+   <code>notepad C:\ProgramData\Mearewright\mearewright.yaml</code>, then run the check again in this window. The settings
+   file there is read-only for you and for Mearewright, so the service cannot change its own settings. Change
+   the files in <code>C:\ProgramData\Mearewright</code>, not the copy in the unzipped folder, which is read only when the
+   installer runs.</p>
+<p>Before you start it, read the line <code>Azure DevOps: Find work assigned to the agent</code>. It says how many open work
+   items are assigned to the agent account, and when Mearewright starts it takes up <strong>every one of them</strong>. That
+   number must be only what you want worked: before "Prove it works", 0. Assign anything else to someone else in
+   Azure DevOps first. If the agent account is also given work in this project that is not for this installation
+   (a shared project), add this to <code>policy.yaml</code>, and tag each work item meant for Mearewright
+   <code>repo:&lt;repository name&gt;</code>; every other item assigned to the account is then left alone, although this line
+   still counts it:</p>
+<div class="highlight"><pre><span></span><code>routing:
+  shared_project: true
+</code></pre></div>
+<p>Then start it:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Start-ScheduledTask</span> <span class="n">-TaskName</span> <span class="n">Mearewright</span>
+</code></pre></div>
+<p>(If Windows answers with "access is denied", type it in the administrator window.) A window titled
+   <strong>Mearewright</strong> opens: that window is the service. Minimise it; closing it stops Mearewright.
+10. Open <code>http://localhost:8080</code> on the machine and sign in with your work account (in an evaluation installation
+   without the sign-in application, choose who you are from the list).
+11. In the console, <strong>Connections</strong>: tick "Also check the model". Every line should say it is working. A line
+   that does not says what to fix. (A model account under Settings is only for giving one team its own key; an
+   installation with one team uses the key from the secrets folder.)</p>
+<h2 id="3-settings-for-this-installation">3. Settings for this installation<a class="headerlink" href="#3-settings-for-this-installation" title="Permanent link">&para;</a></h2>
+<p>Only what differs from the template is shown. Everything about Jira, Confluence, SQL Server on premises and
+Bedrock is removed: in the template, delete the whole <code>jira:</code>, <code>confluence:</code> and <code>sqlserver:</code> sections, and under
+<code>models:</code> the <code>client_options:</code> lines (they are Amazon Bedrock's). The setup check names any that are left.</p>
+<p>To connect a SQL Server on premises as well, keep the <code>sqlserver:</code> section with the server's name and
+<code>auth: windows</code>. That Windows sign-in is used for that server only: Fabric's SQL endpoint still signs in with
+Entra ID, so the two work in one installation.</p>
+<p>With Windows sign-in, both agents reach that server as the Windows account the Mearewright service runs as. There is
+no second identity on premises to give the independent check its own sign-in, as the two Entra applications do on
+Fabric. The DBA grants that account rights in the agreed schemas of the non-production database only, as the
+connections checklist Mearewright gives you says: never <code>db_owner</code>, a server role, another
+database or production. Every change the agents make is still tried in a transaction that is rolled back, and only
+applied to non-production after a person merges it.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">tenant</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your organisation&gt;</span>
+
+<span class="nt">oidc</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">issuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://login.microsoftonline.com/&lt;tenant id&gt;/v2.0</span>
+<span class="w">  </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;mearewright-console application id&gt;</span>
+<span class="w">  </span><span class="nt">client_secret_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MEAREWRIGHT_OIDC_CLIENT_SECRET</span>
+<span class="w">  </span><span class="nt">redirect_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://localhost:8080/auth/callback</span><span class="w">      </span><span class="c1"># this machine only: no proxy and no certificate needed</span>
+<span class="w">  </span><span class="nt">roles_claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">roles</span>
+<span class="w">  </span><span class="nt">role_map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">Mearewright.Admin</span><span class="p">:</span><span class="w"> </span><span class="nv">admin</span><span class="p p-Indicator">,</span><span class="nt"> Mearewright.Assigner</span><span class="p">:</span><span class="w"> </span><span class="nv">assigner</span><span class="p p-Indicator">,</span><span class="nt"> Mearewright.Reviewer</span><span class="p">:</span><span class="w"> </span><span class="nv">reviewer</span><span class="p p-Indicator">,</span><span class="nt"> Mearewright.Auditor</span><span class="p">:</span><span class="w"> </span><span class="nv">auditor</span><span class="p p-Indicator">}</span>
+
+<span class="nt">agents</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">identity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;the author service principal's name as Azure DevOps shows it&gt;</span>
+<span class="w">    </span><span class="nt">display_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Mearewright Engineer Agent</span>
+<span class="w">    </span><span class="nt">tenant_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;tenant id&gt;</span>
+<span class="w">    </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;mearewright-author application id&gt;</span>
+<span class="w">    </span><span class="nt">certificate_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">C:\ProgramData\Mearewright\secrets\mearewright-author.pfx</span>
+<span class="w">    </span><span class="nt">certificate_password_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MEAREWRIGHT_AUTHOR_CERT_PASSWORD</span>
+<span class="w">  </span><span class="nt">verifier</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">identity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;the verifier service principal's name&gt;</span>
+<span class="w">    </span><span class="nt">tenant_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;tenant id&gt;</span>
+<span class="w">    </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;mearewright-verifier application id&gt;</span>
+<span class="w">    </span><span class="nt">certificate_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">C:\ProgramData\Mearewright\secrets\mearewright-verifier.pfx</span>
+<span class="w">    </span><span class="nt">certificate_password_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MEAREWRIGHT_VERIFIER_CERT_PASSWORD</span>
+
+<span class="nt">ticketing</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_devops</span>
+
+<span class="nt">azure_devops</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">organization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;organisation&gt;</span>
+<span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;project&gt;</span>
+<span class="w">  </span><span class="nt">agent_account</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_principal</span><span class="w"> </span><span class="c1"># each agent is its own Entra application, added to the organisation</span>
+<span class="w">  </span><span class="nt">wiki</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                       </span><span class="c1"># standards and the data dictionary are read from the project wiki</span>
+<span class="w">  </span><span class="nt">webhook_secret_env</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">           </span><span class="c1"># no webhook on one machine: tickets are found by polling every 30 seconds</span>
+
+<span class="nt">knowledge</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_devops_wiki</span>
+
+<span class="nt">fabric</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workspace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;development workspace id&gt;</span>
+<span class="w">  </span><span class="c1"># Required, also when the work is only notebooks and pipelines: the agents read tables through it. In Fabric,</span>
+<span class="w">  </span><span class="c1"># open the lakehouse's SQL analytics endpoint, Settings, and copy "SQL connection string".</span>
+<span class="w">  </span><span class="nt">warehouse_server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;xxxx.datawarehouse.fabric.microsoft.com&gt;</span>
+
+<span class="nt">models</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic</span><span class="w">              </span><span class="c1"># or foundry / bedrock, as your organisation provides it</span>
+<span class="w">  </span><span class="nt">api_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MEAREWRIGHT_MODEL_KEY</span><span class="w">   </span><span class="c1"># the file in the secrets folder; remove this line where no key is used</span>
+<span class="w">  </span><span class="c1"># client_options: {resource: &lt;Foundry resource name&gt;}   # for provider foundry</span>
+<span class="w">  </span><span class="nt">residency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">any</span>
+<span class="w">  </span><span class="nt">by_role</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">intake</span><span class="p">:</span><span class="w"> </span><span class="nv">claude-haiku-5-5</span><span class="p p-Indicator">,</span><span class="nt"> planner</span><span class="p">:</span><span class="w"> </span><span class="nv">claude-opus-5-5</span><span class="p p-Indicator">,</span><span class="nt"> engineer</span><span class="p">:</span><span class="w"> </span><span class="nv">claude-opus-5-5</span><span class="p p-Indicator">,</span><span class="nt"> verifier</span><span class="p">:</span><span class="w"> </span><span class="nv">claude-sonnet-5-5</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>Because the redirect address is <code>http://localhost</code>, Mearewright treats this as a single-computer installation:
+it answers on this machine's own name only and says so when it starts.</p>
+<h3 id="without-the-sign-in-application-evaluation-only">Without the sign-in application (evaluation only)<a class="headerlink" href="#without-the-sign-in-application-evaluation-only" title="Permanent link">&para;</a></h3>
+<p>Where the sign-in application cannot be created in time, an installation under an <strong>evaluation licence</strong> can be
+opened without single sign-on. Remove the whole <code>oidc:</code> section and write the people instead:</p>
+<div class="highlight"><pre><span></span><code>evaluation:
+  people:
+    - {name: &lt;your name&gt;, email: &lt;your sign-in address in Azure DevOps&gt;, roles: [admin, assigner, reviewer]}
+    - {name: &lt;the reviewer's name&gt;, email: &lt;their sign-in address&gt;, roles: [reviewer]}
+</code></pre></div>
+<p>On the sign-in page each person chooses who they are. What this means, plainly: anyone who can use this computer
+can open the console as any of those people, and the audit trail records the name chosen, not a proven identity.
+That is acceptable for a demonstration on one person's machine and for nothing else, so the service refuses to
+start this way under a full licence, and answers only on this computer. <code>MEAREWRIGHT_OIDC_CLIENT_SECRET</code> is then
+not needed. Everything else in this guide is unchanged.</p>
+<h3 id="agents-as-a-user-account-evaluation-only">Agents as a user account (evaluation only)<a class="headerlink" href="#agents-as-a-user-account-evaluation-only" title="Permanent link">&para;</a></h3>
+<p>Where the two agent applications cannot be created in time either, an evaluation installation can have the
+agents work as <strong>one ordinary user account</strong>. Replace the whole <code>agents:</code> section with this, and in the
+<code>azure_devops:</code> section change <code>agent_account: service_principal</code> to <code>agent_account: user</code> (change that line;
+do not add a second <code>azure_devops:</code> section, which would replace the first):</p>
+<div class="highlight"><pre><span></span><code>agents:
+  sign_in: user
+  author:
+    identity: &lt;the agent account's sign-in address&gt;
+    display_name: Mearewright Engineer Agent
+  # tenant_id: &lt;tenant id&gt;              # only if the account belongs to more than one directory
+  # ado_token_env: MEAREWRIGHT_ADO_TOKEN  # only if Azure CLI sign-in is not allowed for Azure DevOps: a personal
+  #                                       # access token of that account (Work Items: read and write; Code: read and
+  #                                       # write, and status; Wiki: read; Project and Team: read), in a file of
+  #                                       # this name in the secrets folder
+  # azure_cli_profile: C:\ProgramData\Mearewright\azcli-agent   # only if you also use Azure CLI as yourself on
+  #                                       # this machine: the agent account's sign-in is then kept in this folder
+</code></pre></div>
+<p>What your organisation provides: that account, added to the Azure DevOps project (Basic access; the rights in row
+6 of the table above) and to both Fabric workspaces as Contributor with read on the SQL endpoint. No application
+and no administrator consent.</p>
+<p>On the machine, once, as the Windows user that runs Mearewright (with <code>-SingleUser</code>, that is you: the person
+signed in to Windows when it was installed, or the account given with <code>-User</code>), in an ordinary PowerShell window,
+not as administrator: install Azure CLI if it is not there, and sign in <strong>as the agent
+account</strong>, not as yourself:</p>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">login</span> <span class="p">-</span><span class="n">-allow-no-subscriptions</span> <span class="p">-</span><span class="n">-tenant</span> <span class="p">&lt;</span><span class="n">tenant</span> <span class="n">id</span><span class="p">&gt;</span>
+<span class="n">az</span> <span class="n">account</span> <span class="n">show</span> <span class="p">-</span><span class="n">-query</span> <span class="n">user</span><span class="p">.</span><span class="n">name</span> <span class="p">-</span><span class="n">-output</span> <span class="n">tsv</span>
+</code></pre></div>
+<p>The second line must print the agent account's address. <code>--allow-no-subscriptions</code> is needed because the agent
+account has no Azure subscription, and without it Azure CLI refuses the sign-in. If Windows shows a list of
+accounts, choose "Work or school account" (or "Use another account") and type the agent account's address; if
+it then offers to use that account in all your apps, choose "No, sign in to this app only".</p>
+<p>If you also use Azure CLI as yourself on this machine, keep the agent account's sign-in in a folder of its own:
+uncomment <code>azure_cli_profile</code> above, and sign in and check in a PowerShell window of its own:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:AZURE_CONFIG_DIR</span> <span class="p">=</span> <span class="s1">'C:\ProgramData\Mearewright\azcli-agent'</span>
+<span class="n">az</span> <span class="n">login</span> <span class="p">-</span><span class="n">-allow-no-subscriptions</span> <span class="p">-</span><span class="n">-tenant</span> <span class="p">&lt;</span><span class="n">tenant</span> <span class="n">id</span><span class="p">&gt;</span>
+<span class="n">az</span> <span class="n">account</span> <span class="n">show</span> <span class="p">-</span><span class="n">-query</span> <span class="n">user</span><span class="p">.</span><span class="n">name</span> <span class="p">-</span><span class="n">-output</span> <span class="n">tsv</span>
+</code></pre></div>
+<p>Then close that window, so your own Azure CLI is not left pointing at that folder.</p>
+<p>Mearewright asks Azure CLI for a short-lived token each time it needs one. It never sees the account's password.
+Each token is checked to be the agent account's: if Azure CLI is signed in as anyone else, nothing is done with
+it, and the setup check and the Connections page say who is signed in instead. When the sign-in lapses (your
+organisation decides how often), the Connections page says so and the sign-in above is done again.</p>
+<p>Use a second account, not your own. Whatever the agent's account does in Azure DevOps is taken as the agent's own
+and ignored: if it were your account you could not assign the work, answer the agent's questions, comment on the
+pull request or approve a plan. The settings check refuses an agent account that is also one of the people.</p>
+<p>With one account, the independent check runs as the same account as the author: still a separate model run with
+its own instructions, but not a separate identity. To make it a separate identity too, give it <strong>a second user
+account</strong>. That account needs Azure DevOps only (read the repository, comment on pull requests, post statuses):
+the independent check never touches Fabric, so it needs no Fabric licence and nobody adds it to the workspace.
+Add to the <code>agents:</code> section:</p>
+<div class="highlight"><pre><span></span><code>  verifier:
+    identity: &lt;the checking account's sign-in address&gt;
+    ado_token_env: MEAREWRIGHT_CHECKER_TOKEN       # a personal access token of that account (Code: read and
+                                                   # status; Pull request threads: read and write; Project and
+                                                   # Team: read, which the checks need to find the project), in
+                                                   # a file of this name in the secrets folder
+    # or, instead of a token, that account's own Azure CLI sign-in kept in a folder of its own:
+    # azure_cli_profile: C:\ProgramData\Mearewright\azcli-checker
+</code></pre></div>
+<p>For the folder route, its owner signs in once on the machine, in an ordinary PowerShell window:
+<code>$env:AZURE_CONFIG_DIR = 'C:\ProgramData\Mearewright\azcli-checker'; az login --allow-no-subscriptions --tenant &lt;tenant id&gt;</code>,
+then closes that window. The checking account must not be
+one of the people who open the console, for the same reason as the author's.</p>
+<h3 id="fabric-as-applications-azure-devops-as-a-user-account">Fabric as applications, Azure DevOps as a user account<a class="headerlink" href="#fabric-as-applications-azure-devops-as-a-user-account" title="Permanent link">&para;</a></h3>
+<p>Where your Entra admin can create the two agent applications and give them the Fabric workspaces (items 3 and 5
+of the table), but the applications cannot be added to your Azure DevOps organisation in time, the agents can work
+in Azure DevOps as <strong>one user account</strong> and keep the two applications for everything else. Microsoft Fabric, its
+SQL endpoint and Key Vault are still reached only as the applications, with their certificates.</p>
+<p>This is allowed under a full licence as well as an evaluation licence. The route where the agents are a user
+account everywhere is for an evaluation only, because one account then changes the data in Fabric and the
+independent check is not a separate identity anywhere. Here every change to data is still made by the author
+application and checked by the verifier application, exactly as in a full installation; Azure DevOps only receives
+the agents' comments, branches and pull requests, and a person still approves every pull request. A token of one
+dedicated account is a common way to let a service work in Azure DevOps. What it gives up, plainly: the account
+uses an Azure DevOps licence, and its token works until it expires or is revoked, so it is kept only in the
+secrets folder and renewed before it ends.</p>
+<p>Replace the whole <code>agents:</code> section with this (the two applications as before, the account's token added, and no
+<code>identity</code> for the verifier):</p>
+<div class="highlight"><pre><span></span><code>agents:
+  ado_token_env: MEAREWRIGHT_ADO_TOKEN   # the account's personal access token, a file in the secrets folder
+  author:
+    identity: &lt;the agent account's sign-in address&gt;   # the user account, as Azure DevOps shows it
+    display_name: Mearewright Engineer Agent
+    tenant_id: &lt;tenant id&gt;
+    client_id: &lt;mearewright-author application id&gt;
+    certificate_path: C:\ProgramData\Mearewright\secrets\mearewright-author.pfx
+    certificate_password_env: MEAREWRIGHT_AUTHOR_CERT_PASSWORD
+  verifier:
+    tenant_id: &lt;tenant id&gt;
+    client_id: &lt;mearewright-verifier application id&gt;
+    certificate_path: C:\ProgramData\Mearewright\secrets\mearewright-verifier.pfx
+    certificate_password_env: MEAREWRIGHT_VERIFIER_CERT_PASSWORD
+</code></pre></div>
+<p>In the <code>azure_devops:</code> section change <code>agent_account: service_principal</code> to <code>agent_account: user</code> (change that
+line; do not add a second <code>azure_devops:</code> section). The section then reads:</p>
+<div class="highlight"><pre><span></span><code>azure_devops:
+  organization: &lt;organisation&gt;
+  project: &lt;project&gt;
+  agent_account: user              # Azure DevOps as the user account above; Fabric stays with the applications
+  wiki: true                       # standards and the data dictionary are read from the project wiki
+  webhook_secret_env: ""           # no webhook on one machine: tickets are found by polling every 30 seconds
+</code></pre></div>
+<p>What your organisation provides:</p>
+<ol>
+<li>The two applications, their certificates and the Fabric settings, as items 3 and 5 of the table.</li>
+<li>One user account for the agents: a second account, not your own (whatever it does in Azure DevOps is taken as
+   the agents' own and ignored). Added to the Azure DevOps project with Basic access and the author's rights in
+   row 6 of the table. It needs no Fabric access.</li>
+<li>A personal access token of that account, made while signed in as it (User settings, Personal access tokens),
+   with the scopes Work Items: read and write; Code: read and write, and status; Wiki: read; Project and Team:
+   read; and the shortest expiry your organisation allows. Write it to the secrets folder as
+   <code>MEAREWRIGHT_ADO_TOKEN</code>, from the administrator window, the same way as the model key in step 5.</li>
+</ol>
+<p>No Azure CLI is needed. The setup check then prints a line starting <code>note  agents sign in:</code> that names the account
+for Azure DevOps and the two applications for everything else, and on the Connections page the Azure DevOps line
+"Agent account" says the same. When the token expires or is revoked, Azure DevOps refuses it and the Connections
+page says to make a new one and replace the file; nothing else changes.</p>
+<p>With one account, the independent check comments in Azure DevOps as that same account, while it still reads Fabric
+as its own application. To make it a separate identity in Azure DevOps too, give it a second account with its own
+token (Code: read and status; Pull request threads: read and write; Project and Team: read), written to the secrets
+folder as <code>MEAREWRIGHT_CHECKER_TOKEN</code>, and add these two lines under <code>verifier:</code>, keeping its application lines:</p>
+<div class="highlight"><pre><span></span><code>    identity: &lt;the checking account's sign-in address&gt;
+    ado_token_env: MEAREWRIGHT_CHECKER_TOKEN
+</code></pre></div>
+<p>The settings check refuses a checking account whose token is the author's, and an <code>agent_account: user</code> with
+neither a token nor an Azure CLI folder. Where personal access tokens are not allowed in your organisation, use the
+account's Azure CLI sign-in instead: in place of <code>ado_token_env</code> write
+<code>azure_cli_profile: C:\ProgramData\Mearewright\azcli-agent</code>, and sign in to that folder as the folder route in
+"Agents as a user account" above shows.</p>
+<h2 id="4-policy-for-this-installation">4. Policy for this installation<a class="headerlink" href="#4-policy-for-this-installation" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nt">assigners</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">users</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">&lt;your sign-in address&gt;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">&lt;the reviewer's sign-in address&gt;</span><span class="p p-Indicator">]</span>
+<span class="nt">repositories</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;repository name&gt;</span>
+<span class="w">    </span><span class="nt">platform</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fabric_warehouse</span>
+<span class="w">    </span><span class="nt">fabric_workspace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;development workspace id&gt;</span>
+<span class="w">    </span><span class="nt">fabric_preview</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">             </span><span class="c1"># while a pull request is open, each changed item is kept as a preview copy</span>
+<span class="w">    </span><span class="nt">fabric_preview_workspace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;preview workspace id&gt;</span>
+<span class="w">    </span><span class="nt">fabric_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">definition</span><span class="w">        </span><span class="c1"># after a person merges, changed items are created in the development workspace</span>
+<span class="w">    </span><span class="nt">deploy_on_merge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">nonprod_database</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;lakehouse name&gt;</span><span class="w">     </span><span class="c1"># what the agents read tables in, through the SQL connection string</span>
+<span class="w">    </span><span class="nt">schemas</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dbo</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">fabric_lakehouses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">&lt;lakehouse name&gt;</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># acceptance checks may read this lakehouse's tables</span>
+<span class="w">    </span><span class="c1"># source_repositories: [&lt;repository&gt;]  # tickets naming one (tag source:&lt;name&gt;) may read it, never change it (B250)</span>
+<span class="w">    </span><span class="nt">packs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">fabric_pipeline</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fabric_notebook</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">allowed_paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"*.DataPipeline/**"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*.Notebook/**"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"tests/**"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">target_branch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
+<span class="w">    </span><span class="nt">branch_prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">feature/</span><span class="w">          </span><span class="c1"># the agents' branches: feature/&lt;ticket&gt;-&lt;title&gt;</span>
+<span class="w">    </span><span class="nt">autonomy_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">                </span><span class="c1"># a person approves every plan; the pull request is a draft</span>
+<span class="w">    </span><span class="nt">require_plan_approval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">prove_by_running</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">           </span><span class="c1"># notebooks the agents write are run in the development workspace as proof</span>
+<span class="w">    </span><span class="nt">runner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span><span class="w">                    </span><span class="c1"># the repository's own tests run on this machine (there is no Docker here)</span>
+<span class="w">    </span><span class="nt">allow_local_runner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">         </span><span class="c1"># accepted for a demonstration machine only: no isolation</span>
+<span class="nt">limits</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">split_above_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500000</span><span class="w">        </span><span class="c1"># above this estimate a ticket is not built; a split is proposed</span>
+<span class="w">  </span><span class="nt">max_agent_minutes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">45</span><span class="w">              </span><span class="c1"># one agent run's time limit: 30 is too short to prove a notebook twice</span>
+</code></pre></div>
+<h2 id="5-prove-it-works">5. Prove it works<a class="headerlink" href="#5-prove-it-works" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Sign in. Your name and the Administrator role appear.</li>
+<li>Connections: every tool working, including "Also check the model".</li>
+<li>Create a small user story with acceptance criteria and assign it to the author agent (in a shared project, tag
+   it <code>repo:&lt;repository name&gt;</code> as well).</li>
+<li>Within a minute it is picked up. A plan arrives; approve it in the console.</li>
+<li>Preview items appear in the preview workspace and a draft pull request is raised with its evidence.</li>
+<li>Comment on the pull request asking for a change; the agent reworks and pushes again.</li>
+<li>Complete the pull request yourself. The console creates the items in the development workspace and runs the
+   merged pipeline once.</li>
+<li>Audit trail: every step is there. Overview: the audit chain is intact.</li>
+</ol>
+<h2 id="6-dry-run-before-a-demonstration">6. Dry run (before a demonstration)<a class="headerlink" href="#6-dry-run-before-a-demonstration" title="Permanent link">&para;</a></h2>
+<p>Do steps 1 to 8 of "Prove it works" on a ticket worded like the one you will show, on the installed build, the
+day before. A ticket shown live is a twin of one rehearsed on the same code. Send Mearewright anything that did
+not go as written here.</p>
+<h2 id="7-operating-it">7. Operating it<a class="headerlink" href="#7-operating-it" title="Permanent link">&para;</a></h2>
+<ul>
+<li>It runs while you are signed in to Windows. If the machine hibernates or you sign out, work stops and goes on
+  from where it was when you sign in again.</li>
+<li>Logs: <code>C:\ProgramData\Mearewright\logs\mearewright.log</code>.</li>
+<li>The window titled <strong>Mearewright</strong> that opens when you sign in is the service: minimise it, do not close it.
+  To stop Mearewright, close that window; to start it again, <code>Start-ScheduledTask -TaskName Mearewright</code>. If it
+  stops by itself (the window closes), Windows does not start it again until you sign in next: look at the log,
+  then start it again.</li>
+<li>Updates: upload the signed release bundle on the console's Updates page, then run
+  <code>&amp; 'C:\Program Files\Mearewright\Update-Mearewright.ps1'</code> in an elevated PowerShell. See <a href="../updates/">UPDATES.md</a>.</li>
+<li>Remove it: in an elevated PowerShell (with the <code>Set-ExecutionPolicy</code> line first), run
+  <code>&amp; 'C:\Program Files\Mearewright\Uninstall-Mearewright.ps1'</code>. The installer puts it there. Your data folder,
+  <code>C:\ProgramData\Mearewright</code>, is left unless you add <code>-RemoveData</code>.</li>
+</ul>
+<h2 id="8-what-this-is-not">8. What this is not<a class="headerlink" href="#8-what-this-is-not" title="Permanent link">&para;</a></h2>
+<p>A team installation. For several people, use a server, a service account, https through your reverse proxy, your
+Key Vault for secrets and your log system for the audit stream: <a href="../windows-server/">INSTALL-WINDOWS.md</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../windows-server/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Install on Windows Server">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Install on Windows Server
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../updates/" class="md-footer__link md-footer__link--next" aria-label="Next: Updates">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Updates
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mearewright. Version 0.4.11.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
