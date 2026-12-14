@@ -2467,6 +2467,8 @@ service must be restarted. The installer and <code>Update-Mearewright.ps1</code>
 <li><strong>Notebooks within the trial run's time limit.</strong> Plans are told the repository's trial-run limit; notebooks may use
   a thread pool (<code>concurrent.futures</code>) to create many tables at once.</li>
 <li><strong>Rework told apart</strong> on the Value page: agents' own rework rounds, send-backs by people, and stops for a person.</li>
+<li><strong>Split tickets in the task list</strong>: every part a split raised is listed under the original, including those not picked up yet.</li>
+<li><strong>Acceptance checks after a Fabric deploy</strong> wait longer for new tables to appear, and say why when one cannot run.</li>
 <li><strong>History tab</strong> on each task: the ticket's story oldest first, across every attempt, with the notes people wrote.</li>
 <li>A split's original ticket is set to the started state while its parts are worked (where states are mapped under <code>ticket_states</code>).</li>
 </ul>
