@@ -2460,7 +2460,12 @@ service must be restarted. The installer and <code>Update-Mearewright.ps1</code>
   says which plan version it would build.</li>
 <li>Agents' notebooks may import <code>random</code> (and bisect, heapq, operator, copy, textwrap, difflib).</li>
 <li>A criterion the verifier marks as not met goes back to the engineer once before the pull request is raised.</li>
+<li><strong>Cost per ticket.</strong> Every task shows its model cost, and the Value page lists what each ticket cost with all
+  its attempts together, plus the median over finished tickets. With no prices set, Anthropic's list prices are
+  used (in US dollars) and the page says so; past tasks are costed from their recorded runs. Settings lists the
+  price each model is costed at.</li>
 <li><strong>History tab</strong> on each task: the ticket's story oldest first, across every attempt, with the notes people wrote.</li>
+<li>A split's original ticket is set to the started state while its parts are worked (where states are mapped under <code>ticket_states</code>).</li>
 </ul>
 <p>After installing: nothing to set. Teams that want every part's plan approved by a person add
 <code>split_parts_need_approval: true</code> under <code>limits</code> in the policy.</p>
