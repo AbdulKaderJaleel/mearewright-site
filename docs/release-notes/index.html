@@ -1056,6 +1056,8 @@
       
         
       
+        
+      
     
     
     
@@ -1452,6 +1454,34 @@
     
   
     Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../console/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems
   
 
     
@@ -2098,6 +2128,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#0416-built-17-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.16 (built 17 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0415-built-17-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2308,6 +2349,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#0416-built-17-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.16 (built 17 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0415-built-17-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2503,6 +2555,13 @@
 <h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>One section per release, newest first. Each says what changed, what to check after installing it, and whether the
 service must be restarted. The installer and <code>Update-Mearewright.ps1</code> restart it themselves.</p>
+<h2 id="0416-built-17-dec-2026">0.4.16 (built 17 Dec 2026)<a class="headerlink" href="#0416-built-17-dec-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Problems page and support bundle.</strong> Administrators see Mearewright's own errors (grouped, with how often and the full error) and what it finds when it checks itself. One click makes a support bundle to send to Mearewright: logs, errors, checks, and settings with every secret removed, with names, servers and addresses replaced by placeholders whose key stays with you. Ticket text, plans, code and data are never in it. Also from the command line, <code>mearewright diagnostics</code>, or <code>Make-Support-Bundle.ps1</code>, for when the service will not start.</li>
+<li><strong>Long agent runs no longer stop with "bound to a different conversation".</strong> When Mearewright trims an agent's long conversation to save cost, it now also removes the model's earlier private reasoning that the trimming made invalid, so the next step is accepted.</li>
+<li><strong>Azure Synapse brought level with Fabric (not yet tried live).</strong> Trial runs on a Spark pool take turns, so two tickets never undo each other's tables; a failed run says the notebook's own error; a trial run runs only the related test notebooks; and the engineer has the shorter quick check.</li>
+<li><strong>Clearer failures in trial runs.</strong> When one of Mearewright's own steps in a trial run fails (recording or putting back the lakehouse, preparing a trial schema), the result now says the error that stopped it.</li>
+</ul>
 <h2 id="0415-built-17-dec-2026">0.4.15 (built 17 Dec 2026)<a class="headerlink" href="#0415-built-17-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>One task's trial run at a time per Fabric workspace.</strong> Tickets are still worked in parallel, but two tasks' checks no longer run in the same lakehouse at once (they used the same test tables and undid each other's clean-up). The second waits its turn. The run of merged items after a merge, and the acceptance checks on it, take their turn the same way.</li>
@@ -2932,7 +2991,7 @@ items you want worked.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.15.
+      Copyright &copy; 2026 Mearewright. Version 0.4.16.
     </div>
   
   
