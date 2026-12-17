@@ -2123,7 +2123,9 @@
 <dt><strong>Stop this task? The agent stops at once and does not pick the ticket up again unless it is reassigned</strong></dt>
 <dd>The question asked before stopping a task.</dd>
 <dt><strong>Deploy to non-production again</strong> <small>(administrators, reviewers)</small></dt>
-<dd>Shown on a merged task whose change did not reach non-production: tries the deployment again. The result is posted on the ticket and in the audit trail. Reviewers and administrators.</dd>
+<dd>Shown on a merged task in a repository that deploys after a merge: puts the merged change into non-production again, runs its items once and runs the acceptance checks again. Use it when a deployment failed, or when non-production has lost what the change made (a table removed, an environment refreshed). The result is posted on the ticket and in the audit trail. Reviewers and administrators.</dd>
+<dt><strong>Deploy this merged change to non-production again? Its items are put there again and run once, and the acceptance checks are run and posted on the ticket</strong></dt>
+<dd>The question asked before deploying again a change whose last deployment and checks went well. After a failed deployment it is not asked.</dd>
 <dt><strong>Paused by a switch</strong></dt>
 <dd>A banner: a stop switch is holding this task. It keeps its place and goes on when an administrator releases the switch on the Settings page.</dd>
 <dt><strong>Stopped</strong></dt>
@@ -2217,6 +2219,8 @@
 <dd>On the Plan tab: columns the plan changes that other tables or views also hold, by the same name or a business term, and that the plan leaves alone. The person who raised the ticket is asked on the ticket, once, whether they should change too; the next plan follows the answer.</dd>
 <dt><strong>No agent has run yet</strong></dt>
 <dd>The Agents tab before any agent has started.</dd>
+<dt><strong>Show each step</strong></dt>
+<dd>On the Agents tab, in the table of trial runs: opens the steps of one run of the checks in the non-production workspace (recording the lakehouse, each notebook or pipeline run, each test, putting the lakehouse back), each with how long it took and whether it failed. The table above it gives each agent run's time, how much of it was spent waiting on trial runs, and its model cost.</dd>
 <dt><strong>Show</strong></dt>
 <dd>Show and Hide open and close a long piece of text, such as a query or a diff. Copy puts it on your clipboard.
   <br><small>Also shown as: Hide, Copy.</small></dd>
@@ -2296,7 +2300,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.12.
+      Copyright &copy; 2026 Mearewright. Version 0.4.15.
     </div>
   
   

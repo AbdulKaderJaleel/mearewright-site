@@ -2122,6 +2122,12 @@
 <dt><strong>Help assistant</strong> <small>(administrators)</small></dt>
 <dd>Switches the help assistant on or off and sets how many questions each person may ask a day.
   <br><small>Also shown as: Switched on, Questions per person per day, Save.</small></dd>
+<dt><strong>Work in hand</strong> <small>(administrators)</small></dt>
+<dd>How many tickets the agents work on at the same time, from 1 to 16. It holds from the next ticket the agents start, with no restart. A lower number never stops a ticket that is already being worked. More tickets at once means more model use at the same moment and more trial runs on the non-production platform.
+  <br><small>Also shown as: Tickets worked at once, Save number.</small></dd>
+<dt><strong>Check of trial runs</strong> <small>(administrators)</small></dt>
+<dd>Asks the service to make a small trial run of its own in the non-production workspace, with no agent: it shows, part by part, whether a trial run works there (recording the lakehouse and putting it back, the error text of a failed run, runs taking turns, a run in a schema of its own, a long model reply) and how many seconds each part takes. It makes only tables named mw_check and removes them. It takes about a quarter of an hour; run it after an install or an update. Everyone can read the last result.
+  <br><small>Also shown as: Run the check, The check is running.</small></dd>
 <dt><strong>Model accounts</strong> <small>(administrators)</small></dt>
 <dd>The model keys that pay for the agents. A key typed here is written once to a protected file on the server, in the console-secrets folder beside its database that only the service account and administrators can read, and never shown again (only its last four characters); or the account can point at an environment variable. A workspace chooses which account pays for its team.
   <br><small>Also shown as: Add an account, or replace a key, Name (letters, digits, hyphens), API key, The key comes from, Variable name (not the key), Note for people (optional), Save account.</small></dd>
@@ -2232,7 +2238,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.12.
+      Copyright &copy; 2026 Mearewright. Version 0.4.15.
     </div>
   
   
