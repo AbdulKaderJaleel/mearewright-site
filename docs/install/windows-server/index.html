@@ -2411,6 +2411,9 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
 <li>In Mearewright, open the task and its audit trail. Run <code>mearewright audit verify --database
    C:\ProgramData\Mearewright\mearewright.db</code>.</li>
 <li>Use the kill switch on a second ticket and confirm it stops and stays stopped.</li>
+<li>Where the agents work on Fabric notebooks: run <code>&amp; 'C:\Program Files\Mearewright\Check-Trial-Runs.ps1'</code> (or
+   Settings &gt; Work in hand &gt; Run the check). It makes a small trial run of the platform's own in the non-production
+   workspace, with no agent, and says for each part whether it works there. About a quarter of an hour.</li>
 </ol>
 <h2 id="operate">Operate<a class="headerlink" href="#operate" title="Permanent link">&para;</a></h2>
 <table>
@@ -2522,7 +2525,7 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.12.
+      Copyright &copy; 2026 Mearewright. Version 0.4.15.
     </div>
   
   

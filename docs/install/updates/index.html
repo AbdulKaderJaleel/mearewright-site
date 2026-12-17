@@ -2488,6 +2488,11 @@
 </tbody>
 </table>
 <p>Expect the console to be away for a few minutes. Tickets assigned in that time are picked up when the service is back.</p>
+<p>After an update, where the agents work on Fabric notebooks, run the check of trial runs once:
+<code>&amp; 'C:\Program Files\Mearewright\Check-Trial-Runs.ps1'</code> (or Settings &gt; Work in hand &gt; Run the check). The service makes
+a small trial run of its own in the non-production workspace, with no agent, and says for each part whether it works
+there and how many seconds it takes. It makes only tables named <code>mw_check</code> and removes them, and takes about a
+quarter of an hour.</p>
 <h2 id="installing-an-update-linux">Installing an update (Linux)<a class="headerlink" href="#installing-an-update-linux" title="Permanent link">&para;</a></h2>
 <p>For an installation in a Python environment under <code>/opt/mearewright</code> run by a systemd unit. The script does the same seven steps in the same order:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>/opt/mearewright/update-mearewright.sh<span class="w">                       </span><span class="c1"># the bundle staged from the console</span>
@@ -2620,7 +2625,7 @@ to check after installing it, and whether a restart is needed.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.12.
+      Copyright &copy; 2026 Mearewright. Version 0.4.15.
     </div>
   
   

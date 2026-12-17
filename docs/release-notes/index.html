@@ -2098,10 +2098,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#0412-not-built-yet" class="md-nav__link">
+  <a href="#0415-built-17-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.12 (not built yet)
+        0.4.15 (built 17 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0414-built-14-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.14 (built 14 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0413-built-14-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.13 (built 14 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0412-built-14-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.12 (built 14 Dec 2026)
       
     </span>
   </a>
@@ -2275,10 +2308,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#0412-not-built-yet" class="md-nav__link">
+  <a href="#0415-built-17-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.12 (not built yet)
+        0.4.15 (built 17 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0414-built-14-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.14 (built 14 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0413-built-14-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.13 (built 14 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0412-built-14-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.12 (built 14 Dec 2026)
       
     </span>
   </a>
@@ -2437,7 +2503,45 @@
 <h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>One section per release, newest first. Each says what changed, what to check after installing it, and whether the
 service must be restarted. The installer and <code>Update-Mearewright.ps1</code> restart it themselves.</p>
-<h2 id="0412-not-built-yet">0.4.12 (not built yet)<a class="headerlink" href="#0412-not-built-yet" title="Permanent link">&para;</a></h2>
+<h2 id="0415-built-17-dec-2026">0.4.15 (built 17 Dec 2026)<a class="headerlink" href="#0415-built-17-dec-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One task's trial run at a time per Fabric workspace.</strong> Tickets are still worked in parallel, but two tasks' checks no longer run in the same lakehouse at once (they used the same test tables and undid each other's clean-up). The second waits its turn. The run of merged items after a merge, and the acceptance checks on it, take their turn the same way.</li>
+<li><strong>Faster Fabric checks.</strong> A trial run now runs the test notebooks that share a table or item with the change, instead of every test notebook in the repository, and lists the others as not run. In our own test repository this left out 12 to 15 of its 17 test notebooks, 15 to 18 minutes of each trial run. To run every test notebook as before, set <code>fabric_prove_all_tests: true</code> on the repository in the policy. Putting the lakehouse back after a run is also several times faster.</li>
+<li><strong>Less re-reading when planning again.</strong> After a person answers the planner's questions, rejects a plan or sends planning back with guidance, the planner starts from its previous plan instead of reading every file again.</li>
+<li><strong>Steadier token estimates.</strong> One finished ticket that ran long no longer makes the next ticket of its size look several times over the limit.</li>
+<li><strong>Fewer turns and less sent per turn on large work.</strong> The planner and the engineer can write a whole plan or a whole file in one reply (16,000 and 32,000 tokens; <code>models.max_output_tokens</code> still overrides), file text the engineer wrote earlier is cleared from its conversation along with older tool results, the engineer's conversation is kept in the one-hour prompt cache across long trial runs, and later rounds of the plan check look only at what changed.</li>
+<li><strong>A trial run that was cut off is put back.</strong> If the service stops in the middle of a trial run, or a put-back fails, the lakehouse is put back before the next trial run or merged run in that workspace, and the audit trail says so.</li>
+<li><strong>What stopped a failed notebook run (optional).</strong> With <code>fabric_error_notes: true</code> on a repository, a failed trial run of a notebook shows the error that stopped it, not only Fabric's "System cancelled the Spark session". A failed pipeline trial run now lists what each failed step said.</li>
+<li><strong>Where a ticket's time and money went.</strong> The Agents tab of a task shows each agent run's time, how much of it was spent waiting on trial runs, and its cost, and lists every trial run with its steps and how long each took. A split's page shows each part's model cost side by side.</li>
+<li><strong>A quick check while fixing.</strong> On Fabric the engineer can run each changed notebook or pipeline once with its own tests only, between fixes; the full trial run is still the proof before a pull request.</li>
+<li><strong>No more repeated failing runs.</strong> After two runs of the checks that fail in the same way, the task waits for a person instead of running them again (<code>limits.max_same_check_failures</code>, default 2).</li>
+<li><strong>A stopped ticket keeps its plan.</strong> A ticket assigned again after its task was stopped starts from the plan the stopped attempt reached, checked against the repository as it is now.</li>
+<li><strong>Trial-run time in the plan.</strong> A Fabric plan says about how long each run of its checks will take, and flags it above 30 minutes.</li>
+<li><strong>Splits that can be worked side by side.</strong> A split proposal says which tickets can be built at the same time.</li>
+<li><strong>The platform writes what it can derive.</strong> When work is moved from a source repository, the engineer has the platform write the source's table definitions and the rows of its seed scripts into the notebook, exactly, instead of copying them out by hand.</li>
+<li><strong>A check of trial runs after an install.</strong> <code>mearewright trial-check</code>, or Settings &gt; Work in hand &gt; Run the check, has the service make a small trial run of its own in the non-production workspace, with no agent, and says for each part whether it works there and how many seconds it takes. It makes only tables named <code>mw_check</code> and removes them. About a quarter of an hour.</li>
+<li><strong>Trial runs in a schema of their own (optional, off).</strong> With <code>fabric_trial_schemas: true</code> on a repository, a notebook change is run on shallow clones of the tables it names, in a schema that is dropped afterwards: the lakehouse's own tables are not written, and trial runs of different tickets do not wait for each other. Needs a lakehouse with schemas. Turn it on only after the check above shows it working in your workspace; a run that cannot be isolated records the lakehouse and puts it back, as before.</li>
+<li><strong>Tickets worked at once, on the Settings page.</strong> An administrator can see and change how many tickets the agents work on at the same time (1 to 16), without a restart.</li>
+<li><strong>Deploy again from any merged task.</strong> "Deploy to non-production again" is now offered on every merged task in a repository that deploys after a merge, for when non-production has lost what the change made. It asks first.</li>
+<li><strong>No question about a table's own column.</strong> A ticket that changes a lakehouse table is no longer asked whether "the same column" in that same table should change too, and a change to which rows a table keeps is not treated as a change to a column.</li>
+<li>After installing: nothing to change. The service restarts as usual. Run the check of trial runs once. To see notebook errors on a repository, add <code>fabric_error_notes: true</code> to it in the policy.</li>
+</ul>
+<h2 id="0414-built-14-dec-2026">0.4.14 (built 14 Dec 2026)<a class="headerlink" href="#0414-built-14-dec-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Several tickets are worked at once.</strong> Each ticket is advanced on its own, up to four at a time (<code>worker.parallel_tasks</code>), so one long agent run, such as an engineer working through a large notebook for hours, no longer holds back newly assigned tickets.</li>
+<li><strong>Acceptance checks find lakehouse tables whatever their capitals.</strong> A Fabric lakehouse stores the names Spark writes in lower case, and its SQL endpoint matches capitals: a check naming <code>CoreFeed_Offering</code> now finds <code>corefeed_offering</code>, says so on the ticket, and shows the query as it was run. Agents are told to write lakehouse table names in lower case.</li>
+<li><strong>An update waits for a long agent step.</strong> A step that runs for hours keeps its claim on the task, so an update's wait for the step in hand sees it (before, it could stop the service in the middle of an engineer's run).</li>
+<li>After installing: nothing to change. The service restarts as usual.</li>
+</ul>
+<h2 id="0413-built-14-dec-2026">0.4.13 (built 14 Dec 2026)<a class="headerlink" href="#0413-built-14-dec-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Cost by agent</strong> on each task: what the planner, engineer and verifier each spent.</li>
+<li><strong>Lower model cost on long work.</strong> The instructions and brief stay in the one-hour prompt cache across long notebook runs, and an agent's older tool results are cleared from its conversation once it grows large (it can read them again), so each turn sends far less.</li>
+<li><strong>Out of model credit pauses, rather than stops.</strong> When the model account runs out of credit, all agent work pauses once with the reason on the console; tickets keep their place and carry on when the pause is released.</li>
+<li><strong>Split parts wait for each other without limit.</strong> The earlier parts of a split are an order a person approved: they no longer count against the limit on how much other work a ticket may wait for.</li>
+<li><strong>Waiting on a trial run does not use up an agent's time limit.</strong> The time an agent waits for the platform to run its notebooks, pipelines or SQL rehearsal is not counted against its run's minutes.</li>
+</ul>
+<h2 id="0412-built-14-dec-2026">0.4.12 (built 14 Dec 2026)<a class="headerlink" href="#0412-built-14-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Splits: approve the design once.</strong> When a ticket is split, the plan it was split from is the design every part
   is built to, approved with the split. Every part is assigned and planned at once; a part's plan that stays within
@@ -2469,6 +2573,8 @@ service must be restarted. The installer and <code>Update-Mearewright.ps1</code>
 <li><strong>Rework told apart</strong> on the Value page: agents' own rework rounds, send-backs by people, and stops for a person.</li>
 <li><strong>Split tickets in the task list</strong>: every part a split raised is listed under the original, including those not picked up yet.</li>
 <li><strong>Acceptance checks after a Fabric deploy</strong> wait longer for new tables to appear, and say why when one cannot run.</li>
+<li><strong>Check before a demo</strong> on the installed service: <code>Check-Before-Demo.ps1</code> in the install folder (administrator PowerShell) checks connections, licence, the model, that nothing waits on a person, and that preview workspaces are empty.</li>
+<li><strong>Deploy to non-production again</strong> runs the acceptance checks again and posts their result.</li>
 <li><strong>History tab</strong> on each task: the ticket's story oldest first, across every attempt, with the notes people wrote.</li>
 <li>A split's original ticket is set to the started state while its parts are worked (where states are mapped under <code>ticket_states</code>).</li>
 </ul>
@@ -2823,7 +2929,7 @@ items you want worked.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.12.
+      Copyright &copy; 2026 Mearewright. Version 0.4.15.
     </div>
   
   
