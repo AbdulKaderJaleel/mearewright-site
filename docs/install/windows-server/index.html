@@ -1476,14 +1476,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../console/problems/" class="md-nav__link">
+      <a href="../../console/health/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Problems
+    Health
   
 
     
@@ -2417,6 +2417,11 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
    is used, <code>jira.txt</code> and <code>confluence.txt</code>. Where the model is reached with an API key (the Claude API, or
    Foundry with a key; not Bedrock), also the key, in a file named by <code>models.api_key_env</code>. Only the service
    account and administrators can read this folder.
+   <strong>Or keep them in your Azure Key Vault instead</strong> (Settings &gt; Set up &gt; Key Vault):
+   - give the vault's address in <code>key_vault_url</code>, and the identity that reads it in <code>key_vault.sign_in</code> (this server's managed identity, or an agent's application);
+   - give that identity the role <strong>Key Vault Secrets User</strong> on the vault, and nothing more;
+   - wherever the settings name a secret, write <code>keyvault:&lt;secret name&gt;</code>, for example <code>models.api_key_env: keyvault:mearewright-model-key</code>.</p>
+<p>Connector tokens are read by the names <code>mearewright-&lt;tool&gt;-&lt;agent&gt;</code> (for example <code>mearewright-jira-author</code>). The certificates themselves stay files on the server; their passwords can be in the vault. <code>mearewright setup-check</code> reads every named secret, without showing it.
 5. Policy: list who may assign work, and for each repository the autonomy level (start at 1: a person approves
    every plan and the pull request is a draft), allowed paths and schemas, and the non-production database.
    Set <code>deploy_on_merge: true</code> only if you want merged changes applied to that database automatically.
@@ -2467,12 +2472,28 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
 <td>Upload the new bundle on the console's Updates page (or copy it to the server) and run <code>Update-Mearewright.ps1</code> from the install folder. It checks the bundle's signature, backs up, installs, and puts the previous release back if anything fails. See <a href="../updates/">UPDATES.md</a>. From a release before 0.4.0, run <code>Install-Mearewright.ps1</code> once more instead.</td>
 </tr>
 <tr>
+<td>Watch it</td>
+<td>The console's Health page (administrators): what is running now and the last 24 hours. Alerts go through notifications; set <code>alerts.stuck_hours</code> (default 3), <code>alerts.errors_per_hour</code> (default 5) and <code>alerts.daily_spend_usd</code> (off unless set) in the settings file. For your own monitoring, set <code>observability.metrics_token_env</code> to the name of a secret (a file in the secrets folder, or <code>keyvault:&lt;name&gt;</code>) holding a long random token; your Prometheus-compatible collector (Azure Monitor, Grafana, Splunk) then reads <code>https://&lt;server&gt;/metrics</code> with <code>Authorization: Bearer &lt;token&gt;</code></td>
+</tr>
+<tr>
+<td>Governance report</td>
+<td>Audit trail page &gt; Governance report (administrators and auditors): pick a period, download the printable report and its CSV appendix</td>
+</tr>
+<tr>
+<td>State on SQL Server</td>
+<td>By default the state (tasks, audit trail, approvals, transcripts) is one SQLite file in the data folder. To keep it in a SQL Server or Azure SQL database instead, so that more than one server can run workers on it, ask the DBA for an empty database and a login for the service account that can create tables in it (db_ddladmin, db_datareader, db_datawriter), put its ODBC connection string in the secrets folder as <code>MEAREWRIGHT_STATE_DB</code> (for example <code>Driver={ODBC Driver 18 for SQL Server};Server=sql01;Database=MearewrightState;Trusted_Connection=yes;Encrypt=yes</code>), and set <code>database: sqlserver</code> in the settings (another secret's name: <code>state.connection_string_env</code>, or <code>keyvault:&lt;name&gt;</code>). The tables are made at the first start. Its backups are the DBA's: an update's backup then copies only the settings. PostgreSQL is planned</td>
+</tr>
+<tr>
+<td>Encryption key</td>
+<td>The installer and each update make the key that seals task records, audit text and transcripts at rest (<code>MEAREWRIGHT_ENCRYPTION_KEY</code> in the secrets folder) if there is none. Give <code>-KeyCopyDir &lt;folder&gt;</code> to keep a copy in a second place (remembered for later updates), and back that copy up: without the key the sealed history cannot be read. To keep it in Key Vault instead, add it there and set <code>encryption.key_env: keyvault:&lt;name&gt;</code></td>
+</tr>
+<tr>
 <td>Back up</td>
 <td><code>C:\ProgramData\Mearewright</code> (database and audit log) with your normal backup tooling</td>
 </tr>
 <tr>
 <td>Rotate secrets</td>
-<td>Replace the file in the secrets folder, then run <code>Restart-Mearewright.ps1</code> from the install folder</td>
+<td>Replace the file in the secrets folder, or add a new version of the secret in Key Vault, then run <code>Restart-Mearewright.ps1</code> from the install folder</td>
 </tr>
 <tr>
 <td>Remove</td>
@@ -2555,7 +2576,7 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.16.
+      Copyright &copy; 2026 Mearewright. Version 0.4.17.
     </div>
   
   

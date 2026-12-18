@@ -1491,14 +1491,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../console/problems/" class="md-nav__link">
+      <a href="../../console/health/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Problems
+    Health
   
 
     
@@ -2145,7 +2145,8 @@
 <li>If you cannot sign in, the sign-in page says why above the button: your account has no Mearewright role (ask your administrator); Microsoft returned no sign-in code (try again); Mearewright could not reach your organisation's sign-in service from its machine (a network fault, for IT); or the sign-in service did not accept the installation's settings (for your administrator).</li>
 <li>Connections shows which tool cannot be reached and what to fix.</li>
 <li>The task's Activity tab shows the last step and any error.</li>
-<li>Problems (administrators): Mearewright's own errors, grouped, with how often each happened and the full error, and what it finds when it checks itself. The page also makes a support bundle to send to Mearewright when asking for help: logs, errors, checks and settings with every secret removed, and names, servers and addresses replaced by placeholders whose key file stays with you. Ticket text, plans, code and data are never in it. If the console will not open, the administrator runs Make-Support-Bundle.ps1 in the installation folder.</li>
+<li>Health (administrators; it used to be called Problems): first what is happening now (each ticket an agent is working on and how long it has been quiet, each waiting ticket and what it waits on) and the last 24 hours by hour (model calls, response times, tokens, cost, trial runs and failures, failed calls to connected tools, errors). Alerts for a stuck ticket, a jump in errors or the day's spend come through notifications when "A health alert" is ticked in Settings &gt; Notifications. A metrics feed for the client's own monitoring is at /metrics once the administrator sets a token. Below that, Mearewright's own errors, grouped, with how often each happened and the full error, and what it finds when it checks itself. The page also makes a support bundle to send to Mearewright when asking for help: logs, errors, checks and settings with every secret removed, and names, servers and addresses replaced by placeholders whose key file stays with you. Ticket text, plans, code and data are never in it. If the console will not open, the administrator runs Make-Support-Bundle.ps1 in the installation folder.</li>
+<li>Governance report (administrators and auditors): on the Audit trail page, pick a period and download a printable report of how the platform was governed in it (tickets and who assigned and approved each, controls that acted, configuration changes, sign-ins, model use and cost, errors, whether the audit chain is intact) and a CSV appendix. No plan, code or data is in it, and each report made is recorded in the audit trail.</li>
 <li>Your administrator can see settings and the audit trail. For anything this assistant cannot answer, ask them.</li>
 </ul>
 
@@ -2223,7 +2224,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.16.
+      Copyright &copy; 2026 Mearewright. Version 0.4.17.
     </div>
   
   

@@ -1476,14 +1476,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../console/problems/" class="md-nav__link">
+      <a href="../../console/health/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Problems
+    Health
   
 
     
@@ -2231,6 +2231,28 @@
 <li>first: Certificates are created by the client's IT team and placed on this server; their passwords, if any, in the secrets folder. Nothing secret is typed into this page.</li>
 </ul>
 </li>
+<li>Key Vault<ul>
+<li>you give: Key Vault address</li>
+<li>you give: Mearewright reads the vault as; choices: this server's managed identity (recommended on Azure), the author agent's application (its certificate), the verifier agent's application (its certificate), the account signed in to Azure CLI here (evaluation only)</li>
+<li>you give: Managed identity client id (a user-assigned identity only)</li>
+<li>you give: The vault's directory (tenant) id, where Azure CLI is signed in to another (evaluation only)</li>
+<li>first: Key Vault admin: create the vault with Azure role-based access, or use an existing one.</li>
+<li>first: Give the identity chosen above the role Key Vault Secrets User on the vault (read secrets, nothing else).</li>
+<li>first: Put each secret in the vault, and in the settings file name it as keyvault:<secret name> wherever a secret is named, for example models.api_key_env: keyvault:mearewright-model-key. Connector tokens are read by the name mearewright-<tool>-<agent>, for example mearewright-jira-author.</li>
+<li>first: Settings &gt; Set up &gt; Check reads every named secret (never showing it), so a wrong name or a missing permission is found before the first ticket.</li>
+</ul>
+</li>
+<li>Models<ul>
+<li>you give: Triage; choices: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2</li>
+<li>you give: Planner; choices: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2</li>
+<li>you give: Engineer (and the engineer a builder hands over to); choices: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2</li>
+<li>you give: Builder: builds approved plans first, hands over to the engineer's model if it fails the same way twice (leave empty: the engineer builds); choices: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2</li>
+<li>you give: Plan check and change review; choices: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2</li>
+<li>first: Each agent's model. A more capable model costs more per token; the price of each is on the Value page.</li>
+<li>first: Builder (B351): a less costly model builds a plan the planner made and the plan check passed as buildable with no decision left open. The same trial runs, acceptance checks, independent review and person's merge decide what ships. If it fails the same way twice, the engineer's model takes over the same branch.</li>
+<li>first: Takes effect when the service next starts. Settings &gt; Restart, or the installation's Restart script.</li>
+</ul>
+</li>
 </ul>
 
 
@@ -2307,7 +2329,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.16.
+      Copyright &copy; 2026 Mearewright. Version 0.4.17.
     </div>
   
   

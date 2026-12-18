@@ -1474,14 +1474,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../console/problems/" class="md-nav__link">
+      <a href="../console/health/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Problems
+    Health
   
 
     
@@ -2128,10 +2128,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#0416-built-17-dec-2026" class="md-nav__link">
+  <a href="#0417-built-18-dec-2026-commit-3b2b4e8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.16 (built 17 Dec 2026)
+        0.4.17 (built 18 Dec 2026, commit 3b2b4e8)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0416-built-17-dec-2026-commit-2617c82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.16 (built 17 Dec 2026, commit 2617c82)
       
     </span>
   </a>
@@ -2349,10 +2360,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#0416-built-17-dec-2026" class="md-nav__link">
+  <a href="#0417-built-18-dec-2026-commit-3b2b4e8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.16 (built 17 Dec 2026)
+        0.4.17 (built 18 Dec 2026, commit 3b2b4e8)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0416-built-17-dec-2026-commit-2617c82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.16 (built 17 Dec 2026, commit 2617c82)
       
     </span>
   </a>
@@ -2555,7 +2577,33 @@
 <h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>One section per release, newest first. Each says what changed, what to check after installing it, and whether the
 service must be restarted. The installer and <code>Update-Mearewright.ps1</code> restart it themselves.</p>
-<h2 id="0416-built-17-dec-2026">0.4.16 (built 17 Dec 2026)<a class="headerlink" href="#0416-built-17-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="0417-built-18-dec-2026-commit-3b2b4e8">0.4.17 (built 18 Dec 2026, commit 3b2b4e8)<a class="headerlink" href="#0417-built-18-dec-2026-commit-3b2b4e8" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Better token estimates.</strong> A ticket is sized by the tables and other objects its plan makes, not only its files, and migration tickets are compared with migration tickets, so a large migration ticket is split before building starts.</li>
+<li><strong>The help assistant knows what changed.</strong> It is given the release notes of this release and the two before it, so it can answer questions such as "what is new?".</li>
+<li><strong>Cheaper plan corrections.</strong> When a plan needs correcting, the planner sends only the parts that change instead of the whole plan again.</li>
+<li><strong>Cheaper waits during trial runs.</strong> While a trial run is going, Mearewright keeps the agent's conversation in the model's short-term cache instead of paying for the one-hour cache on every step.</li>
+<li><strong>A less costly model can build approved plans.</strong> Settings &gt; Set up &gt; Models: choose each agent's model, and optionally a builder that builds a plan once it has been checked to leave no decision open. If the builder fails the same way twice, the engineer's model takes over the same work.</li>
+<li><strong>Faster Fabric trial runs (off until proved live).</strong> A repository's policy can have a trial run's notebooks run in one Spark session instead of starting one per notebook, about 45 seconds saved per notebook run (<code>fabric_one_session: true</code>).</li>
+<li><strong>Analysis over lakehouse tables.</strong> An analysis ticket on a Fabric warehouse repository can read the tables of the lakehouses its policy names, as <code>&lt;Lakehouse&gt;.dbo.&lt;table&gt;</code>.</li>
+<li><strong>What data leaves your environment.</strong> A new page on the documentation site, under Security, lists every service outside your own tools that receives data from Mearewright, and exactly what each receives.</li>
+<li><strong>The SQL pack is called "sql".</strong> The console and the Set up page use <code>sql</code>; policies that say <code>tsql</code> keep working.</li>
+<li><strong>Secrets from your Key Vault.</strong> Any secret Mearewright needs (the model key, the encryption key, certificate passwords, tokens) can be kept in your Azure Key Vault and named in the settings as <code>keyvault:&lt;name&gt;</code>. Set up &gt; Key Vault, and the setup check reads each one without showing it.</li>
+<li><strong>Fabric T-SQL notebooks.</strong> A notebook that runs T-SQL on a Fabric warehouse (<code>notebook-content.sql</code>) is now checked like any other SQL, cell by cell, and its cells are tried in the non-production warehouse with your SQL tests and rolled back before the change is approved. The deploy publishes the notebook; its pipeline or schedule runs it.</li>
+<li><strong>Health (was Problems).</strong> The page now starts with what is happening: each ticket an agent is working on and how long it has been quiet, each waiting ticket and what it waits on, and the last 24 hours by hour (model calls, response times, tokens, cost, trial runs and failures, failed calls to connected tools, errors). Alerts for a stuck ticket, a jump in errors or the day's spend go through notifications (tick "A health alert" in Settings &gt; Notifications). A metrics feed for your own monitoring (Prometheus format) at <code>/metrics</code>, off until <code>observability.metrics_token_env</code> names a token. After installing: the first start adds an index to the audit trail; on a large trail this can take a minute.</li>
+<li><strong>Governance report.</strong> Audit trail &gt; Governance report: pick a period and download a printable report of how the platform was governed (work and who authorised it, controls that acted, configuration changes, sign-ins, model use and cost, errors, the audit chain) and a CSV appendix. Each report made is recorded in the audit trail with its fingerprint. Administrators and auditors.</li>
+<li><strong>SQL rehearsals take turns.</strong> Two tickets rehearsing in the same non-production database now take turns, as Fabric trial runs do, and a deploy after a merge waits for a rehearsal there. On Synapse SQL pools, a rehearsal cut off by a restart is undone before the next one in that database (the audit trail says so).</li>
+<li><strong>The check after an install also proves SQL.</strong> Settings &gt; Work in hand &gt; Run the check now also rehearses a small table of its own in the first SQL repository and checks it was taken back.</li>
+<li><strong>Long rehearsals in the plan.</strong> Where a repository's rehearsals take a minute or more, a SQL plan says how long each is likely to take.</li>
+<li><strong>No repeated failing rehearsals.</strong> After two rehearsals that fail in the same way, the task waits for a person, as the checks already did.</li>
+<li><strong>Databricks level with Fabric (not yet tried live).</strong> Trial runs in a catalog take turns and a merged notebook's run waits its turn; a trial run cut off by a restart is put back before the next; only the related test notebooks run (<code>databricks_prove_all_tests: true</code> runs all); the engineer has the quick check; tables are recorded and put back eight at a time; the plan says how long each trial run is likely to take (on Synapse too).</li>
+<li><strong>Synapse level with Fabric (not yet tried live).</strong> A trial run on a Spark pool cut off by a restart is put back before the next; the pool's tables are recorded and put back eight at a time; a merged pipeline is run once and the acceptance checks then look at what it wrote; with <code>synapse_preview: true</code>, changed pipelines and notebooks are kept as preview copies while the pull request is open; and the check after an install also tries a trial run on the Spark pool.</li>
+<li><strong>Encryption at rest for task records and audit text.</strong> Each task's record (ticket text, plan, answers) and the free text of each audit record are now encrypted before they are written, as transcripts already were; lists and counts still work. The update makes the key in the secrets folder if there is none (<code>MEAREWRIGHT_ENCRYPTION_KEY</code>) and keeps a copy in the folder given with <code>-KeyCopyDir</code>. Back the key up: without it the encrypted history cannot be read. Audit records from before the update stay as they were. After installing: check that the key file and its copy are there.</li>
+<li><strong>The state can live in SQL Server.</strong> With <code>database: sqlserver</code> and the connection string in the secrets folder (<code>MEAREWRIGHT_STATE_DB</code>), tasks, the audit trail and the rest are kept in a SQL Server or Azure SQL database, so more than one server can run workers on it. The SQLite file stays the default. See the install guide, "State on SQL Server".</li>
+<li><strong>Shadow mode per sprint.</strong> The Shadow page's limit can be a number of tickets per team in each sprint of the board (Azure DevOps team iteration, or a Jira board's active sprint with <code>jira.board_id</code>), instead of per day.</li>
+<li><strong>Scorecard.</strong> <code>mearewright scorecard</code> lists what each ticket took: hours, tokens, cost, size of the work and how close its estimate was. A task's cost now also counts the agent runs made before prices were set.</li>
+</ul>
+<h2 id="0416-built-17-dec-2026-commit-2617c82">0.4.16 (built 17 Dec 2026, commit 2617c82)<a class="headerlink" href="#0416-built-17-dec-2026-commit-2617c82" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Problems page and support bundle.</strong> Administrators see Mearewright's own errors (grouped, with how often and the full error) and what it finds when it checks itself. One click makes a support bundle to send to Mearewright: logs, errors, checks, and settings with every secret removed, with names, servers and addresses replaced by placeholders whose key stays with you. Ticket text, plans, code and data are never in it. Also from the command line, <code>mearewright diagnostics</code>, or <code>Make-Support-Bundle.ps1</code>, for when the service will not start.</li>
 <li><strong>Long agent runs no longer stop with "bound to a different conversation".</strong> When Mearewright trims an agent's long conversation to save cost, it now also removes the model's earlier private reasoning that the trimming made invalid, so the next step is accepted.</li>
@@ -2991,7 +3039,7 @@ items you want worked.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.16.
+      Copyright &copy; 2026 Mearewright. Version 0.4.17.
     </div>
   
   
