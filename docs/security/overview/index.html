@@ -1476,14 +1476,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../console/problems/" class="md-nav__link">
+      <a href="../../console/health/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Problems
+    Health
   
 
     
@@ -2621,8 +2621,8 @@ two control queries, which leaked nothing.</p>
 </tr>
 <tr>
 <td>At rest</td>
-<td>The agents' transcripts (every prompt, tool call and result) are sealed with AES-256-GCM before they are written, where the installation names a key (<code>encryption.key_env</code>, B162): the key is the customer's, held outside the database as every other secret is, each value is bound to its own row, and a changed key keeps the old one for reading. The rest of the state file (task records with ticket text and plans, the audit trail, settings) is not encrypted by the product. The file is created readable by the service account alone, and on Windows the installer limits the data folder to the service account and administrators</td>
-<td>Without a key named, nothing is sealed. Task records and the audit trail depend on disk encryption of the server (BitLocker, Azure disk encryption) and on the backup's. Transcripts written before the key was set stay unsealed. A lost key means sealed transcripts cannot be read; nothing else is affected. The key is read from the environment or <code>secrets_dir</code>, not yet from Key Vault or an HSM</td>
+<td>Sealed with AES-256-GCM before they are written, with the customer's key (B162, B366): the agents' transcripts (every prompt, tool call and result); every task record whole (ticket text, plans, answers, evidence); and the free text of every audit record (errors, messages, comments, questions, answers, titles, SQL). Each value is bound to its own row. Ids, states, dates, action names, counts and statuses stay readable, so the console can list and count them; the audit chain's fingerprints are over what is stored. The installer and each update make the key in the secrets folder if there is none and can copy it to a second folder (<code>-KeyCopyDir</code>); it can also be named in the settings (<code>encryption.key_env</code>, in Key Vault as <code>keyvault:&lt;name&gt;</code>). A changed key keeps the old one for reading. Settings are not sealed: they name secrets and never hold them. The file is created readable by the service account alone, and on Windows the installer limits the data folder to the service account and administrators</td>
+<td>Audit records written before the key existed stay as written: the trail is append-only and each record's fingerprint is over its text, so it is never rewritten (task records are sealed in place at the first start). Without the key, sealed text reads as "[sealed]" and sealed task records do not open: a lost key means that history is lost, so the key is backed up with the database. The audit stream copied to a SIEM (<code>audit.siem_jsonl</code>) is written as plain text, into the customer's own store</td>
 </tr>
 <tr>
 <td>Secrets</td>
@@ -2644,7 +2644,7 @@ two control queries, which leaked nothing.</p>
 <li><strong>Per-run containers need Docker</strong>, and the Docker runner has not been run on a live host. The <code>local</code> runner
    (opt-in, test environments) runs the repository's own test code as the service account, without isolation.</li>
 <li><strong>Credentials are not narrowed per ticket by the identity provider.</strong></li>
-<li><strong>Encryption at rest and customer-managed keys.</strong> Transcripts can be sealed with a key the customer holds (B162). Everything else is left to the platform the files sit on (see Encryption).</li>
+<li><strong>Encryption at rest and customer-managed keys.</strong> Transcripts, task records and the free text of audit records are sealed with a key the customer holds (B162, B366), kept in the secrets folder or Key Vault. Audit records from before the key, and the structure of every record, are left to the platform the files sit on (see Encryption).</li>
 <li><strong>Ticket attachments are not read</strong>, and so are not scanned either.</li>
 <li><strong>Screens show every task to every signed-in role.</strong> Ticket titles are not filtered by Azure DevOps permissions.</li>
 <li><strong>Closed 7 Dec 2026 (B106).</strong> An administrator can end one person's sessions or everyone's. A person signed out this way can sign in again unless their access is also removed at the identity provider.</li>
@@ -2767,7 +2767,7 @@ two control queries, which leaked nothing.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.16.
+      Copyright &copy; 2026 Mearewright. Version 0.4.17.
     </div>
   
   
