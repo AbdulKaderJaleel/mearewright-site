@@ -2128,6 +2128,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#0418-built-21-dec-2026-commit-14302c3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.18 (built 21 Dec 2026, commit 14302c3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0417-built-18-dec-2026-commit-3b2b4e8" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2227,10 +2238,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#048-12-december-2026-built-not-installed" class="md-nav__link">
+  <a href="#048-12-december-2026-not-released" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.8 (12 December 2026, built, not installed)
+        0.4.8 (12 December 2026, not released)
       
     </span>
   </a>
@@ -2249,10 +2260,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#046-12-december-2026-built-not-installed" class="md-nav__link">
+  <a href="#046-12-december-2026-not-released" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.6 (12 December 2026, built, not installed)
+        0.4.6 (12 December 2026, not released)
       
     </span>
   </a>
@@ -2360,6 +2371,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#0418-built-21-dec-2026-commit-14302c3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.18 (built 21 Dec 2026, commit 14302c3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0417-built-18-dec-2026-commit-3b2b4e8" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2459,10 +2481,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#048-12-december-2026-built-not-installed" class="md-nav__link">
+  <a href="#048-12-december-2026-not-released" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.8 (12 December 2026, built, not installed)
+        0.4.8 (12 December 2026, not released)
       
     </span>
   </a>
@@ -2481,10 +2503,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#046-12-december-2026-built-not-installed" class="md-nav__link">
+  <a href="#046-12-december-2026-not-released" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.4.6 (12 December 2026, built, not installed)
+        0.4.6 (12 December 2026, not released)
       
     </span>
   </a>
@@ -2577,6 +2599,28 @@
 <h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>One section per release, newest first. Each says what changed, what to check after installing it, and whether the
 service must be restarted. The installer and <code>Update-Mearewright.ps1</code> restart it themselves.</p>
+<h2 id="0418-built-21-dec-2026-commit-14302c3">0.4.18 (built 21 Dec 2026, commit 14302c3)<a class="headerlink" href="#0418-built-21-dec-2026-commit-14302c3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The command-line support bundle now works when Mearewright keeps its state on SQL Server.</li>
+<li>
+<p><strong>Fixes from a full test before the build.</strong> A renamed or removed check under a pipeline's or notebook's tests folder no longer deletes that pipeline or notebook from non-production after the merge. With the state on SQL Server, tickets are taken again (a taken lease was reported as refused), a timed-out write lock stops the write, and staged updates go to the data folder. Encryption at rest now also covers approval comments, stop reasons, guidance waiting for a task, shadow-mode tickets and rehearsal records; the key and its copy are readable by the service account alone; the service will not start without the key where records are encrypted; the scorecard, the support bundle and <code>mearewright audit export --config</code> read encrypted records. A fresh install no longer stops at "Could not make the encryption key" when no second key folder is given. A trial run that cannot run a notebook's SQL checks now says so. On Jira, a board gate is passed only by a later category. Run one worker per state database for now (see the Windows guide).</p>
+</li>
+<li>
+<p><strong>Mearewright knows which Databricks it is working with.</strong> It tells Azure Databricks, Databricks on AWS and on Google Cloud apart, and recognises the Free Edition (or you say which on Set up &gt; Databricks). The Connections page shows what it found. It signs in the right way for each; on the Free Edition the agents are told to write Python or SQL notebooks on serverless compute only, and when the daily compute allowance is used up the ticket waits and carries on by itself instead of failing.</p>
+</li>
+<li><strong>Databricks outside Azure connects.</strong> Databricks on AWS, on Google Cloud and the Free Edition do not take a Microsoft Entra ID sign-in, which is all the installed service offered them (the connection check failed with HTTP 400). The agent now signs in there with a Databricks token kept in <code>databricks.txt</code> in the secrets folder, or in Key Vault (Set up &gt; Databricks). Azure Databricks is unchanged.</li>
+<li><strong>A Databricks, Fabric or Synapse repository can be added fully from Set up.</strong> The repository form now asks for what each platform needs (Databricks: the folders for merged notebooks and trial-run copies; Fabric: the lakehouses checks may read and how merged items are deployed; Synapse: the Spark pool), plus lake folders and whether what the agents write is run as proof. Before, these needed the policy file.</li>
+<li>
+<p><strong>Mearewright follows your own board.</strong> It reads the board's states from Azure DevOps or Jira once a day, with the category each belongs to, so finished states are known without being typed. On the Set up page, under Your board, you can say which states tickets are picked up from, which states pause the work, which state a ticket must reach before building starts, and which before a merged change is deployed to non-production (for example UAT approved). It can also move tickets along the board itself. A rule that names a column that was renamed or removed shows on Set up and Health. Nothing changes until a rule is set.</p>
+</li>
+<li>
+<p><strong>A plain reason when a trial run cannot have a schema of its own.</strong> If the lakehouse was made without schemas, the trial run says so straight away (and how to fix it) instead of failing with an unreadable Spark error.</p>
+</li>
+<li><strong>Notebooks can have SQL checks, run inside the trial run.</strong> A read-only query beside a notebook's test (for example, that a column reads through the SQL endpoint) runs after the notebook's trial run, before the tables are put back, so it is proved before the pull request instead of after the merge. On Fabric, Synapse and Databricks.</li>
+<li><strong>Renaming a SQL check is no longer mistaken for removing a Fabric item.</strong> Only folders with a <code>.platform</code> file count as items.</li>
+<li><strong>Release the pause from the banner.</strong> When all agent work is paused, the banner at the top has a Release button, so you need not go to Settings.</li>
+<li><strong>Switching on encryption is safe while an older copy is still running.</strong> Older ticket records are encrypted only by the copy that has the database to itself, so a copy started before the key can never meet records it cannot read.</li>
+</ul>
 <h2 id="0417-built-18-dec-2026-commit-3b2b4e8">0.4.17 (built 18 Dec 2026, commit 3b2b4e8)<a class="headerlink" href="#0417-built-18-dec-2026-commit-3b2b4e8" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Better token estimates.</strong> A ticket is sized by the tables and other objects its plan makes, not only its files, and migration tickets are compared with migration tickets, so a large migration ticket is split before building starts.</li>
@@ -2691,9 +2735,8 @@ service must be restarted. The installer and <code>Update-Mearewright.ps1</code>
 <p>After installing: nothing to set. Teams that want every part's plan approved by a person add
 <code>split_parts_need_approval: true</code> under <code>limits</code> in the policy.</p>
 <h2 id="0411-13-december-2026">0.4.11 (13 December 2026)<a class="headerlink" href="#0411-13-december-2026" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R9: the rest of the documentation fix found on ticket 110, plan facts checked before a plan is
-posted, the fixes from the 13 December full test, and the three installer findings from the independent security
-review. An installation of 0.4.10 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The bundle is
+<p>Plan facts checked before a plan is posted, the rest of the documentation-ticket fix, the fixes from a full test
+on 13 December, and three installer findings from a separate security review of the bundle. An installation of 0.4.10 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The bundle is
 <code>mearewright-windows-bundle-0.4.11-signed.zip</code>.</p>
 <p><strong>Security (installer)</strong></p>
 <ul>
@@ -2705,8 +2748,8 @@ review. An installation of 0.4.10 or earlier can be updated to it with <code>Upd
   anyone else stops the installation (the message says how to take it over as an administrator), and the machine
   check's report no longer makes the folder as whoever ran the check.</li>
 <li>A bundle from another channel is refused: a stable installation takes stable releases only (<code>updates.channel</code>).
-  Rehearsal bundles are on the early channel, and from the next rehearsal are signed with a separate rehearsal key
-  that a real installation does not know.</li>
+  Pre-release bundles are on the early channel and are signed with a separate key that a production installation
+  does not trust.</li>
 </ul>
 <p><strong>Fixes from the 13 December full test</strong></p>
 <ul>
@@ -2724,32 +2767,29 @@ review. An installation of 0.4.10 or earlier can be updated to it with <code>Upd
 <p><strong>What changed</strong></p>
 <ul>
 <li>A change that only writes documentation is no longer rehearsed by the platform's checks (B270). Before, the
-  repository's own older SQL tests ran, failed for reasons the change never touched, and sent ticket 110's migration
-  map back.</li>
+  repository's own older SQL tests ran, failed for reasons the change never touched, and sent a migration map
+  back.</li>
 <li>Plan facts are checked before a plan is posted (B272). The platform counts the views, procedures, functions,
   tables and schemas in the repository and its source repositories and compares the totals the plan states; the
   verifier checks the plan's other facts against the repository, the sources and the metadata. Wrong facts go back
   to the planner, up to twice. Anything still in doubt is shown at the top of the plan, on the ticket and on the Plan
-  tab ("Checked before posting"). The verifier's later review of the change is not told what it found. Ticket 110's
-  first plan stated 32 views, 34 procedures and 35 history tables; the source has 33, 33 and 34.</li>
+  tab ("Checked before posting"). The verifier's later review of the change is not told what it found. Before,
+  a large migration's plan could state counts that did not match the source, and be approved.</li>
 <li>The estimate no longer reads "between 240 thousand and 240 thousand".</li>
 </ul>
-<p>After updating: resume task T-61e8af75374e (ticket 110) in the console.</p>
 <h2 id="0410-12-december-2026">0.4.10 (12 December 2026)<a class="headerlink" href="#0410-12-december-2026" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R8: one fix found on ticket 110, the first part of ticket 109's split. An installation of 0.4.9 or
+<p>Documentation tickets. An installation of 0.4.9 or
 earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The bundle is <code>mearewright-windows-bundle-0.4.10-signed.zip</code>.
 No setting or policy changes are needed.</p>
 <p><strong>What changed</strong></p>
 <ul>
 <li>Documentation is work the agents do (B268). A migration map, a design note, a data dictionary or a runbook written
   into the repository, on its own or with a change, is in scope at triage. A plan that only writes documentation
-  needs no test, and its change needs no rehearsal: the reviewer reads it in the pull request. Before, ticket 110
-  (the migration map) was refused at triage as a kind of work the installation does not handle.</li>
+  needs no test, and its change needs no rehearsal: the reviewer reads it in the pull request. Before, a ticket
+  for a migration map was refused at triage as a kind of work the installation does not handle.</li>
 </ul>
-<p>After updating: resume task T-61e8af75374e (ticket 110) in the console.</p>
 <h2 id="049-12-december-2026">0.4.9 (12 December 2026)<a class="headerlink" href="#049-12-december-2026" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R7, in place of 0.4.8, which was built but never installed: everything in 0.4.8, and one fix that
-matters before ticket 109's split is approved. An installation of 0.4.7 or earlier can be updated to it with
+<p>Everything in 0.4.8, which was not released, and one fix for the parts of a split ticket. An installation of 0.4.7 or earlier can be updated to it with
 <code>Update-Mearewright.ps1</code>. The bundle is <code>mearewright-windows-bundle-0.4.9-signed.zip</code>. No setting or policy changes
 are needed.</p>
 <p><strong>What changed</strong></p>
@@ -2759,8 +2799,8 @@ are needed.</p>
   order. Before, a part's agents saw only the part's own scope, so answers already given on the original would have
   been asked again, or decided differently, part by part.</li>
 </ul>
-<h2 id="048-12-december-2026-built-not-installed">0.4.8 (12 December 2026, built, not installed)<a class="headerlink" href="#048-12-december-2026-built-not-installed" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R7: generic help for any migration, and one fix found on ticket 109. An installation of 0.4.7 or
+<h2 id="048-12-december-2026-not-released">0.4.8 (12 December 2026, not released)<a class="headerlink" href="#048-12-december-2026-not-released" title="Permanent link">&para;</a></h2>
+<p>Help for any migration between platforms. An installation of 0.4.7 or
 earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The bundle is <code>mearewright-windows-bundle-0.4.8-signed.zip</code>.
 No setting or policy changes are needed.</p>
 <p><strong>What changed</strong></p>
@@ -2779,8 +2819,7 @@ No setting or policy changes are needed.</p>
 </ul>
 <p>After updating: nothing to check beyond the update's own setup check. Tasks in progress keep their state.</p>
 <h2 id="047-12-december-2026">0.4.7 (12 December 2026)<a class="headerlink" href="#047-12-december-2026" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R6, in place of 0.4.6, which was built but never installed: everything in 0.4.6, and one view of a
-split ticket's parts. An installation of 0.4.5 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The
+<p>Everything in 0.4.6, which was not released, and one view of a split ticket's parts. An installation of 0.4.5 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The
 bundle is <code>mearewright-windows-bundle-0.4.7-signed.zip</code>. No setting or policy changes are needed.</p>
 <p><strong>What changed</strong></p>
 <ul>
@@ -2788,15 +2827,14 @@ bundle is <code>mearewright-windows-bundle-0.4.7-signed.zip</code>. No setting o
   merged, the tokens used so far against the estimate, and one row per part, in build order. Each row gives the
   part's ticket, its stage (with a link to its task), its pull request, its checks after the merge (same-answer
   checks counted apart) and its tokens. A row is marked Needs you when a person has to act. A part's page links back
-  to the original. The task list marks each part ("part 3 of 8 of 109") and can show the parts under their original.
+  to the original. The task list marks each part ("part 3 of 8 of 1234") and can show the parts under their original.
   A split original is shown as split, not as stopped. When every part has merged, the note on the original gives
   each part's checks and the tokens used.</li>
 <li>The tick boxes above the task list sit beside their words again.</li>
 </ul>
 <p>After updating: nothing to check beyond the update's own setup check.</p>
-<h2 id="046-12-december-2026-built-not-installed">0.4.6 (12 December 2026, built, not installed)<a class="headerlink" href="#046-12-december-2026-built-not-installed" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R6: what the first large migration ticket (109, WavePlan from SQL Server to Fabric) showed on 12
-December. An installation of 0.4.5 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The bundle is
+<h2 id="046-12-december-2026-not-released">0.4.6 (12 December 2026, not released)<a class="headerlink" href="#046-12-december-2026-not-released" title="Permanent link">&para;</a></h2>
+<p>What a first large migration ticket, from SQL Server to Fabric, showed. An installation of 0.4.5 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>. The bundle is
 <code>mearewright-windows-bundle-0.4.6-signed.zip</code>. No setting or policy changes are needed.</p>
 <p><strong>What changed</strong></p>
 <ul>
@@ -2811,7 +2849,7 @@ December. An installation of 0.4.5 or earlier can be updated to it with <code>Up
 </ul>
 <p>After updating: nothing to check beyond the update's own setup check. Tasks in progress keep their state.</p>
 <h2 id="045-12-december-2026">0.4.5 (12 December 2026)<a class="headerlink" href="#045-12-december-2026" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R5: the migration of a large SQL Server project to Fabric. An installation of 0.4.4 or earlier can be
+<p>Migrating a large SQL Server project to another platform. An installation of 0.4.4 or earlier can be
 updated to it with <code>Update-Mearewright.ps1</code>. The bundle is <code>mearewright-windows-bundle-0.4.5-signed.zip</code>. No
 setting changes are needed; to use the new source repositories, add <code>source_repositories</code> to a repository in the
 policy and restart with <code>Restart-Mearewright.ps1</code>.</p>
@@ -2830,8 +2868,7 @@ policy and restart with <code>Restart-Mearewright.ps1</code>.</p>
   aside before a new installation) in the console at http://localhost:8085, to look at only (B249).</li>
 </ul>
 <h2 id="044-11-december-2026">0.4.4 (11 December 2026)<a class="headerlink" href="#044-11-december-2026" title="Permanent link">&para;</a></h2>
-<p>For rehearsal R4 (the Fabric story again from a clean install) and the rest of SQ2, with everything SQ2 found on
-11 December. An installation of 0.4.3 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>; a new
+<p>Fixes found by running SQL Server and Fabric together from a clean install. An installation of 0.4.3 or earlier can be updated to it with <code>Update-Mearewright.ps1</code>; a new
 installation installs it as before. The bundle is <code>mearewright-windows-bundle-0.4.4-signed.zip</code>.</p>
 <p>After installing or updating: the install folder holds <code>Restart-Mearewright.ps1</code> and <code>Stop-Mearewright.ps1</code>. Use
 them, not <code>Stop-ScheduledTask</code>, from now on.</p>
@@ -2852,7 +2889,7 @@ them, not <code>Stop-ScheduledTask</code>, from now on.</p>
 <li><code>mearewright update drain --wait</code> says which tickets it is waiting for, every 15 seconds (B246).</li>
 </ul>
 <h2 id="043-11-december-2026">0.4.3 (11 December 2026)<a class="headerlink" href="#043-11-december-2026" title="Permanent link">&para;</a></h2>
-<p>For the rehearsals SQ2 and R4, with everything SQL rehearsal SQ1 found on 10 and 11 December. An installation of
+<p>Fixes found by running SQL Server tickets end to end. An installation of
 0.4.2, 0.4.1 or 0.4.0 can be updated to it with <code>Update-Mearewright.ps1</code>; a new installation installs it as before.
 The bundle is <code>mearewright-windows-bundle-0.4.3-signed.zip</code>.</p>
 <p><strong>What changed</strong></p>
@@ -2880,7 +2917,7 @@ The bundle is <code>mearewright-windows-bundle-0.4.3-signed.zip</code>.</p>
 does not take it again), set <code>azure_devops.ticket_states</code> (for example <code>{completed: Closed}</code>); it is empty by default.
 The service is restarted by the installer or the update script.</p>
 <h2 id="042-10-december-2026">0.4.2 (10 December 2026)<a class="headerlink" href="#042-10-december-2026" title="Permanent link">&para;</a></h2>
-<p>For the rehearsals SQ2 and R4 (SQL Server on premises and Fabric in one installation). An installation of 0.4.1 or
+<p>SQL Server on premises and Fabric in one installation. An installation of 0.4.1 or
 0.4.0 can be updated to it with <code>Update-Mearewright.ps1</code>; a new installation installs it as before. The bundle is
 <code>mearewright-windows-bundle-0.4.2-signed.zip</code>.</p>
 <p><strong>What changed</strong></p>
@@ -2925,7 +2962,7 @@ SHA-256 separately, to compare before unzipping (the install guides say how).</p
   "Waiting for a person".</li>
 <li>Plans and estimates: the token estimate uses one or two finished tickets of the same size, and its starting
   figures come from real tickets, so a large ticket is no longer held back on its first run. A plan names the
-  earlier tickets it learned from. An agent run may take up to 45 minutes in the Fabric examples.</li>
+  earlier tickets it learned from. An agent run may take up to 45 minutes on Fabric.</li>
 <li>Fabric items: a create that timed out on Mearewright's side but was made in Fabric is taken on the retry, and
   temporary items an earlier proof left behind are removed.</li>
 <li>Installation: the setup check now checks the licence (an evaluation installation needs an evaluation licence),
@@ -2968,7 +3005,7 @@ items you want worked.</p>
 <ol>
 <li>The console opens at <code>http://127.0.0.1:8080</code> (or the port in the settings).</li>
 <li>The Connections page: every check green. A check that is not green says what to set and where.</li>
-<li>One ticket end to end, worded like a ticket already rehearsed on this release.</li>
+<li>One ticket end to end, on a small change you can check by eye.</li>
 </ol>
 <p><strong>Known limits of this release</strong></p>
 <ul>
@@ -2976,7 +3013,7 @@ items you want worked.</p>
   not yet been run on a clean Windows machine; the first installation is its test.</li>
 <li>The PowerShell scripts are not signed with a code-signing certificate, so a machine whose execution policy is
   <code>AllSigned</code> refuses them. The bundle's own signature is checked by an installed Mearewright before any update.</li>
-<li>The model is reached through the direct Claude API in every rehearsal so far. Another route (Foundry, Bedrock,
+<li>The model is reached through the direct Claude API in all testing so far. Another route (Foundry, Bedrock,
   Vertex AI) is built and tested but has not been run live.</li>
 </ul>
 <p><strong>Restart:</strong> not applicable (first installation).</p>
@@ -3039,7 +3076,7 @@ items you want worked.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   

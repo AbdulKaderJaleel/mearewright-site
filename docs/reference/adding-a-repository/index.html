@@ -2156,6 +2156,13 @@
 <li>After a person merges, apply the change to non-production</li>
 <li>Non-production Fabric workspace id</li>
 <li>Non-production Synapse workspace name</li>
+<li>Spark pool for notebook trial runs</li>
+<li>Lakehouses the acceptance checks may read</li>
+<li>After a merge, put changed items in the workspace by; choices: their definitions (recommended), the workspace's own Git sync, not at all</li>
+<li>Workspace folder merged notebooks are put in</li>
+<li>Workspace folder for trial-run copies</li>
+<li>Lake folders the agents may read and write files in</li>
+<li>Run what the agents write (notebooks, pipelines, jobs) in non-production as proof</li>
 </ul>
 <p>INSTALLING AND CHECKING AN INSTALLATION (administrators; the full steps are in docs/INSTALL-WINDOWS.md and, for one person's machine, docs/INSTALL-DEVBOX.md)
 - The setup check (<code>mearewright setup-check --config &lt;settings file&gt;</code>) reads the settings and policy, checks that your organisation's sign-in service can be reached, and runs the same checks as the Connections page. Each line that fails is followed by what to fix. <code>--offline</code> checks the files only; <code>--model</code> also asks the model for a one-word reply.
@@ -2242,7 +2249,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   

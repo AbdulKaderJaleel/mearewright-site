@@ -2148,7 +2148,7 @@
 <li>Where Azure DevOps is reached as a user account instead, that account's personal access token is a file in the secrets folder on the server, named in the settings file (<code>agents.ado_token_env</code>). It is replaced there when it is renewed.</li>
 <li>Secrets for tools that cannot use Entra sign-in (for example a Jira service account's credential or a Confluence token) are kept in your own Azure Key Vault, under names that start with "mearewright-" followed by the tool and the agent, for example mearewright-jira-author. Your IT team creates them there; Mearewright reads them when it needs them and does not store them.</li>
 <li>SQL Server on premises is reached with the Windows service account Mearewright runs as, so there is no password to keep. That Windows sign-in is for the on-premises server only: Microsoft Fabric's SQL endpoint and Azure Synapse are always reached with the agents' Entra ID sign-in, so one installation can use both.</li>
-<li>What is kept on the server: task records, the audit trail and the agents' transcripts, in one state file that only the service account and administrators can read. The transcripts can be sealed with an encryption key your organisation holds (<code>encryption.key_env</code> in the settings file, see docs/SETUP.md); the rest relies on the server's disk encryption.</li>
+<li>What is kept on the server: task records, the audit trail and the agents' transcripts, in one state file that only the service account and administrators can read (or in a SQL Server database, where the installation is set up to keep its state there). Task records, the free text of audit records and the transcripts are sealed with an encryption key your organisation holds before they are written; ids, states, dates and counts stay readable. The installer and each update make the key in the secrets folder (MEAREWRIGHT_ENCRYPTION_KEY) if there is none, or the settings name it (<code>encryption.key_env</code>, also as keyvault:<name>). Back the key up: without it the sealed history cannot be read. Audit records written before the key stay as they were.</li>
 <li>The model key, where the model is reached with a key (the Claude API, or Microsoft Foundry with a key): the installation's own key is a file in the secrets folder on the server, named in the settings file (<code>models.api_key_env</code>). It is used for all work unless a team has a key of its own.</li>
 <li>A team's own key: an administrator adds a model account in Settings and gives it to a workspace. A key typed there is written once to a protected file on the server, in a folder beside the state file that only the service account and administrators can read (not the secrets folder, which only administrators can change), and never shown again (only its last four characters); or the account can point at an environment variable or a file on the server. The Teams address and mail password typed under Notifications are kept the same way. A model account does nothing until a workspace is given it. Where the model is reached through Amazon Bedrock, Vertex AI or Microsoft Foundry with Entra sign-in, there is no key at all: the cloud account decides.</li>
 <li>If a connection is failing, the Connections page says which tool and what is missing, without showing a secret.</li>
@@ -2229,7 +2229,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   

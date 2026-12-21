@@ -2169,6 +2169,19 @@
 <li>first: Jira admin: give the service account browse, comment, attach, edit and transition in the agreed projects.</li>
 </ul>
 </li>
+<li>Your board<ul>
+<li>you give: Pick up tickets only from these states</li>
+<li>you give: Pause the work while a ticket is in</li>
+<li>you give: Start building only once a ticket is in</li>
+<li>you give: Deploy a merged change to non-production only once a ticket is in</li>
+<li>you give: Move tickets along the board as the work goes</li>
+<li>you give: State when work starts</li>
+<li>you give: State when the pull request is up</li>
+<li>you give: State when the change is merged</li>
+<li>first: Mearewright reads your board's states from the ticketing tool once a day, with the category each belongs to. The lists here offer those states; a rule that names a state the board no longer has shows on the Health page.</li>
+<li>first: A state further along the board than a gate counts as past it, so moving a ticket on never blocks it.</li>
+</ul>
+</li>
 <li>Code<ul>
 <li>you give: Where the code is; choices: Azure Repos, GitHub, GitLab, Bitbucket Data Center</li>
 <li>you give: GitHub organisation</li>
@@ -2214,7 +2227,10 @@
 <li>Databricks<ul>
 <li>you give: Workspace address</li>
 <li>you give: SQL warehouse id</li>
-<li>first: Workspace admin: add both applications as service principals with access to the agreed catalog.</li>
+<li>you give: Edition; choices: find out from the workspace, a paid or trial workspace, Free Edition</li>
+<li>you give: Where the agent's Databricks token is kept (not on Azure)</li>
+<li>first: Azure Databricks: workspace admin adds both applications as service principals with access to the agreed catalog. They sign in with Microsoft Entra ID; no token is kept.</li>
+<li>first: Databricks on AWS or Google Cloud: workspace admin makes a service principal with access to the agreed catalog and a personal access token for it (an OAuth token lasts about an hour, too short to keep here). That token goes in Key Vault (name it here as keyvault:<secret>) or in a file named databricks.txt in the secrets folder.</li>
 </ul>
 </li>
 <li>Agent identities<ul>
@@ -2329,7 +2345,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   

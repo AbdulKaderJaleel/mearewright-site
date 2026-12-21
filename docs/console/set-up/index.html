@@ -2149,8 +2149,17 @@
   <br><small>Also shown as: What your IT team does, Nothing to connect here.</small></dd>
 <dt><strong>Save</strong> <small>(administrators)</small></dt>
 <dd>Saves the changed fields. They take effect when the service next starts.</dd>
+<dt><strong>Your board</strong> <small>(administrators)</small></dt>
+<dd>Rules against your own board, for teams that add columns or phases. Mearewright reads the board's states from Azure DevOps or Jira once a day, with the category each belongs to, and lists them here. Pick up only from (for example Ready for dev); pause while in (for example Blocked); start building only once in (planning may go ahead before); deploy a merged change only once in (for example UAT approved). A state further along the board than a gate counts as past it. Leave the three State fields empty and tick Move tickets to have the board's own In Progress, Resolved and Done states used. Finished states are known from the board without being typed.
+  <br><small>Also shown as: How it works, Pick up tickets only from these states, Pause the work while a ticket is in, Start building only once a ticket is in, Deploy a merged change to non-production only once a ticket is in, Move tickets along the board as the work goes, State when work starts, State when the pull request is up, State when the change is merged.</small></dd>
+<dt><strong>A rule names a state your board no longer has</strong> <small>(administrators)</small></dt>
+<dd>A banner on Set up and on Health: a column was renamed or removed since a rule was set. No ticket meets that rule until it is corrected here.</dd>
 <dt><strong>SQL connection string</strong> <small>(administrators)</small></dt>
 <dd>Under Microsoft Fabric. The address the agents read tables at: copy it from the settings of a lakehouse's SQL analytics endpoint, or of a warehouse, in the non-production workspace (the two share one address). Every Fabric repository needs it, including one that holds only notebooks and pipelines: without it the Connections page says the connection is not configured and no ticket for that repository can be worked.</dd>
+<dt><strong>Edition</strong> <small>(administrators)</small></dt>
+<dd>Under Databricks. Which Databricks this is: left on "find out from the workspace", Mearewright tells Azure, AWS and Google Cloud apart by the address and recognises the Free Edition by what it offers. It then signs in the right way and tells the agents what the edition allows (Free Edition: serverless compute only, no Scala or R, one pipeline at a time). The Connections page shows what it found under "Which Databricks this is".</dd>
+<dt><strong>Where the agent's Databricks token is kept (not on Azure)</strong> <small>(administrators)</small></dt>
+<dd>Under Databricks. Azure Databricks signs the agents in with Microsoft Entra ID and needs nothing here. Databricks on AWS, Google Cloud or the Free Edition does not take an Entra ID sign-in: the agent uses a Databricks token instead, kept in a file named databricks.txt in the secrets folder (used when this is empty) or in Key Vault, named here as keyvault:<secret>. The token itself is never typed on this page.</dd>
 <dt><strong>Check the connections</strong> <small>(administrators)</small></dt>
 <dd>Opens the Connections page to test what was saved.</dd>
 <dt><strong>Restart Mearewright to use the new settings</strong> <small>(administrators)</small></dt>
@@ -2159,7 +2168,7 @@
 <dt><strong>Still to do before Mearewright can run</strong> <small>(administrators)</small></dt>
 <dd>A red banner listing settings that are missing or wrong.</dd>
 <dt><strong>Repositories the agents may work in</strong> <small>(administrators)</small></dt>
-<dd>Adds or changes a repository: its name on the code host, where its non-production data lives, what it holds, the branch pull requests go to, what the agents' branch names start with, how far the agents go on their own, and the folders and schemas they may change. Repositories written in the policy file are shown and not changed here.
+<dd>Adds or changes a repository: its name on the code host, where its non-production data lives, what it holds, the branch pull requests go to, what the agents' branch names start with, how far the agents go on their own, and the folders and schemas they may change. For each platform it also asks what that platform needs: on Databricks, the workspace folders merged notebooks and trial-run copies go in; on Fabric, the lakehouses acceptance checks may read and how merged items are put in the workspace; on Synapse, the Spark pool for notebook trial runs. Lake folders the agents may use, and whether what they write is run in non-production as proof, are asked for every platform. Where a repository's own checks run stays in the policy file. Repositories written in the policy file are shown and not changed here.
   <br><small>Also shown as: Add a repository, Save repository, Change, Cancel.</small></dd>
 <dt><strong>Remove</strong> <small>(administrators)</small></dt>
 <dd>Removes a repository that was added here. The repository itself is not touched.
@@ -2242,7 +2251,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   

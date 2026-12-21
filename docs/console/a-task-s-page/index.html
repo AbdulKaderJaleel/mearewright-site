@@ -2158,6 +2158,10 @@
 <dd>The question asked before deploying again a change whose last deployment and checks went well. After a failed deployment it is not asked.</dd>
 <dt><strong>Paused by a switch</strong></dt>
 <dd>A banner: a stop switch is holding this task. It keeps its place and goes on when an administrator releases the switch on the Settings page.</dd>
+<dt><strong>Waiting for the platform's quota</strong></dt>
+<dd>A banner: the data platform has stopped compute for a quota that resets on its own, such as Databricks Free Edition's daily allowance. The task keeps its place, says so once on the ticket and looks again every hour; nothing needs doing.</dd>
+<dt><strong>Waiting for the team's board</strong></dt>
+<dd>A banner: the team's board asks this task to wait. The ticket is in a state that pauses the work, or has not yet reached a state the board's rules ask for before building or before deploying a merged change. Moving the ticket on the board is enough; the task looks again every two minutes and goes on by itself.</dd>
 <dt><strong>Stopped</strong></dt>
 <dd>A red banner on a task that was stopped for good, with the reason. A stopped task has no controls: nothing on this page restarts it. To have the work done, reassign the ticket to the agent in your ticketing tool, which starts a new task.</dd>
 <dt><strong>Refused</strong></dt>
@@ -2330,7 +2334,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   

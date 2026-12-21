@@ -2481,7 +2481,7 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
 </tr>
 <tr>
 <td>State on SQL Server</td>
-<td>By default the state (tasks, audit trail, approvals, transcripts) is one SQLite file in the data folder. To keep it in a SQL Server or Azure SQL database instead, so that more than one server can run workers on it, ask the DBA for an empty database and a login for the service account that can create tables in it (db_ddladmin, db_datareader, db_datawriter), put its ODBC connection string in the secrets folder as <code>MEAREWRIGHT_STATE_DB</code> (for example <code>Driver={ODBC Driver 18 for SQL Server};Server=sql01;Database=MearewrightState;Trusted_Connection=yes;Encrypt=yes</code>), and set <code>database: sqlserver</code> in the settings (another secret's name: <code>state.connection_string_env</code>, or <code>keyvault:&lt;name&gt;</code>). The tables are made at the first start. Its backups are the DBA's: an update's backup then copies only the settings. PostgreSQL is planned</td>
+<td>By default the state (tasks, audit trail, approvals, transcripts) is one SQLite file in the data folder. To keep it in a SQL Server or Azure SQL database instead, so that more than one server can run workers on it, ask the DBA for an empty database and a login for the service account that can create tables in it (db_ddladmin, db_datareader, db_datawriter), put its ODBC connection string in the secrets folder as <code>MEAREWRIGHT_STATE_DB</code> (for example <code>Driver={ODBC Driver 18 for SQL Server};Server=sql01;Database=MearewrightState;Trusted_Connection=yes;Encrypt=yes</code>), and set <code>database: sqlserver</code> in the settings (another secret's name: <code>state.connection_string_env</code>, or <code>keyvault:&lt;name&gt;</code>). The tables are made at the first start. Its backups are the DBA's: an update's backup then copies only the settings. <strong>Run one worker for now.</strong> Trial runs and rehearsals take turns on a workspace, lakehouse or database only inside one worker, so two workers on the same state could run trial runs in the same lakehouse at once and put each other's work back. A shared turn held in the state database is waiting on its own release; until then a second server is for standby only. PostgreSQL is planned</td>
 </tr>
 <tr>
 <td>Encryption key</td>
@@ -2576,7 +2576,7 @@ by a policy, your organisation decides how scripts run: ask your desktop team be
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Mearewright. Version 0.4.17.
+      Copyright &copy; 2026 Mearewright. Version 0.4.18.
     </div>
   
   
