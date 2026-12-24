@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mearewright: governed AI data engineering</title>
-<meta name="description" content="Assign a data engineering ticket. Mearewright plans it, builds it, tests it on a copy and opens the pull request, inside your own environment. A person approves the plan and a person merges.">
+<meta name="description" content="Mearewright works through your data backlog. Assign a ticket and it plans the change, builds it, tests it in non-production and opens the pull request, inside your own environment. A person approves the plan and a person merges.">
 <meta name="theme-color" content="#13202A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -51,6 +51,7 @@ h2 { font-size: clamp(30px, 3.7vw, 48px); line-height: 1.1; max-width: 20ch; }
 .dark .lede { color: var(--mist); } .light .lede { color: #2C4452; }
 
 .hero { padding-top: clamp(38px, 6vh, 68px); padding-bottom: clamp(56px, 8vh, 90px); }
+.hero h1 { font-size: clamp(38px, 5vw, 68px); max-width: 15ch; }
 .hero-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px 56px; align-items: end; }
 .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font: inherit; font-weight: 600; font-size: 17px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
@@ -228,6 +229,25 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   .inside { min-height: 440px; } .rail li button { font-size: 15px; padding: 6px 2px; } .top nav { gap: 2px 20px; } } @media (min-width: 621px) { .narrow { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; }
   .scene .in { opacity: 1; } .scene .draw { stroke-dashoffset: 0; } .bounce { transform: translateX(84px); } .cross { transform: translateX(318px); } }
+
+/* ---------- the wait ---------- */
+.lanes { margin-top: 40px; display: grid; gap: 8px; } .lanes p { font-weight: 600; font-size: 18px; } .lanes p + .lane { margin-bottom: 18px; }
+.lane { position: relative; display: flex; gap: 4px; height: 66px; } .lane span { flex: var(--f) 1 0; min-width: 0; display: grid; place-items: center; text-align: center; font-size: 17px; line-height: 1.15; border-radius: 6px; padding: 4px;
+  background: repeating-linear-gradient(135deg, #C9D6DB 0 9px, #D7E1E5 9px 18px); color: #2C4452; }
+.lane .w { background: var(--slate); color: #fff; } .lane .g { background: var(--stake); color: var(--ink); } .lane .a { background: var(--person); color: var(--ink); } .lane b { flex: none; display: grid; place-items: center; padding: 0 18px; font-size: 17px; font-weight: 600; border-radius: 6px; background: var(--ink); color: #fff; }
+.lane.mw { width: 62%; }
+.lane > i { position: absolute; left: 0; bottom: -10px; height: 4px; width: 100%; border-radius: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; } .live .mw > i { animation: wait 7s linear infinite; }
+/* ---------- each of you ---------- */
+.roles { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 72px); } .roles div { border-top: 1px solid var(--ink-3); padding: 24px 0 30px; }
+.roles dt { font-size: clamp(21px, 1.9vw, 25px); font-weight: 600; color: #fff; } .roles dd { margin-top: 8px; max-width: 48ch; }
+#proof .btn.main { background: var(--ink); color: #fff; } #proof .btn.line { color: var(--ink); }
+/* ---------- for the engineers ---------- */
+.eng { padding-bottom: 0; } .policy { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: #0D171E; border-radius: 12px; overflow: hidden; }
+.code { padding: 22px 12px; font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 16px; } .code p, .code button { font: inherit; display: block; width: 100%; text-align: left; white-space: pre-wrap; padding: 9px 14px; border-radius: 6px; border: 0; background: none; color: var(--mist); } .code button { cursor: pointer; min-height: 42px; }
+.code button:hover { background: var(--ink-2); } .code button[aria-pressed="true"] { background: var(--ink-3); color: #fff; box-shadow: inset 4px 0 0 var(--stake); }
+.says { background: var(--ink-2); padding: 30px 34px; font-size: clamp(20px, 1.9vw, 25px); font-weight: 500; line-height: 1.4; color: #fff; display: flex; align-items: center; } .facts div:last-child { border-bottom: 1px solid var(--ink-3); }
+@media (max-width: 900px) { .policy { grid-template-columns: minmax(0, 1fr); } .says { padding: 22px; min-height: 130px; } .lane.mw { width: 100%; } }
+@media (max-width: 620px) { .roles { grid-template-columns: minmax(0, 1fr); } .lane { flex-direction: column; height: auto; } .lane span { flex: none; min-height: calc(var(--f) * 15px + 18px); } .lane b { min-height: 44px; } .lane > i { display: none; } .code { font-size: 13.5px; padding: 14px 4px; } .code p, .code button { padding: 9px 8px; } }
 </style>
 </head>
 <body>
@@ -239,16 +259,16 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 
 <header class="band dark"><div class="top">
   <a href="/" aria-label="Mearewright home"><img src="/logo.svg" alt="Mearewright" width="171" height="34"></a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#governance">Governance</a><a href="#migration">Migration</a><a href="/integrations/">Integrations</a><a href="/docs/">Documentation</a><a href="/docs/security/">Security</a><a href="mailto:hello@mearewright.com">Contact</a></nav>
+  <nav aria-label="Main"><a href="#why">What it changes</a><a href="#governance">Governance</a><a href="#engineers">For engineers</a><a href="#migration">Migration</a><a href="/integrations/">Integrations</a><a href="/docs/">Documentation</a><a href="/docs/security/">Security</a><a href="mailto:hello@mearewright.com">Contact</a></nav>
 </div></header>
 
 <main>
 <section class="band dark hero" id="how">
   <div class="hero-text">
-    <h1>Data engineering tickets, done and proven</h1>
+    <h1>Clear your data backlog and keep your people in charge</h1>
     <div>
-      <p class="lede" style="margin-top:0">Mearewright picks up tickets from your board and builds the change inside your own environment. Your team approves the plan, reviews the result and merges it.</p>
-      <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="/docs/">Read the documentation</a></p>
+      <p class="lede" style="margin-top:0">Reports, tables and fixes wait because data engineers are busy. Mearewright does the work from the tickets you already write, shows the evidence, and stops for a person at each decision.</p>
+      <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="#engineers">I&rsquo;m an engineer</a></p>
     </div>
   </div>
 
@@ -317,6 +337,24 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <p class="key"><span style="--c:var(--person)">A person decides</span><span style="--c:var(--stake)">Mearewright works, within your boundary</span></p>
 </section>
 
+<section class="band light section" id="why"><h2>A small request can wait weeks for an hour of work</h2>
+  <p class="lede">Someone asks for a report. It joins a queue, and the people who could build it are on something else. Mearewright starts when the ticket is assigned, so what is left to wait for is a decision.</p>
+  <div class="lanes motion" role="img" aria-label="Two timelines for the same request. Today it waits in a queue for most of the time before it is built, checked and ready. With Mearewright it is planned, approved, built and tested, and merged.">
+    <p>Today</p><div class="lane now"><span style="--f:9">Waiting in the queue</span><span style="--f:2" class="w">Build</span><span style="--f:2">Wait</span><span style="--f:1.7" class="w">Check</span><b>Ready</b></div>
+    <p>With Mearewright</p><div class="lane mw"><span style="--f:1.5" class="g">Plan</span><span style="--f:2.3" class="a">You approve</span><span style="--f:2.8" class="g">Build and test</span><span style="--f:2.1" class="a">You merge</span><b>Ready</b><i></i></div>
+  </div>
+  <p class="note">A drawing, not a measurement. How long yours takes depends on the work and on how soon someone approves it.</p>
+</section>
+
+<section class="band dark section"><h2 style="color:#fff">What it changes for each of you</h2>
+  <dl class="roles">
+    <div><dt>If you ask for data</dt><dd>You write the ticket as you do now. If something is unclear it asks you on the ticket, and you can see where your request has got to.</dd></div>
+    <div><dt>If you run the data team</dt><dd>Routine tickets get done while your engineers work on what needs them. You see what was finished, how long it took and what it cost.</dd></div>
+    <div><dt>If you answer for risk</dt><dd>As delivered, nothing is built without an approved plan and whoever asks cannot approve it. Every step is on a record you can check.</dd></div>
+    <div><dt>If you are an engineer</dt><dd>You review a tested change with its evidence, where you review everyone else&rsquo;s. <a href="#engineers">See how it is built</a></dd></div>
+  </dl>
+</section>
+
 <section class="band section ask" id="questions"><div class="two">
   <div><h2>It asks before it assumes</h2>
     <p class="lede">When a ticket can be read two ways, the question goes on the ticket and work waits for the answer. The plan is then written from what you said.</p></div>
@@ -360,7 +398,31 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   </div>
 </section>
 
-<section class="band dark section"><h2 style="color:#fff">Tested first, then put back as it was</h2>
+<section class="band light section" id="proof"><h2>Judge it on your own work</h2>
+  <p class="lede">Mearewright is in early access, so there are no customer stories to show you yet. Bring a real ticket and watch what it asks, what it plans and what it hands back.</p>
+  <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="/docs/security/">Read how it is kept secure</a></p>
+</section>
+
+<section class="band dark section eng" id="engineers"><h2 style="color:#fff">For the engineers who will run it</h2>
+  <p class="lede">The rest of this page is for you. The rules live in a policy file that you keep under your own change control. Pick a line to see what it does.</p>
+  <div class="policy" id="policy"><div class="code" role="group" aria-label="Part of a policy file"><p>repositories:</p>
+    <button type="button" aria-pressed="false" data-t="The repository it may work in. One that is not in the file is one it cannot touch.">  - name: warehouse</button>
+    <button type="button" aria-pressed="false" data-t="The platform decides which checks a change goes through and how it is tried out.">    platform: fabric_warehouse</button>
+    <button type="button" aria-pressed="false" data-t="The one database it may use, and it is never production.">    nonprod_database: warehouse_dev</button>
+    <button type="button" aria-pressed="false" data-t="The files it may change. A change to anything else is refused before it is saved.">    allowed_paths: ["*.Notebook/**", "tests/**"]</button>
+    <button type="button" aria-pressed="false" data-t="Its branches carry your team&rsquo;s own naming, and pull requests go to the branch you choose.">    branch_prefix: feature/</button>
+    <button type="button" aria-pressed="true" data-t="With this on, a person approves every plan before anything is built.">    require_plan_approval: true</button>
+    <button type="button" aria-pressed="false" data-t="Notebooks are run in non-production as proof, and the tables are put back afterwards.">    prove_by_running: true</button></div>
+    <p class="says" aria-live="polite" id="says">With this on, a person approves every plan before anything is built.</p></div>
+  <dl class="works facts">
+    <div><dt>Where it runs</dt><dd>On a Windows server of yours, as a service account</dd></div>
+    <div><dt>Who it signs in as</dt><dd>One identity writes the change and another checks it</dd></div>
+    <div><dt>Which AI model</dt><dd>Through Amazon Bedrock, Microsoft Foundry or your own key</dd></div>
+  </dl>
+  <p class="more"><a href="/docs/">Read the documentation</a></p>
+</section>
+
+<section class="band dark section follow"><h2 style="color:#fff">Tested first, then put back as it was</h2>
   <p class="lede">Each change is applied to non-production, tested and undone, so the results are in front of you before you merge.</p>
   <div class="trial motion">
     <figure><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="10" y="10" width="280" height="150" rx="7" fill="#fff"/><path d="M10 17a7 7 0 0 1 7-7h266a7 7 0 0 1 7 7v27H10z" fill="#D3DEE2"/><path d="M103 10v150M196 10v150M10 82h280M10 121h280" stroke="#D3DEE2" stroke-width="3"/><g class="col"><path d="M197 10h86a7 7 0 0 1 7 7v27h-93z" fill="#3FBF9C"/><path d="M197 44h93v109a7 7 0 0 1-7 7h-86z" fill="#BFE9DC"/></g></svg><figcaption>Apply it<span>In your non-production database</span></figcaption></figure>
@@ -409,9 +471,9 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <p class="more"><a href="/integrations/">See how far each one has been proved, and what it needs from you</a></p>
 </section>
 
-<section class="band light section talk"><h2>See it on one of your own tickets</h2>
-  <p class="lede">Mearewright is in development, with early access for data teams in regulated firms.</p>
-  <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="/docs/security/">Read how it is kept secure</a></p>
+<section class="band light section talk"><h2>Try it on your own platform</h2>
+  <p class="lede">Early access is for data teams in regulated firms. The documentation has the install guide, so you can see what it needs before you write to us.</p>
+  <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="/docs/">Read the documentation</a></p>
 </section>
 </main>
 
@@ -468,6 +530,10 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
     if (bad) { edited = trail.children[1]; what = edited.querySelector(".what"); edited.dataset.was = what.textContent; what.textContent = "did nothing at all"; var old = document.createElement("del"); old.textContent = edited.dataset.was; edited.children[1].appendChild(old); edited.classList.add("bad"); }
     else { edited.querySelector(".what").textContent = edited.dataset.was; edited.querySelector("del").remove(); edited.classList.remove("bad", "new"); }
     verdict.firstElementChild.textContent = bad ? "Caught: this line was edited" : "No line has been altered"; tamper.textContent = bad ? "Put it back" : "Secretly edit a line"; });
+  // the policy file: a line, and what it does
+  var policy = document.getElementById("policy"), says = document.getElementById("says");
+  policy.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () {
+    policy.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); says.textContent = b.dataset.t; }); });
   // nothing moves while it is off the screen
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
     if (e.target === stage) { seen = e.isIntersecting; next(); }
