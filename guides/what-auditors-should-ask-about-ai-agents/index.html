@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an auditor should ask about AI agents that change data | Mearewright</title>
+<meta name="description" content="Twelve questions for risk, audit and security teams about AI agents that write code or change data, and what a good answer looks like.">
+<link rel="canonical" href="https://mearewright.com/guides/what-auditors-should-ask-about-ai-agents/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="What an auditor should ask about AI agents that change data | Mearewright">
+<meta property="og:description" content="Twelve questions for risk, audit and security teams about AI agents that write code or change data, and what a good answer looks like.">
+<meta property="og:image" content="https://mearewright.com/og.png">
+<style>:root{--ink:#13202A;--mist:#E8EEF0;--mist-2:#D3DEE2;--slate:#54707F;--stake:#3FBF9C;--deep:#11705A;--line-x:clamp(14px,5vw,84px);--gap:clamp(20px,4vw,60px)}
+@font-face{font-family:"Familjen";src:url("/fonts/familjen.woff2") format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--mist);scroll-behavior:smooth}body{font-family:"Familjen",system-ui,"Segoe UI",sans-serif;font-size:19px;line-height:1.6;color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration-color:var(--deep);text-decoration-thickness:2px;text-underline-offset:4px}:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:3px}
+.band{position:relative;padding:0 clamp(18px,5vw,80px) 0 calc(var(--line-x) + var(--gap))}.band::before{content:"";position:absolute;top:0;bottom:0;left:var(--line-x);width:3px;background:var(--stake)}
+.dark{background:var(--ink);color:var(--mist)}.dark :focus-visible{outline-color:var(--stake)}header{padding-top:26px!important}.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center}.top img{height:34px;display:block}.top nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px}.top nav a{text-decoration:none;padding:6px 0}.top nav a:hover{color:var(--stake)}
+.head{padding-top:clamp(44px,8vh,84px)!important;padding-bottom:clamp(40px,7vh,72px)!important}h1{font-size:clamp(33px,4.4vw,56px);line-height:1.08;letter-spacing:-.018em;font-weight:640;color:#fff;max-width:21ch;text-wrap:balance}
+.answer{margin-top:24px;font-size:clamp(20px,1.7vw,23px);line-height:1.5;max-width:62ch}
+article{padding-top:clamp(36px,6vh,64px)!important;padding-bottom:clamp(56px,9vh,96px)!important}article>*{max-width:68ch}h2{font-size:clamp(25px,2.4vw,33px);line-height:1.2;font-weight:640;letter-spacing:-.01em;margin:46px 0 12px}h2:first-child{margin-top:0}p+p{margin-top:16px}ul,ol{padding-left:1.35em;margin:14px 0}li{margin:9px 0;padding-left:4px}li::marker{color:var(--deep);font-weight:640}code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em;background:var(--mist-2);padding:1px 6px;border-radius:4px}
+.wide{overflow-x:auto;margin:18px 0;max-width:860px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:17px}th,td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid #B9C8CE;vertical-align:top}th{border-bottom:2px solid var(--ink)}
+.end{padding-top:48px!important;padding-bottom:56px!important}.end h2{margin:0 0 14px;color:#fff}.btn{display:inline-block;margin:22px 12px 0 0;padding:12px 22px;border-radius:6px;font-weight:600;font-size:17px;text-decoration:none;background:var(--stake);color:var(--ink)}.end ul{list-style:none;padding:0}.end li a{text-decoration-color:var(--stake)}footer{font-size:15px;color:#A9B9C1;padding-top:22px!important;padding-bottom:30px!important}</style>
+</head>
+<body>
+<header class="band dark"><div class="top"><a href="/" aria-label="Mearewright home"><img src="/logo.svg" alt="Mearewright" width="171" height="34"></a><nav aria-label="Main"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/integrations/">Integrations</a><a href="/docs/">Documentation</a><a href="/docs/security/">Security</a></nav></div></header>
+<main><div class="band dark head"><h1>What an auditor should ask about AI agents that change data</h1><p class="answer">Ask who approved each change, what the agent could reach, what was sent to the AI model, and how you would know if the record had been altered. A good answer is something you can check for yourself and not a description of how the product is meant to behave.</p></div>
+<article class="band"><h2>Who decides</h2>
+<ol>
+<li><strong>Who approved this change, and could they have been the person who asked for it?</strong> The two should be different people, and the tool should enforce it.</li>
+<li><strong>What did the approver see?</strong> The record should hold the plan as it was approved, not only the fact that somebody clicked.</li>
+<li><strong>Can the agent approve or merge its own work?</strong> Test it. Your code host's branch rules should refuse it, whatever the tool does.</li>
+</ol>
+<h2>What it can reach</h2>
+<ol start="4">
+<li><strong>Which systems can the agent sign in to, and with what rights?</strong> Ask for the permission list from the platform itself.</li>
+<li><strong>Does it have any access to production?</strong> The right answer is no.</li>
+<li><strong>How is it stopped?</strong> There should be one switch, and somebody should have used it in a test.</li>
+</ol>
+<h2>What leaves the building</h2>
+<ol start="7">
+<li><strong>What is sent to the AI model?</strong> Look for a list by type: ticket text, code, table and column names, rows of data.</li>
+<li><strong>How are customer details kept out, and where does that fail?</strong> No filter finds everything. A supplier who names the gaps is more useful than one who says there are none.</li>
+<li><strong>Which model answered, and where does it run?</strong> The version should be on the record, since a provider can change it.</li>
+</ol>
+<h2>Whether the record holds</h2>
+<ol start="10">
+<li><strong>How would you know if a line of the audit trail had been changed?</strong> Ask to see it caught.</li>
+<li><strong>Is there a copy outside the tool?</strong> Whoever runs the tool should not hold the only one.</li>
+<li><strong>Can you follow one change from the request to the merge?</strong> Pick a ticket at random and try.</li>
+</ol>
+<h2>Three things to ask for on the day</h2>
+<ul>
+<li>One finished ticket with its plan, its test results and the names of the people who decided.</li>
+<li>The list of what the agent refused to do last month.</li>
+<li>The known limits, in writing.</li>
+</ul>
+<h2>How Mearewright answers these</h2>
+<p>Mearewright keeps an audit trail in which each record is tied to the one before it, so a change to an old record shows. It can write a second copy for your security team's own system. The <a href="/docs/security/data-sent/">list of what is sent to the model</a> includes what its filters do not find.</p></article>
+<div class="band dark end"><h2>More guides</h2><ul><li><a href="/guides/ai-agents-change-data-warehouse-safely/">How to let AI agents change a data warehouse safely</a></li><li><a href="/guides/ai-agents-microsoft-fabric/">AI agents for Microsoft Fabric, with a person approving each step</a></li><li><a href="/guides/jira-azure-devops-ticket-to-pull-request/">From a Jira or Azure DevOps ticket to a tested pull request</a></li><li><a href="/guides/migrate-sql-server-to-fabric-with-ai/">Migrating SQL Server to Microsoft Fabric with AI, and proving the results match</a></li></ul><a class="btn" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a></div></main>
+<footer class="band dark">&copy; 2026 Mearewright. <a href="mailto:hello@mearewright.com">hello@mearewright.com</a></footer>
+</body>
+</html>

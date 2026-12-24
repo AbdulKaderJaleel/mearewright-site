@@ -2,4 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mearewright.com/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mearewright.com/integrations/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mearewright.com/guides/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mearewright.com/guides/ai-agents-change-data-warehouse-safely/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mearewright.com/guides/ai-agents-microsoft-fabric/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mearewright.com/guides/jira-azure-devops-ticket-to-pull-request/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mearewright.com/guides/migrate-sql-server-to-fabric-with-ai/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mearewright.com/guides/what-auditors-should-ask-about-ai-agents/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

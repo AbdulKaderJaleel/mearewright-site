@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents for Microsoft Fabric, with a person approving each step | Mearewright</title>
+<meta name="description" content="How an AI agent can build Fabric notebooks, pipelines and lakehouse tables from a ticket, try them in a development workspace, put the tables back, and leave the decision to a person.">
+<link rel="canonical" href="https://mearewright.com/guides/ai-agents-microsoft-fabric/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="AI agents for Microsoft Fabric, with a person approving each step | Mearewright">
+<meta property="og:description" content="How an AI agent can build Fabric notebooks, pipelines and lakehouse tables from a ticket, try them in a development workspace, put the tables back, and leave the decision to a person.">
+<meta property="og:image" content="https://mearewright.com/og.png">
+<style>:root{--ink:#13202A;--mist:#E8EEF0;--mist-2:#D3DEE2;--slate:#54707F;--stake:#3FBF9C;--deep:#11705A;--line-x:clamp(14px,5vw,84px);--gap:clamp(20px,4vw,60px)}
+@font-face{font-family:"Familjen";src:url("/fonts/familjen.woff2") format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--mist);scroll-behavior:smooth}body{font-family:"Familjen",system-ui,"Segoe UI",sans-serif;font-size:19px;line-height:1.6;color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration-color:var(--deep);text-decoration-thickness:2px;text-underline-offset:4px}:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:3px}
+.band{position:relative;padding:0 clamp(18px,5vw,80px) 0 calc(var(--line-x) + var(--gap))}.band::before{content:"";position:absolute;top:0;bottom:0;left:var(--line-x);width:3px;background:var(--stake)}
+.dark{background:var(--ink);color:var(--mist)}.dark :focus-visible{outline-color:var(--stake)}header{padding-top:26px!important}.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center}.top img{height:34px;display:block}.top nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px}.top nav a{text-decoration:none;padding:6px 0}.top nav a:hover{color:var(--stake)}
+.head{padding-top:clamp(44px,8vh,84px)!important;padding-bottom:clamp(40px,7vh,72px)!important}h1{font-size:clamp(33px,4.4vw,56px);line-height:1.08;letter-spacing:-.018em;font-weight:640;color:#fff;max-width:21ch;text-wrap:balance}
+.answer{margin-top:24px;font-size:clamp(20px,1.7vw,23px);line-height:1.5;max-width:62ch}
+article{padding-top:clamp(36px,6vh,64px)!important;padding-bottom:clamp(56px,9vh,96px)!important}article>*{max-width:68ch}h2{font-size:clamp(25px,2.4vw,33px);line-height:1.2;font-weight:640;letter-spacing:-.01em;margin:46px 0 12px}h2:first-child{margin-top:0}p+p{margin-top:16px}ul,ol{padding-left:1.35em;margin:14px 0}li{margin:9px 0;padding-left:4px}li::marker{color:var(--deep);font-weight:640}code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em;background:var(--mist-2);padding:1px 6px;border-radius:4px}
+.wide{overflow-x:auto;margin:18px 0;max-width:860px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:17px}th,td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid #B9C8CE;vertical-align:top}th{border-bottom:2px solid var(--ink)}
+.end{padding-top:48px!important;padding-bottom:56px!important}.end h2{margin:0 0 14px;color:#fff}.btn{display:inline-block;margin:22px 12px 0 0;padding:12px 22px;border-radius:6px;font-weight:600;font-size:17px;text-decoration:none;background:var(--stake);color:var(--ink)}.end ul{list-style:none;padding:0}.end li a{text-decoration-color:var(--stake)}footer{font-size:15px;color:#A9B9C1;padding-top:22px!important;padding-bottom:30px!important}</style>
+</head>
+<body>
+<header class="band dark"><div class="top"><a href="/" aria-label="Mearewright home"><img src="/logo.svg" alt="Mearewright" width="171" height="34"></a><nav aria-label="Main"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/integrations/">Integrations</a><a href="/docs/">Documentation</a><a href="/docs/security/">Security</a></nav></div></header>
+<main><div class="band dark head"><h1>AI agents for Microsoft Fabric, with a person approving each step</h1><p class="answer">An AI agent can build Fabric notebooks, pipelines and lakehouse tables from a ticket, as long as it works in a development workspace, its trial runs are undone, and a person approves the plan and merges the pull request. What needs most care is what a notebook leaves behind when it runs.</p></div>
+<article class="band"><h2>Two different things are called a Fabric agent</h2>
+<p>Some agents answer questions about data that is already in Fabric. Others do engineering work: they write the notebook, the pipeline or the table definition. This page is about the second kind.</p>
+<h2>What makes Fabric different from a SQL database</h2>
+<p>In SQL Server a change can be tried inside a transaction and rolled back. A Fabric notebook has no such thing. When it runs, it writes to the lakehouse, and those tables stay.</p>
+<p>An agent that tests its work by running it therefore needs a way to put the lakehouse back. Delta tables keep their history, so each table can be recorded before the run and restored to that version afterwards. Tables that the run created are removed.</p>
+<h2>A sensible order of work</h2>
+<ol>
+<li><strong>Read.</strong> The ticket, the page it links to, and the tables as they are.</li>
+<li><strong>Plan.</strong> Which items will change, which tables they write, and how the result will be checked. A person approves this.</li>
+<li><strong>Build.</strong> The notebook or pipeline, saved in Git in Fabric's own format.</li>
+<li><strong>Try.</strong> Run it in the development workspace, then run it again. The second run shows whether it doubles the rows.</li>
+<li><strong>Check.</strong> Compare row counts and totals, and run the ticket's own tests.</li>
+<li><strong>Put back.</strong> Restore the tables, and say plainly if one could not be restored.</li>
+<li><strong>Hand over.</strong> A pull request with the evidence, for a person to merge.</li>
+</ol>
+<h2>Questions to ask before you allow it</h2>
+<ul>
+<li>Can it reach any workspace other than the development one?</li>
+<li>What happens if two trial runs use the same lakehouse at once?</li>
+<li>What does it do when the capacity is busy or paused?</li>
+<li>Does it say when something could not be put back?</li>
+<li>Which rows of data, if any, are sent to the AI model?</li>
+</ul>
+<h2>How Mearewright works with Fabric</h2>
+<p>Mearewright has been run live on Fabric notebooks, pipelines, lakehouses and warehouses in our own test workspaces. Trial runs in one workspace take turns, and what a run changed is put back. The <a href="/integrations/#microsoft-fabric">integrations page</a> shows what it needs from your team, and <a href="/docs/platforms/synapse-and-fabric/">Synapse and Fabric, task by task</a> lists what stays with a person.</p></article>
+<div class="band dark end"><h2>More guides</h2><ul><li><a href="/guides/ai-agents-change-data-warehouse-safely/">How to let AI agents change a data warehouse safely</a></li><li><a href="/guides/jira-azure-devops-ticket-to-pull-request/">From a Jira or Azure DevOps ticket to a tested pull request</a></li><li><a href="/guides/migrate-sql-server-to-fabric-with-ai/">Migrating SQL Server to Microsoft Fabric with AI, and proving the results match</a></li><li><a href="/guides/what-auditors-should-ask-about-ai-agents/">What an auditor should ask about AI agents that change data</a></li></ul><a class="btn" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a></div></main>
+<footer class="band dark">&copy; 2026 Mearewright. <a href="mailto:hello@mearewright.com">hello@mearewright.com</a></footer>
+</body>
+</html>
