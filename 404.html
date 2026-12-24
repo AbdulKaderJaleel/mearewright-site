@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Mearewright</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13202A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Familjen"; src: url("/fonts/familjen.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --ink: #13202A; --mist: #E8EEF0; --stake: #3FBF9C; --person: #F4B740; --slate: #54707F; --muted: #A9B9C1; --line-x: clamp(14px, 5vw, 84px); --gap: clamp(20px, 4vw, 60px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; min-height: 100dvh; background: var(--ink); color: var(--mist); font: 19px/1.5 "Familjen", system-ui, "Segoe UI", sans-serif; display: grid; grid-template-rows: auto 1fr; padding: 26px clamp(18px, 5vw, 80px) 40px calc(var(--line-x) + var(--gap)); position: relative; overflow-x: hidden; }
+body::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--line-x); width: 3px; background: var(--stake); }
+header img { height: 34px; width: auto; display: block; }
+:focus-visible { outline: 3px solid var(--stake); outline-offset: 4px; border-radius: 4px; }
+main { align-self: center; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px 64px; align-items: center; max-width: 1200px; padding: 44px 0; }
+h1 { font-size: clamp(38px, 5.2vw, 70px); line-height: 1.03; font-weight: 640; letter-spacing: -.018em; color: #fff; text-wrap: balance; }
+main p { margin-top: 20px; max-width: 42ch; } code { font: inherit; font-weight: 640; color: var(--person); overflow-wrap: anywhere; }
+h2 { margin-top: 34px; font-size: 19px; font-weight: 640; color: #fff; }
+ul { list-style: none; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+li a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 6px; border: 2px solid var(--slate); color: #fff; font-weight: 600; text-decoration: none; } li a:hover { border-color: var(--stake); }
+li:first-child a { background: var(--stake); border-color: var(--stake); color: var(--ink); } li:first-child a:hover { background: #62D3B3; }
+.pic svg { width: 100%; height: auto; display: block; overflow: visible; } svg text { font: 600 21px "Familjen", system-ui, sans-serif; }
+#stray { cursor: pointer; } #stray:focus-visible { outline: none; } #stray:focus-visible .paper { stroke: var(--stake); stroke-width: 6; }
+#stray .drift { animation: drift 5.5s ease-in-out infinite alternate; transform-origin: 555px 200px; }
+@keyframes drift { from { transform: translate(-14px, 26px) rotate(-7deg); } to { transform: translate(16px, -30px) rotate(9deg); } }
+#stray { transition: transform .8s cubic-bezier(.4,0,.2,1); } #stray:hover .drift { animation-play-state: paused; }
+.home #stray { transform: translate(-261px, 14px); } .home .drift { animation: none !important; } .home .slot, .home .hint, .home .sad, .glad { opacity: 0; } .home .glad { opacity: 1; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .pic { order: -1; max-width: 460px; } }
+@media (prefers-reduced-motion: reduce) { #stray, .drift { animation: none !important; transition: none !important; } .drift { transform: rotate(7deg); } }
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Mearewright home"><img src="/logo.svg" alt="Mearewright" width="171" height="34"></a></header>
+<main>
+  <div>
+    <h1>This page wandered over the boundary</h1>
+    <p>There is nothing at <code id="path">this address</code>. It may have moved, or the link may be mistyped.</p>
+    <h2>Were you looking for one of these?</h2>
+    <ul><li><a href="/">Home page</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="mailto:hello@mearewright.com">Tell us about it</a></li></ul>
+  </div>
+  <div class="pic" id="pic"><svg viewBox="0 0 660 420" role="group" aria-label="Pages stand in rows inside a green line. One place is empty: its page has drifted outside">
+    <g fill="#E8EEF0"><rect x="10" y="20" width="96" height="116" rx="7"/><rect x="128" y="20" width="96" height="116" rx="7"/><rect x="246" y="20" width="96" height="116" rx="7"/><rect x="10" y="156" width="96" height="116" rx="7"/><rect x="128" y="156" width="96" height="116" rx="7"/><rect x="10" y="292" width="96" height="116" rx="7"/><rect x="128" y="292" width="96" height="116" rx="7"/><rect x="246" y="292" width="96" height="116" rx="7"/></g>
+    <path d="M26 46h50M26 66h64M26 86h38M144 46h64M144 66h40M144 86h58M262 46h44M262 66h62M262 86h50M26 182h60M26 202h42M26 222h56M144 182h46M144 202h64M144 222h34M26 318h64M26 338h48M26 358h60M144 318h40M144 338h62M144 358h50M262 318h58M262 338h38M262 358h64" stroke="#A9B9C1" stroke-width="7" stroke-linecap="round"/>
+    <rect class="slot" x="246" y="156" width="96" height="116" rx="7" fill="none" stroke="#54707F" stroke-width="3" stroke-dasharray="8 9"/>
+    <path d="M396 0v420" stroke="#3FBF9C" stroke-width="6"/>
+    <a id="stray" href="/" aria-label="Bring the page back, and go to the home page"><g class="drift"><rect class="paper" x="507" y="142" width="96" height="116" rx="7" fill="#F4B740"/><text x="555" y="190" text-anchor="middle" fill="#13202A">404</text><circle cx="541" cy="212" r="4.5" fill="#13202A"/><circle cx="569" cy="212" r="4.5" fill="#13202A"/><path class="sad" d="M544 236q11-9 22 0" fill="none" stroke="#13202A" stroke-width="4" stroke-linecap="round"/><path class="glad" d="M543 229q12 13 24 0" fill="none" stroke="#13202A" stroke-width="4" stroke-linecap="round"/></g></a>
+    <text class="hint" x="555" y="352" text-anchor="middle" fill="#A9B9C1">Click it to</text><text class="hint" x="555" y="378" text-anchor="middle" fill="#A9B9C1">bring it back</text>
+  </svg></div>
+</main>
+<script>
+(function () {
+  var p = decodeURIComponentSafe(location.pathname); if (p && p !== "/404.html") document.getElementById("path").textContent = p.length > 70 ? p.slice(0, 70) + "…" : p;
+  function decodeURIComponentSafe(x) { try { return decodeURIComponent(x); } catch (e) { return x; } }
+  // the page goes back to its place, then the visitor goes home
+  document.getElementById("stray").addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); document.getElementById("pic").classList.add("home");
+    setTimeout(function () { location.href = "/"; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1050); });
+})();
+</script>
+</body>
+</html>

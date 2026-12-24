@@ -14,16 +14,14 @@
 <meta property="og:image" content="https://mearewright.com/og.png">
 <meta property="og:url" content="https://mearewright.com/integrations/">
 <style>
-@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Familjen"; src: url("/fonts/familjen.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   --ink: #13202A; --ink-2: #1A2B37; --ink-3: #22384A; --light: #E8EEF0; --muted: #9FB0B8; --stake: #3FBF9C;
   --line-x: clamp(20px, 7vw, 132px); --gap: clamp(20px, 4vw, 56px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--ink); color: var(--light); scroll-behavior: smooth; }
-body { font-family: "Plex", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.6;
+body { font-family: "Familjen", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.6;
   -webkit-font-smoothing: antialiased; position: relative; }
 body::before { content: ""; position: fixed; top: 0; bottom: 0; left: var(--line-x); width: 3px; background: var(--stake); opacity: .85; }
 header, main, footer { padding-left: calc(var(--line-x) + var(--gap)); padding-right: clamp(20px, 6vw, 80px); }

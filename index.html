@@ -3,107 +3,478 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mearewright: AI engineering that stays within your bounds</title>
-<meta name="description" content="Mearewright is an AI data engineering platform that runs inside your own environment. Every change comes with proof, and a person decides what merges.">
+<title>Mearewright: governed AI data engineering</title>
+<meta name="description" content="Assign a data engineering ticket. Mearewright plans it, builds it, tests it on a copy and opens the pull request, inside your own environment. A person approves the plan and a person merges.">
 <meta name="theme-color" content="#13202A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Mearewright">
-<meta property="og:description" content="AI engineering that stays within your bounds.">
+<meta property="og:description" content="AI data engineering that stays within your bounds.">
 <meta property="og:image" content="https://mearewright.com/og.png">
 <meta property="og:url" content="https://mearewright.com/">
 <style>
-@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Familjen"; src: url("/fonts/familjen.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
+/* Green is always the boundary, or something that passed it. Amber is always a person's decision. Nothing else has a colour. */
 :root {
-  --ink: #13202A;
-  --ink-2: #1A2B37;
-  --light: #E8EEF0;
-  --muted: #9FB0B8;
-  --stake: #3FBF9C;
-  --line-x: clamp(28px, 9vw, 132px);
+  --ink: #13202A; --ink-2: #1B2D3A; --ink-3: #2A4152; --mist: #E8EEF0; --mist-2: #D3DEE2; --slate: #54707F; --muted: #A9B9C1;
+  --stake: #3FBF9C; --stake-deep: #11705A; --person: #F4B740; --person-deep: #7A4F00; --stop: #E4735C;
+  --line-x: clamp(14px, 5vw, 84px); --gap: clamp(20px, 4vw, 60px); --end: clamp(18px, 5vw, 80px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--ink); color: var(--light); }
-body {
-  min-height: 100vh;
-  font-family: "Plex", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 18px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  position: relative;
+html { background: var(--ink); scroll-behavior: smooth; }
+body { font-family: "Familjen", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 19px; line-height: 1.5; color: var(--mist);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration-color: var(--stake); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+:focus-visible { outline: 3px solid var(--stake); outline-offset: 3px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The boundary runs down the whole page; everything stands on its inside. */
+.band { position: relative; padding-left: calc(var(--line-x) + var(--gap)); padding-right: var(--end); }
+.band::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--line-x); width: 3px; background: var(--stake); }
+.band > * { max-width: 1200px; }
+.light { background: var(--mist); color: var(--ink); }
+.light :focus-visible { outline-color: var(--stake-deep); }
+.section { padding-top: clamp(76px, 12vh, 132px); padding-bottom: clamp(76px, 12vh, 132px); }
+
+header { padding-top: 26px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 32px; }
+.top img { height: 34px; width: auto; display: block; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 16px; }
+.top nav a { text-decoration: none; padding: 6px 0; }
+.top nav a:hover { color: var(--stake); }
+
+h1, h2 { font-weight: 640; letter-spacing: -.018em; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; max-width: 13ch; color: #fff; }
+h2 { font-size: clamp(30px, 3.7vw, 48px); line-height: 1.1; max-width: 20ch; }
+.lede { margin-top: 20px; font-size: clamp(18px, 1.5vw, 21px); max-width: 52ch; }
+.dark .lede { color: var(--mist); } .light .lede { color: #2C4452; }
+
+.hero { padding-top: clamp(38px, 6vh, 68px); padding-bottom: clamp(56px, 8vh, 90px); }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px 56px; align-items: end; }
+.actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font: inherit; font-weight: 600; font-size: 17px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
+.btn.main { background: var(--stake); color: var(--ink); } .btn.main:hover { background: #62D3B3; }
+.btn.line { border-color: var(--slate); color: #fff; background: none; } .btn.line:hover { border-color: var(--stake); }
+
+/* ---------- the stage: one ticket's journey ---------- */
+.stage { margin-top: clamp(30px, 5vh, 52px); border-radius: 14px; background: var(--ink-2); border: 1px solid var(--ink-3); overflow: hidden; }
+.play { position: relative; display: grid; grid-template-columns: 27% 1fr; min-height: 420px; }
+.outside { position: relative; padding: 30px 26px; display: flex; flex-direction: column; justify-content: center; background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(255,255,255,.028) 11px 12px); }
+.inside { position: relative; border-left: 4px solid var(--stake); display: grid; }
+.place { position: absolute; top: 14px; font-size: 14px; color: var(--muted); }
+.outside .place { left: 26px; } .inside .place { left: 26px; color: var(--stake); }
+
+.ticket { background: #fff; color: var(--ink); border-radius: 8px; padding: 16px 17px; box-shadow: 0 14px 30px rgba(0,0,0,.28); transition: transform .8s cubic-bezier(.3,.8,.3,1); position: relative; z-index: 2; }
+.ticket b { display: block; font-weight: 600; font-size: 18px; line-height: 1.28; }
+.ticket .who { margin-top: 13px; display: flex; align-items: center; gap: 9px; font-size: 15px; color: var(--slate); }
+.face { flex: none; width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; background: var(--mist-2); transition: background .4s; }
+.face svg { width: 19px; height: 19px; }
+.ticket .state { position: absolute; right: -9px; top: -11px; background: var(--stake); color: var(--ink); font-weight: 600; font-size: 14px; padding: 2px 11px; border-radius: 20px; opacity: 0; transform: scale(.6); transition: .4s .5s; }
+[data-step="0"] .ticket { transform: translateX(22px); }
+[data-step="5"] .ticket .state { opacity: 1; transform: none; }
+
+.scene { grid-area: 1 / 1; padding: 54px 34px 30px; display: grid; align-items: center; opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
+.scene.on { opacity: 1; visibility: visible; transition: opacity .45s .1s; }
+.scene svg { display: block; width: 100%; height: auto; max-height: 340px; }
+svg text { font-family: "Familjen", system-ui, sans-serif; }
+
+.pair { display: flex; align-items: center; justify-content: center; gap: 10px; } .pair svg { flex: var(--w) 1 0; min-width: 0; }
+
+/* the parts of a scene appear in turn while it is on */
+.scene .in { opacity: 0; }
+.scene.on .in { animation: in .5s cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+.scene .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.scene.on .draw { animation: draw .7s ease-out both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.scene .gone { opacity: 0; } .scene.on .gone { animation: gone 3.8s both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes gone { 0% { opacity: 0; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+.sheet { background: #fff; color: var(--ink); border-radius: 9px; padding: 20px 22px; max-width: 580px; width: 100%; margin: 0 auto; box-shadow: 0 16px 34px rgba(0,0,0,.3); }
+.sheet h3 { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+.sheet li { list-style: none; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; padding: 7px 0; font-size: 17px; line-height: 1.35; }
+.dot { width: 24px; height: 24px; border-radius: 50%; background: var(--stake); display: grid; place-items: center; }
+.dot svg { width: 14px; height: 14px; }
+.decide { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 16px; padding: 12px 14px; background: #FFF4DA; border-radius: 7px; }
+.decide .face { background: var(--person); } .decide span { font-size: 16px; color: #4A3200; flex: 1 1 150px; }
+.decide button { font: inherit; font-weight: 600; font-size: 16px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--person); color: #2B1D00; cursor: pointer; position: relative; overflow: hidden; }
+.decide button:hover { background: #FFC95C; }
+.decide button.done { background: var(--stake); color: var(--ink); }
+.decide button i { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--person-deep); transform: scaleX(0); transform-origin: left; }
+.running .scene.on .decide button:not(.done) i { animation: wait 4.2s linear both 1.6s; }
+@keyframes wait { to { transform: scaleX(1); } }
+
+.rail { display: flex; align-items: stretch; border-top: 1px solid var(--ink-3); background: var(--ink); }
+.rail ol { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); flex: 1; }
+.rail button { font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.rail li button { width: 100%; min-height: 62px; font-size: 16px; font-weight: 500; border-top: 4px solid transparent; margin-top: -1px; padding: 6px; }
+.rail li button:hover { color: #fff; } .rail li.past button { color: var(--mist); border-top-color: var(--stake); }
+.rail li.now button { color: #fff; font-weight: 600; background: var(--ink-2); border-top-color: var(--stake); }
+.rail li.person.now button, .rail li.person.past button { border-top-color: var(--person); }
+.pause { width: 62px; border-left: 1px solid var(--ink-3) !important; display: grid; place-items: center; } .pause:hover { color: #fff; }
+.pause svg { width: 20px; }
+.key { margin-top: 16px; font-size: 16px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.key span::before { content: ""; display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 9px; background: var(--c); vertical-align: -1px; }
+
+/* ---------- it asks ---------- */
+.ask { background: var(--person); color: var(--ink); } .ask .lede { color: #3A2A00; } .ask :focus-visible { outline-color: var(--ink); }
+.talkbox { background: #fff; border-radius: 12px; padding: 24px; display: grid; gap: 16px; }
+.line { border: 2px solid var(--mist-2); border-radius: 9px; padding: 14px 18px; font-size: 19px; font-weight: 600; } .line b { display: block; font-size: 15px; font-weight: 400; color: var(--slate); }
+.agent { display: flex; gap: 14px; border: 0; padding: 0; margin-left: 26px; } .agent > div { background: #E2F5EF; border-radius: 9px; padding: 14px 18px 18px; flex: 1; } .agent .face { width: 42px; height: 42px; } .agent .face svg { width: 29px; height: 29px; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 13px; } .choices button { font: inherit; font-size: 17px; font-weight: 600; min-height: 48px; padding: 0 18px; border-radius: 7px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.choices button:hover { background: #FFF4DA; } .choices button[aria-pressed="true"] { background: var(--person); }
+.result { border-top: 2px solid var(--mist-2); padding-top: 18px; } .result ol { list-style: none; display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; } .result li { aspect-ratio: 1.35; border-radius: 6px; background: var(--mist-2); transition: background .35s, transform .35s; display: grid; place-items: center; } .result li i { width: 58%; height: 4px; border-radius: 2px; background: #9FB0B8; }
+.result li.yes { background: var(--stake); transform: translateY(-4px); } .result li.yes i { background: var(--ink); } .result p { margin-top: 13px; font-size: 18px; font-weight: 600; }
+
+/* ---------- what may cross ---------- */
+.two { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 36px 64px; align-items: center; }
+.pic svg { display: block; width: 100%; height: auto; }
+.live .cross { animation: cross 6s infinite both; animation-delay: calc(var(--d) * 1s); }
+@keyframes cross { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 46%, 60% { transform: translateX(318px); opacity: 1; } 68%, 100% { transform: translateX(318px); opacity: 0; } }
+.live .bounce { animation: bounce 6s infinite both; animation-delay: calc(var(--d) * 1s); }
+@keyframes bounce { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 34% { transform: translateX(104px); } 40% { transform: translateX(84px); } 60% { transform: translateX(84px); opacity: 1; } 70%, 100% { transform: translateX(84px); opacity: 0; } }
+.live .hit { animation: hit 6s infinite both; animation-delay: calc(var(--d) * 1s); }
+@keyframes hit { 0%, 32% { opacity: 0; } 35%, 60% { opacity: 1; } 70%, 100% { opacity: 0; } }
+
+/* ---------- governance: the rules, and the record they write ---------- */
+.gov { background: #0E4639; color: #fff; } .gov .lede { color: #D5EDE5; }
+.gov-grid { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rule { background: #17594A; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 196px; }
+.rule h3 { font-size: 18px; font-weight: 600; line-height: 1.3; } .rule svg { display: block; width: 100%; height: 92px; }
+.rule .meter { height: 22px; border-radius: 11px; background: #0E4639; overflow: hidden; } .rule .meter i { display: block; height: 100%; width: 100%; background: var(--stake); transform: scaleX(.72); transform-origin: left; }
+.live .meter i { animation: fill 9s infinite both; } @keyframes fill { 0% { transform: scaleX(.12); background: var(--stake); } 62% { transform: scaleX(.86); background: var(--stake); } 74%, 96% { transform: scaleX(1); background: var(--person); } 100% { transform: scaleX(.12); } }
+.rule .meter + p { font-size: 15.5px; color: #D5EDE5; margin-top: 9px; }
+.switch { font: inherit; font-weight: 600; font-size: 17px; min-height: 56px; border-radius: 8px; border: 0; cursor: pointer; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 12px; }
+.switch i { width: 18px; height: 18px; border-radius: 4px; background: #C04A32; } .switch:hover { background: var(--mist); }
+.stopped .switch i { border-radius: 50%; background: var(--stake-deep); }
+.agents { display: flex; gap: 12px; } .agents span { width: 44px; height: 44px; border-radius: 50%; background: var(--mist); display: grid; place-items: center; transition: .35s; } .rule .agents svg { width: 30px; height: 30px; }
+.live .agents span { animation: busy 1.5s ease-in-out infinite alternate; } .agents span:nth-child(2) { animation-delay: .4s !important; } .agents span:nth-child(3) { animation-delay: .8s !important; }
+@keyframes busy { to { transform: translateY(-5px); } }
+.stopped .agents span { animation: none; opacity: .32; transform: none; }
+.record { background: #fff; color: var(--ink); border-radius: 10px; padding: 20px 22px 22px; display: flex; flex-direction: column; }
+.record h3 { font-size: 22px; font-weight: 640; } .why { font-size: 16.5px; color: #2C4452; margin: 5px 0 12px; }
+.record ol { list-style: none; flex: 1; }
+.record li { position: relative; display: grid; grid-template-columns: 38px 1fr auto; gap: 13px; align-items: center; padding: 8px 10px 8px 0; font-size: 17px; line-height: 1.3; border-radius: 8px; }
+.record .face { width: 38px; height: 38px; z-index: 1; background: #BFE9DC; } .record .face.p { background: var(--person); } .record .face svg { width: 26px; height: 26px; }
+.record b { font-weight: 640; } .record time { color: var(--slate); font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.record li::after { content: ""; position: absolute; left: 17.5px; top: 40px; height: 26px; width: 3px; background: var(--mist-2); } .record li:last-child::after { display: none; }
+.record li.new { animation: in .5s both; }
+.record li.bad { background: #FBE6E1; animation: shake .4s; } .record li.bad .what { color: #A03A26; font-weight: 640; } .record del { display: block; font-weight: 400; color: var(--slate); }
+@keyframes shake { 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
+.verdict { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--mist-2); padding-top: 14px; }
+.verdict p { font-weight: 600; font-size: 16px; color: var(--stake-deep); } .verdict.bad p { color: #A03A26; }
+.verdict button { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 6px; border: 2px solid var(--slate); background: none; color: var(--ink); cursor: pointer; } .verdict button:hover { border-color: var(--ink); }
+
+/* ---------- try it, then put it back ---------- */
+.trial { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: t; }
+.trial figure { background: var(--ink-2); border-radius: 10px; padding: 24px 24px 20px; }
+.trial figcaption { margin-top: 16px; font-size: 18px; font-weight: 600; color: #fff; }
+.trial figcaption span { display: block; font-weight: 400; font-size: 16.5px; color: var(--muted); margin-top: 4px; }
+.trial svg { width: 100%; height: auto; display: block; }
+.live .col { animation: col 7s infinite both; } @keyframes col { 0%, 8% { opacity: 0; transform: translateY(-14px); } 18%, 100% { opacity: 1; transform: none; } }
+.live .tick { animation: tick 7s infinite both; animation-delay: calc(var(--d) * 1s); } @keyframes tick { 0%, 22% { opacity: 0; } 27%, 100% { opacity: 1; } }
+.live .away { animation: away 7s infinite both; } @keyframes away { 0%, 55% { opacity: 1; transform: none; } 68%, 100% { opacity: 0; transform: translateY(16px); } }
+
+/* ---------- one big ticket ---------- */
+.big .pic { margin-top: 36px; }
+.sub { margin-top: clamp(60px, 9vh, 96px); font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.move { margin-top: 44px; background: #fff; border-radius: 12px; padding: 26px 28px 0; overflow: hidden; }
+.heads { position: relative; display: grid; grid-template-columns: 3.4% 36.2% 39.6% 1fr; font-size: 18px; font-weight: 600; padding-bottom: 12px; }
+.heads span:not(.was) { opacity: 0; transition: opacity .5s; } .heads span:nth-child(2) { grid-column: 2; } .heads .was { position: absolute; left: 0; transition: opacity .5s; }
+.move > svg { display: block; width: 100%; height: auto; }
+.move .oldl, .move .newl { fill: none; stroke-width: 3; transition: opacity .6s; } .oldl { stroke: #9FB0B8; } .newl { stroke: var(--stake); opacity: 0; }
+.node { transition: transform 1.3s cubic-bezier(.5,0,.2,1) var(--d), opacity .7s var(--d); } .node rect { fill: #D3DEE2; stroke: #54707F; stroke-width: 2.5; transition: fill .8s .5s, stroke .8s .5s; } .node path { stroke: #54707F; stroke-width: 5; stroke-linecap: round; transition: stroke .8s .5s; }
+.moved .node { transform: translate(var(--x), var(--y)); } .moved .node rect { fill: #E2F5EF; stroke: var(--stake-deep); } .moved .node path { stroke: var(--stake-deep); } .moved .spare { opacity: 0; }
+.moved .oldl { opacity: 0; } .moved .newl { opacity: 1; transition-delay: 1s; } .moved .heads .was { opacity: 0; } .moved .heads span:not(.was) { opacity: 1; transition-delay: .9s; }
+.note { font-size: 16.5px; color: #2C4452; padding-top: 14px; }
+.same { margin: 22px -28px 0; padding: 20px 28px; background: #0E4639; color: #fff; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; justify-content: space-between; }
+.same p { font-weight: 600; font-size: 18px; } .same dl { display: flex; flex-wrap: wrap; gap: 10px 40px; } .same dl div { display: flex; gap: 14px; align-items: center; } .same dt { color: #D5EDE5; font-size: 16px; }
+.same dd { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; } .same b { width: 26px; height: 26px; border-radius: 50%; background: var(--stake); display: grid; place-items: center; } .same b svg { width: 15px; height: 15px; }
+.same .btn.line { color: #fff; border-color: #6FA899; } .same .btn.line:hover { border-color: #fff; }
+.live .part { animation: part 11s infinite both; animation-delay: calc(var(--d) * 1s); } @keyframes part { 0%, 5% { fill: #fff; } 9%, 78% { fill: #BFE9DC; } 90%, 100% { fill: #fff; } }
+.live .ptick { animation: ptick 11s infinite both; animation-delay: calc(var(--d) * 1s); } @keyframes ptick { 0%, 7% { opacity: 0; } 10%, 78% { opacity: 1; } 90%, 100% { opacity: 0; } }
+
+/* ---------- where it works ---------- */
+.works { margin-top: 40px; display: grid; gap: 0; }
+.works div { display: grid; grid-template-columns: 210px 1fr; gap: 6px 28px; padding: 19px 0; border-top: 1px solid var(--ink-3); align-items: baseline; }
+.works dt { color: var(--muted); font-size: 17px; } .works dd { font-size: clamp(20px, 2vw, 26px); font-weight: 500; line-height: 1.4; color: #fff; }
+.works dd span { white-space: nowrap; } .works dd { display: flex; flex-wrap: wrap; gap: 2px 1.2em; }
+.more { margin-top: 26px; } .more a:hover { color: var(--stake); }
+
+.talk h2 { max-width: 17ch; } .talk .btn.main { background: var(--ink); color: #fff; } .talk .btn.main:hover { background: var(--ink-3); } .talk .btn.line { color: var(--ink); } .talk .btn.line:hover { border-color: var(--ink); }
+footer.band { padding-top: 30px; padding-bottom: 34px; font-size: 15px; color: var(--muted); }
+footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+
+@media (max-width: 900px) {
+  .hero-text, .two { grid-template-columns: minmax(0, 1fr); }
+  .play { grid-template-columns: minmax(0, 1fr); }
+  .outside { padding: 42px 18px 20px; } .outside .place, .inside .place { left: 18px; }
+  .inside { border-left: 0; border-top: 4px solid var(--stake); min-height: 372px; }
+  [data-step="0"] .ticket { transform: translateY(12px); }
+  .scene { padding: 46px 14px 20px; }
+  .rail { flex-wrap: wrap; } .rail ol { grid-template-columns: repeat(3, 1fr); flex: 1 1 100%; } .rail li button { min-height: 50px; }
+  .pause { width: 100%; min-height: 46px; border-left: 0 !important; border-top: 1px solid var(--ink-3) !important; }
+  .trial, .gov-grid { grid-template-columns: minmax(0, 1fr); }
+  .works div { grid-template-columns: minmax(0, 1fr); }
 }
-/* The boundary: one green stake down the full height of the page. Everything sits on its inside. */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0; bottom: 0;
-  left: var(--line-x);
-  width: 3px;
-  background: var(--stake);
-  opacity: 0.85;
-}
-header, main, footer { padding-left: calc(var(--line-x) + clamp(24px, 4vw, 56px)); padding-right: clamp(24px, 6vw, 80px); }
-header { padding-top: clamp(28px, 5vh, 56px); }
-header img { height: 40px; width: auto; display: block; }
-main { align-self: center; padding-top: 8vh; padding-bottom: 8vh; max-width: 980px; }
-h1 {
-  font-weight: 600;
-  font-size: clamp(36px, 6.2vw, 76px);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  max-width: 14ch;
-  color: #fff;
-}
-.lede { margin-top: 32px; max-width: 56ch; font-size: clamp(18px, 1.6vw, 21px); color: var(--light); }
-.lede + .lede { margin-top: 16px; color: var(--muted); }
-.lede a { color: #fff; text-decoration-color: var(--stake); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.lede a:hover { color: var(--stake); }
-.contact { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; }
-.contact a {
-  color: #fff;
-  font-weight: 500;
-  font-size: 20px;
-  text-decoration: none;
-  border-bottom: 2px solid var(--stake);
-  padding-bottom: 2px;
-}
-.contact a:hover { color: var(--stake); }
-.contact a:focus-visible { outline: 2px solid var(--stake); outline-offset: 4px; border-radius: 2px; }
-.contact span { color: var(--muted); font-size: 16px; }
-footer { padding-bottom: 28px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 24px; }
-@media (max-width: 560px) {
-  body { font-size: 17px; }
-  header img { height: 32px; }
-  main { padding-top: 6vh; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  body::before { transform-origin: top; animation: stake 900ms cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes stake { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-}
+@media (max-width: 620px) { .wide { display: none !important; }
+  .pair { flex-direction: column; gap: 14px; } .pair svg { flex: none; width: 100%; max-width: 300px; max-height: 190px; }
+  .scene[data-s="0"] text { font-size: 27px; } .scene[data-s="5"] text { font-size: 24px; } .pair .link { display: none; } .pic svg:not(.narrow) text { font-size: 25px; } .pair text { font-size: 19.5px; }
+  .talkbox { padding: 16px; } .agent { margin-left: 0; gap: 10px; } .result ol { grid-template-columns: repeat(5, 1fr); } .choices button { width: 100%; }
+  .heads { font-size: 14px; } .move { padding: 18px 14px 0; } .same { margin: 16px -14px 0; padding: 18px 14px; } .same dd { font-size: 17px; }
+  .rules { grid-template-columns: minmax(0, 1fr); } .rule { min-height: 0; } .rule svg { height: 104px; } .rule .agents svg { height: 30px; }
+  .inside { min-height: 440px; } .rail li button { font-size: 15px; padding: 6px 2px; } .top nav { gap: 2px 20px; } } @media (min-width: 621px) { .narrow { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; }
+  .scene .in { opacity: 1; } .scene .draw { stroke-dashoffset: 0; } .bounce { transform: translateX(84px); } .cross { transform: translateX(318px); } }
 </style>
 </head>
 <body>
-<header>
-  <a href="/" aria-label="Mearewright home"><img src="/logo.svg" alt="Mearewright" width="200" height="40"></a>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 14 14"><path d="M2.5 7.4 5.7 10.5 11.6 3.8" fill="none" stroke="#13202A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="person" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.4" fill="#13202A"/><path d="M3.8 17c.5-3.6 3-5.4 6.2-5.4s5.7 1.8 6.2 5.4z" fill="#13202A"/></symbol>
+  <symbol id="mark" viewBox="0 0 64 64"><path d="M15 48V31.5a8.5 8.5 0 0 1 17 0M32 31.5a8.5 8.5 0 0 1 17 0V48" fill="none" stroke="#13202A" stroke-width="6.2" stroke-linecap="round"/><path d="M32 13v38" stroke="#11705A" stroke-width="6.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="band dark"><div class="top">
+  <a href="/" aria-label="Mearewright home"><img src="/logo.svg" alt="Mearewright" width="171" height="34"></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#governance">Governance</a><a href="#migration">Migration</a><a href="/integrations/">Integrations</a><a href="/docs/">Documentation</a><a href="/docs/security/">Security</a><a href="mailto:hello@mearewright.com">Contact</a></nav>
+</div></header>
+
 <main>
-  <h1>AI engineering that stays within your bounds.</h1>
-  <p class="lede">Mearewright takes data engineering tickets and returns finished changes, each with proof of what was read, changed and tested. It runs inside your own environment, follows your rules, and a person always decides what merges.</p>
-  <p class="lede">Built for data engineering teams in regulated firms, whatever they run on: SQL Server, Azure, Databricks, Microsoft Fabric, Snowflake, Google Cloud, Docker and Kubernetes. Currently in development.</p>
-  <p class="lede"><a href="/docs/">Read the documentation</a> &middot; <a href="/integrations/">See every integration, and what each needs from your team</a></p>
-  <p class="contact">
-    <a href="mailto:hello@mearewright.com">hello@mearewright.com</a>
-    <span>For early access or a conversation.</span>
-  </p>
+<section class="band dark hero" id="how">
+  <div class="hero-text">
+    <h1>Data engineering tickets, done and proven</h1>
+    <div>
+      <p class="lede" style="margin-top:0">Mearewright picks up tickets from your board and builds the change inside your own environment. Your team approves the plan, reviews the result and merges it.</p>
+      <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="/docs/">Read the documentation</a></p>
+    </div>
+  </div>
+
+  <div class="stage running" id="stage" data-step="0" role="group" aria-label="One ticket, from assignment to a finished table, in six steps">
+    <div class="play">
+      <div class="outside"><span class="place">Your ticket</span>
+        <div class="ticket"><b>Show each customer&rsquo;s total balance</b>
+          <span class="who"><span class="face" id="assignee"><svg aria-hidden="true"><use href="#mark"/></svg></span><span id="assigned">Assigned to Mearewright</span></span>
+          <span class="state">Done</span></div>
+      </div>
+      <div class="inside"><span class="place">Inside your environment</span>
+
+        <div class="scene on" data-s="0"><svg viewBox="0 0 700 320" role="img" aria-label="It reads the ticket, the linked page, your team's standards and the shape of your tables">
+          <g fill="none" stroke="#3FBF9C" stroke-width="2.5"><path class="draw" style="--d:.5" pathLength="1" d="M292 160C220 160 220 72 168 72"/><path class="draw" style="--d:.9" pathLength="1" d="M292 160C220 160 220 248 168 248"/><path class="draw" style="--d:1.3" pathLength="1" d="M408 160C480 160 480 72 532 72"/><path class="draw" style="--d:1.7" pathLength="1" d="M408 160C480 160 480 248 532 248"/></g>
+          <circle cx="350" cy="160" r="58" fill="#E8EEF0"/><use href="#mark" x="312" y="122" width="76" height="76"/>
+          <g class="in" style="--d:.8"><path d="M82 24h52l22 22v74H82z" fill="#fff"/><path d="M95 58h46M95 72h46M95 86h32" stroke="#54707F" stroke-width="4" stroke-linecap="round"/><text x="119" y="146" text-anchor="middle" fill="#E8EEF0" font-size="18">Linked page</text></g>
+          <g class="in" style="--d:1.2"><rect x="80" y="200" width="78" height="84" rx="5" fill="#fff"/><path d="M92 222l6 6 10-12M92 244l6 6 10-12M92 266l6 6 10-12" fill="none" stroke="#11705A" stroke-width="3.4" stroke-linecap="round"/><path d="M118 224h28M118 246h28M118 268h20" stroke="#54707F" stroke-width="4" stroke-linecap="round"/><text x="119" y="310" text-anchor="middle" fill="#E8EEF0" font-size="18">Your standards</text></g>
+          <g class="in" style="--d:1.6"><rect x="536" y="26" width="98" height="92" rx="5" fill="#fff"/><path d="M536 31a5 5 0 0 1 5-5h88a5 5 0 0 1 5 5v19h-98z" fill="#3FBF9C"/><path d="M568 50v68M601 50v68M536 73h98M536 96h98" stroke="#D3DEE2" stroke-width="2.5"/><text x="585" y="146" text-anchor="middle" fill="#E8EEF0" font-size="18">Your tables</text></g>
+          <g class="in" style="--d:2"><rect x="532" y="202" width="106" height="82" rx="5" fill="#fff"/><path d="M552 222l-12 12 12 12M617 222l12 12-12 12M590 217l-11 35" fill="none" stroke="#13202A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M546 266h70" stroke="#D3DEE2" stroke-width="5" stroke-linecap="round"/><text x="585" y="310" text-anchor="middle" fill="#E8EEF0" font-size="18">Your code</text></g>
+        </svg></div>
+
+        <div class="scene" data-s="1"><div class="sheet"><h3>The plan</h3><ul>
+          <li class="in" style="--d:.2"><span class="dot"><svg aria-hidden="true"><use href="#tick"/></svg></span>Add the balance to the customer summary</li>
+          <li class="in" style="--d:.5"><span class="dot"><svg aria-hidden="true"><use href="#tick"/></svg></span>Customers with no account show zero</li>
+          <li class="in" style="--d:.8"><span class="dot"><svg aria-hidden="true"><use href="#tick"/></svg></span>Three tests, and a way back</li></ul>
+          <div class="decide in" style="--d:1.2"><span class="face" style="flex:none"><svg aria-hidden="true"><use href="#person"/></svg></span><span>Nothing is built until you say so.</span><button type="button" data-go="2">Approve the plan<i></i></button></div></div></div>
+
+        <div class="scene" data-s="2"><div class="pair" role="img" aria-label="It writes the change and tests it. A test fails, it mends the change, and all three pass"><svg style="--w:372" viewBox="18 26 376 270" aria-hidden="true">
+          <rect x="22" y="30" width="318" height="262" rx="9" fill="#0D171E"/><g stroke-width="8" stroke-linecap="round">
+          <path class="draw" style="--d:.1" pathLength="1" d="M46 64h112" stroke="#A9B9C1"/><path class="draw" style="--d:.4" pathLength="1" d="M66 92h178" stroke="#54707F"/><path class="draw" style="--d:.7" pathLength="1" d="M66 120h148" stroke="#54707F"/><path class="draw" style="--d:1" pathLength="1" d="M66 148h206" stroke="#3FBF9C"/><path class="draw" style="--d:1.3" pathLength="1" d="M46 176h92" stroke="#A9B9C1"/><path class="draw" style="--d:1.6" pathLength="1" d="M66 204h160" stroke="#54707F"/><path class="draw" style="--d:4.8" pathLength="1" d="M66 232h188" stroke="#3FBF9C"/><path class="draw" style="--d:5.2" pathLength="1" d="M46 260h70" stroke="#A9B9C1"/></g>
+          <path class="draw link" style="--d:1.9" pathLength="1" d="M348 160h42" stroke="#3FBF9C" stroke-width="3"/>
+          </svg><svg style="--w:288" viewBox="394 26 288 270" aria-hidden="true"><rect x="398" y="30" width="280" height="262" rx="9" fill="#fff"/><text x="420" y="66" font-size="19" font-weight="600" fill="#13202A">The tests</text>
+          <g font-size="18" fill="#13202A"><g class="in" style="--d:2.1"><circle cx="433" cy="110" r="13" fill="#3FBF9C"/><use href="#tick" x="426" y="103" width="14" height="14"/><text x="458" y="116">Totals add up</text></g>
+          <rect class="gone" style="--d:2.6" x="410" y="140" width="256" height="40" rx="6" fill="#FBE6E1"/><g class="in" style="--d:2.5"><text x="458" y="166">No account shows zero</text></g><g class="gone" style="--d:2.6"><circle cx="433" cy="160" r="13" fill="#E4735C"/><path d="M428 155l10 10M438 155l-10 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g class="in" style="--d:6.5"><circle cx="433" cy="160" r="13" fill="#3FBF9C"/><use href="#tick" x="426" y="153" width="14" height="14"/></g>
+          <g class="in" style="--d:7.1"><circle cx="433" cy="210" r="13" fill="#3FBF9C"/><use href="#tick" x="426" y="203" width="14" height="14"/><text x="458" y="216">Can be undone</text></g></g>
+          <text class="gone" style="--d:2.9" x="420" y="244" font-size="18" font-weight="600" fill="#A03A26">One check failed</text><text class="gone" style="--d:2.9" x="420" y="268" font-size="17" fill="#13202A">Mending the code</text><text class="in" style="--d:7.7" x="420" y="266" font-size="17" font-weight="600" fill="#11705A">All passed</text>
+        </svg></div></div>
+
+        <div class="scene" data-s="3"><div class="pair" role="img" aria-label="A second agent, with its own sign-in, checks the work against the ticket"><svg style="--w:250" viewBox="52 36 250 256" aria-hidden="true">
+          <rect x="60" y="46" width="230" height="230" rx="9" fill="#fff"/><g stroke="#D3DEE2" stroke-width="9" stroke-linecap="round"><path d="M88 84h132M88 114h170M88 144h112M88 174h158M88 204h136M88 234h90"/></g>
+          <g class="lens"><circle cx="0" cy="0" r="46" fill="#3FBF9C" fill-opacity=".22" stroke="#11705A" stroke-width="6"/><path d="M33 33l30 30" stroke="#11705A" stroke-width="9" stroke-linecap="round"/></g>
+          </svg><svg style="--w:380" viewBox="300 98 380 124" aria-hidden="true"><path class="draw link" style="--d:1.4" pathLength="1" d="M304 160h70" stroke="#3FBF9C" stroke-width="3"/>
+          <circle class="in" style="--d:1.4" cx="438" cy="160" r="54" fill="#E8EEF0"/><use class="in" style="--d:1.4" href="#mark" x="402" y="124" width="72" height="72"/>
+          <g class="in" style="--d:2"><text x="514" y="138" font-size="21" font-weight="600" fill="#fff">A second agent</text><text x="514" y="166" font-size="18" fill="#A9B9C1">It did not write</text><text x="514" y="190" font-size="18" fill="#A9B9C1">the change</text></g>
+        </svg></div></div>
+
+        <div class="scene" data-s="4"><div class="sheet"><h3>Pull request, with its evidence</h3><ul>
+          <li class="in" style="--d:.2"><span class="dot"><svg aria-hidden="true"><use href="#tick"/></svg></span>What was read, and what was changed</li>
+          <li class="in" style="--d:.5"><span class="dot"><svg aria-hidden="true"><use href="#tick"/></svg></span>Every test, and its result</li>
+          <li class="in" style="--d:.8"><span class="dot"><svg aria-hidden="true"><use href="#tick"/></svg></span>How to undo it</li></ul>
+          <div class="decide in" style="--d:1.2"><span class="face" style="flex:none"><svg aria-hidden="true"><use href="#person"/></svg></span><span>A person always merges.</span><button type="button" data-go="5">Merge<i></i></button></div></div></div>
+
+        <div class="scene" data-s="5"><svg viewBox="0 0 700 320" role="img" aria-label="The table in your non-production database now has the balance column">
+          <rect x="60" y="34" width="580" height="250" rx="9" fill="#fff"/><path d="M60 43a9 9 0 0 1 9-9h562a9 9 0 0 1 9 9v45H60z" fill="#D3DEE2"/><g class="in" style="--d:.5"><path d="M446 34h185a9 9 0 0 1 9 9v45H446z" fill="#3FBF9C"/><path d="M446 88h194v187a9 9 0 0 1-9 9H446z" fill="#E2F5EF"/></g>
+          <g font-size="19" font-weight="600" fill="#13202A"><text x="84" y="68">Customer</text><text x="284" y="68">Accounts</text><text class="in" style="--d:.7" x="616" y="68" text-anchor="end">Total balance</text></g>
+          <path d="M60 137h580M60 186h580M60 235h580" stroke="#D3DEE2" stroke-width="2"/>
+          <g font-size="19" fill="#13202A"><text x="84" y="119">Customer A</text><text x="84" y="168">Customer B</text><text x="84" y="217">Customer C</text><text x="84" y="266">Customer D</text><text x="284" y="119">2</text><text x="284" y="168">1</text><text x="284" y="217">0</text><text x="284" y="266">3</text>
+          <g text-anchor="end"><text class="in" style="--d:1" x="616" y="119">4,250.00</text><text class="in" style="--d:1.2" x="616" y="168">900.00</text><text class="in" style="--d:1.4" x="616" y="217">0.00</text><text class="in" style="--d:1.6" x="616" y="266">12,480.00</text></g></g>
+        </svg></div>
+      </div>
+    </div>
+    <div class="rail"><ol>
+      <li class="now"><button type="button" data-go="0">Read</button></li><li class="person"><button type="button" data-go="1">You approve</button></li><li><button type="button" data-go="2">Build and test</button></li><li><button type="button" data-go="3">Check again</button></li><li class="person"><button type="button" data-go="4">You merge</button></li><li><button type="button" data-go="5">Done</button></li></ol>
+      <button type="button" class="pause" id="pause" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.4v14H5zM11.6 3H15v14h-3.4z" fill="currentColor"/></svg></button></div>
+  </div>
+  <p class="key"><span style="--c:var(--person)">A person decides</span><span style="--c:var(--stake)">Mearewright works, within your boundary</span></p>
+</section>
+
+<section class="band section ask" id="questions"><div class="two">
+  <div><h2>It asks before it assumes</h2>
+    <p class="lede">When a ticket can be read two ways, the question goes on the ticket and work waits for the answer. The plan is then written from what you said.</p></div>
+  <div class="talkbox" id="ask">
+    <div class="line"><b>Ticket</b><p>Count our active accounts</p></div>
+    <div class="line agent"><span class="face"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><p>What does &ldquo;active&rdquo; mean here?</p>
+      <div class="choices"><button type="button" data-a="o" aria-pressed="false">The account is open</button><button type="button" data-a="u" aria-pressed="false">It was used this year</button></div></div></div>
+    <div class="result"><ol aria-hidden="true"><li data-o="1" data-u="1"><i aria-hidden="true"></i></li><li data-o="1" data-u="0"><i aria-hidden="true"></i></li><li data-o="0" data-u="0"><i aria-hidden="true"></i></li><li data-o="1" data-u="1"><i aria-hidden="true"></i></li><li data-o="1" data-u="0"><i aria-hidden="true"></i></li><li data-o="0" data-u="0"><i aria-hidden="true"></i></li><li data-o="1" data-u="1"><i aria-hidden="true"></i></li><li data-o="1" data-u="1"><i aria-hidden="true"></i></li><li data-o="1" data-u="0"><i aria-hidden="true"></i></li><li data-o="0" data-u="0"><i aria-hidden="true"></i></li></ol><p id="answer" aria-live="polite">Pick an answer. The count depends on it.</p></div>
+  </div>
+</div></section>
+
+<section class="band light section"><div class="two">
+  <div><h2>Database rows stay in your environment</h2>
+    <p class="lede">The AI model works from the ticket, your code and the names and types of columns. The software holds back database rows and passwords before anything is sent.</p></div>
+  <div class="pic motion"><svg viewBox="0 0 660 420" role="img" aria-label="Code, table structure and ticket text cross from your environment to the AI model. Database rows and passwords are stopped at the boundary">
+    <rect x="2" y="2" width="368" height="416" rx="12" fill="#fff"/><text x="26" y="38" font-size="19" font-weight="600" fill="#13202A">Your environment</text>
+    <path d="M372 0v420" stroke="#11705A" stroke-width="6"/><text x="532" y="38" font-size="19" font-weight="600" fill="#13202A" text-anchor="middle">AI model</text>
+    <circle cx="532" cy="222" r="116" fill="#D3DEE2"/><circle cx="532" cy="222" r="70" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 9"/>
+    <g font-size="18" font-weight="500" fill="#13202A">
+      <g class="cross" style="--d:0"><rect x="26" y="66" width="180" height="46" rx="6" fill="#BFE9DC"/><text x="116" y="95" text-anchor="middle">Ticket text</text></g>
+      <g class="cross" style="--d:-4"><rect x="26" y="136" width="180" height="46" rx="6" fill="#BFE9DC"/><text x="116" y="165" text-anchor="middle">Code</text></g>
+      <g class="cross" style="--d:-2"><rect x="26" y="206" width="180" height="46" rx="6" fill="#BFE9DC"/><text x="116" y="235" text-anchor="middle">Column names</text></g>
+      <g class="bounce" style="--d:-1"><rect x="26" y="276" width="238" height="46" rx="6" fill="#F7D5CD"/><text x="145" y="305" text-anchor="middle">Database rows</text></g>
+      <g class="bounce" style="--d:-3.4"><rect x="26" y="346" width="238" height="46" rx="6" fill="#F7D5CD"/><text x="145" y="375" text-anchor="middle">Passwords and keys</text></g></g>
+    <path class="hit" style="--d:-1" d="M372 268v62" stroke="#C04A32" stroke-width="13" stroke-linecap="round"/><path class="hit" style="--d:-3.4" d="M372 338v62" stroke="#C04A32" stroke-width="13" stroke-linecap="round"/>
+  </svg></div>
+</div></section>
+
+<section class="band section gov" id="governance"><h2>Governance your auditors can check</h2>
+  <p class="lede">Your policy decides what the agents may touch, who approves and what they may spend. Try the controls: each one you use is added to the list.</p>
+  <div class="gov-grid motion" id="gov">
+    <div class="rules">
+      <div class="rule"><h3>Stop all agent work at once</h3><div class="agents" aria-hidden="true"><span><svg><use href="#mark"/></svg></span><span><svg><use href="#mark"/></svg></span><span><svg><use href="#mark"/></svg></span></div><button type="button" class="switch" id="stop"><i aria-hidden="true"></i><span>Stop the agents</span></button></div>
+      <div class="rule"><h3>Whoever asks cannot approve</h3><svg viewBox="0 0 260 92" role="img" aria-label="The person who assigned the ticket is refused; a second person approves"><circle cx="46" cy="42" r="27" fill="#E8EEF0"/><use href="#person" x="25" y="21" width="42" height="42"/><circle cx="67" cy="63" r="13" fill="#E4735C"/><path d="M62 58l10 10M72 58l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M92 42h72" stroke="#D5EDE5" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round"/><circle cx="204" cy="42" r="27" fill="#F4B740"/><use href="#person" x="183" y="21" width="42" height="42"/><circle cx="225" cy="63" r="13" fill="#3FBF9C"/><use href="#tick" x="218" y="56" width="14" height="14"/></svg></div>
+      <div class="rule"><h3>It works only where you let it</h3><svg viewBox="0 0 260 92" role="img" aria-label="Two areas are open to the agents and one is locked"><g fill="#fff"><rect x="2" y="8" width="76" height="74" rx="7"/><rect x="92" y="8" width="76" height="74" rx="7"/></g><g stroke="#D3DEE2" stroke-width="3"><path d="M2 32h76M2 57h76M40 8v74M92 32h76M92 57h76M130 8v74"/></g><circle cx="66" cy="18" r="12" fill="#3FBF9C"/><use href="#tick" x="60" y="12" width="12" height="12"/><circle cx="156" cy="18" r="12" fill="#3FBF9C"/><use href="#tick" x="150" y="12" width="12" height="12"/><rect x="182" y="8" width="76" height="74" rx="7" fill="#0E4639"/><rect x="205" y="41" width="30" height="24" rx="4" fill="#F4B740"/><path d="M211 41v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#F4B740" stroke-width="4"/></svg></div>
+      <div class="rule"><h3>Set a limit on spending</h3><div><div class="meter"><i></i></div><p>At the limit, new tickets wait for you.</p></div></div>
+    </div>
+    <div class="record"><h3>Who did what, and when</h3><p class="why">Every step is written down as it happens, by people and by agents. This is the audit trail.</p><ol id="trail" aria-live="polite">
+      <li><span class="face p"><svg aria-hidden="true"><use href="#person"/></svg></span><div><b>Priya</b> <span class="what">asked for the change</span></div><time>09:02</time></li><li><span class="face"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><b>Agent</b> <span class="what">read 1 page and 2 tables</span></div><time>09:03</time></li><li><span class="face p"><svg aria-hidden="true"><use href="#person"/></svg></span><div><b>Sam</b> <span class="what">approved the plan</span></div><time>09:15</time></li><li><span class="face"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><b>Agent</b> <span class="what">built it and ran 3 tests</span></div><time>09:41</time></li></ol>
+      <div class="verdict" id="verdict"><p>No line has been altered</p><button type="button" id="tamper">Secretly edit a line</button></div></div>
+  </div>
+</section>
+
+<section class="band dark section"><h2 style="color:#fff">Tested first, then put back as it was</h2>
+  <p class="lede">Each change is applied to non-production, tested and undone, so the results are in front of you before you merge.</p>
+  <div class="trial motion">
+    <figure><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="10" y="10" width="280" height="150" rx="7" fill="#fff"/><path d="M10 17a7 7 0 0 1 7-7h266a7 7 0 0 1 7 7v27H10z" fill="#D3DEE2"/><path d="M103 10v150M196 10v150M10 82h280M10 121h280" stroke="#D3DEE2" stroke-width="3"/><g class="col"><path d="M197 10h86a7 7 0 0 1 7 7v27h-93z" fill="#3FBF9C"/><path d="M197 44h93v109a7 7 0 0 1-7 7h-86z" fill="#BFE9DC"/></g></svg><figcaption>Apply it<span>In your non-production database</span></figcaption></figure>
+    <figure><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="10" y="10" width="280" height="150" rx="7" fill="#fff"/><g stroke="#D3DEE2" stroke-width="9" stroke-linecap="round"><path d="M84 46h166M84 86h130M84 126h150"/></g><g class="tick" style="--d:.4"><circle cx="46" cy="46" r="15" fill="#3FBF9C"/><use href="#tick" x="38" y="38" width="16" height="16"/></g><g class="tick" style="--d:.9"><circle cx="46" cy="86" r="15" fill="#3FBF9C"/><use href="#tick" x="38" y="78" width="16" height="16"/></g><g class="tick" style="--d:1.4"><circle cx="46" cy="126" r="15" fill="#3FBF9C"/><use href="#tick" x="38" y="118" width="16" height="16"/></g></svg><figcaption>Test it<span>Counts, totals and your team&rsquo;s own checks</span></figcaption></figure>
+    <figure><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="10" y="10" width="280" height="150" rx="7" fill="#fff"/><path d="M10 17a7 7 0 0 1 7-7h266a7 7 0 0 1 7 7v27H10z" fill="#D3DEE2"/><path d="M103 10v150M196 10v150M10 82h280M10 121h280" stroke="#D3DEE2" stroke-width="3"/><g class="away"><path d="M197 10h86a7 7 0 0 1 7 7v27h-93z" fill="#3FBF9C"/><path d="M197 44h93v109a7 7 0 0 1-7 7h-86z" fill="#BFE9DC"/></g></svg><figcaption>Put it back<span>Until a person merges</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="band light section big" id="migration"><h2>Migrations that are redesigned, not copied across</h2>
+  <p class="lede">Mearewright maps the old system, plans a design that suits the new platform and checks that both give the same results.</p>
+  <div class="move motion" id="move">
+    <div class="heads" aria-hidden="true"><span class="was">The old system</span><span>Sources</span><span>Clean tables</span><span>Reports</span></div>
+    <svg viewBox="0 0 1100 400" role="img" aria-label="A tangled old system is redrawn as three clean layers: sources, clean tables and reports. The copies nobody needs are left out"><path class="oldl" d="M135 63L325 193 M135 63L515 208 M495 323L715 213 M495 323L145 193 M895 83L195 313 M325 193L775 353 M325 193L515 83 M715 213L1005 363 M195 313L975 253 M195 313L695 93 M975 253L515 83 M515 83L875 173 M775 353L895 83 M1005 363L515 208 M325 43L775 353 M695 93L495 323 M145 193L975 253 M515 208L875 173 M875 173L345 363 M345 363L715 213 M325 43L195 313"/><path class="newl" d="M190 63C320 63 345 108 475 108 M190 153C320 153 345 108 475 108 M190 153C320 153 345 198 475 198 M190 243C320 243 345 198 475 198 M190 243C320 243 345 288 475 288 M190 333C320 333 345 288 475 288 M625 108C755 108 780 108 910 108 M625 198C755 198 780 108 910 108 M625 198C755 198 780 198 910 198 M625 288C755 288 780 198 910 198 M625 288C755 288 780 288 910 288"/><g class="node" style="--x:-20px;--y:0px;--d:0.00s"><rect x="60" y="40" width="150" height="46" rx="6"/><path d="M74 57h70M74 71h40"/></g><g class="node" style="--x:-380px;--y:-170px;--d:0.04s"><rect x="420" y="300" width="150" height="46" rx="6"/><path d="M434 317h93M434 331h57"/></g><g class="node" style="--x:-780px;--y:160px;--d:0.07s"><rect x="820" y="60" width="150" height="46" rx="6"/><path d="M834 77h116M834 91h74"/></g><g class="node" style="--x:-210px;--y:140px;--d:0.11s"><rect x="250" y="170" width="150" height="46" rx="6"/><path d="M264 187h89M264 201h46"/></g><g class="node" style="--x:-165px;--y:-105px;--d:0.14s"><rect x="640" y="190" width="150" height="46" rx="6"/><path d="M654 207h112M654 221h63"/></g><g class="node" style="--x:355px;--y:-115px;--d:0.18s"><rect x="120" y="290" width="150" height="46" rx="6"/><path d="M134 307h85M134 321h80"/></g><g class="node" style="--x:-425px;--y:35px;--d:0.21s"><rect x="900" y="230" width="150" height="46" rx="6"/><path d="M914 247h108M914 261h52"/></g><g class="node" style="--x:470px;--y:25px;--d:0.25s"><rect x="440" y="60" width="150" height="46" rx="6"/><path d="M454 77h81M454 91h69"/></g><g class="node" style="--x:210px;--y:-155px;--d:0.28s"><rect x="700" y="330" width="150" height="46" rx="6"/><path d="M714 347h104M714 361h41"/></g><g class="node" style="--x:-20px;--y:-75px;--d:0.32s"><rect x="930" y="340" width="150" height="46" rx="6"/><path d="M944 357h77M944 371h58"/></g><g class="node spare" style="--x:0px;--y:30px;--d:0.35s"><rect x="250" y="20" width="150" height="46" rx="6"/><path d="M264 37h100M264 51h75"/></g><g class="node spare" style="--x:0px;--y:30px;--d:0.39s"><rect x="620" y="70" width="150" height="46" rx="6"/><path d="M634 87h73M634 101h47"/></g><g class="node spare" style="--x:0px;--y:30px;--d:0.42s"><rect x="70" y="170" width="150" height="46" rx="6"/><path d="M84 187h96M84 201h64"/></g><g class="node spare" style="--x:0px;--y:30px;--d:0.46s"><rect x="440" y="185" width="150" height="46" rx="6"/><path d="M454 202h119M454 216h81"/></g><g class="node spare" style="--x:0px;--y:30px;--d:0.49s"><rect x="800" y="150" width="150" height="46" rx="6"/><path d="M814 167h92M814 181h53"/></g><g class="node spare" style="--x:0px;--y:30px;--d:0.53s"><rect x="270" y="340" width="150" height="46" rx="6"/><path d="M284 357h115M284 371h70"/></g></svg>
+    <p class="note">In this picture 16 pieces become 10: copies nobody needs are left out, and steps that can run side by side do.</p>
+    <div class="same"><p>The same question, asked of both</p><dl>
+      <div><dt>Rows</dt><dd><span>18,402</span><b><svg aria-hidden="true"><use href="#tick"/></svg><span class="sr">is the same as</span></b><span>18,402</span></dd></div>
+      <div><dt>Total</dt><dd><span>48,129.50</span><b><svg aria-hidden="true"><use href="#tick"/></svg><span class="sr">is the same as</span></b><span>48,129.50</span></dd></div></dl>
+      <button type="button" class="btn line" id="flip">Show the old system</button></div>
+  </div>
+  <h3 class="sub">A large migration starts as one ticket</h3>
+  <p class="lede">It suggests how to divide the work and you approve the split. Parts that do not depend on each other are built at the same time.</p>
+  <div class="pic motion">
+    <svg class="wide" viewBox="0 0 1100 330" role="img" aria-label="One large ticket becomes seven smaller ones, finished in order until the whole is in place">
+      <rect x="4" y="85" width="212" height="160" rx="9" fill="#13202A"/><text x="110" y="156" font-size="22" font-weight="600" fill="#fff" text-anchor="middle">Move the old</text><text x="110" y="186" font-size="22" font-weight="600" fill="#fff" text-anchor="middle">warehouse</text>
+      <g fill="none" stroke="#54707F" stroke-width="3"><path d="M216 165h64M434 165C470 165 460 75 500 75M434 165C470 165 460 255 500 255M654 75C700 75 680 165 720 165M654 255C700 255 680 165 720 165M654 75h66M654 255h66M874 75C914 75 900 165 936 165M874 165h62M874 255C914 255 900 165 936 165"/></g>
+      <g stroke="#13202A" stroke-width="3" fill="#fff"><rect class="part" style="--d:0" x="280" y="130" width="154" height="70" rx="8"/><rect class="part" style="--d:.9" x="500" y="40" width="154" height="70" rx="8"/><rect class="part" style="--d:1.5" x="500" y="220" width="154" height="70" rx="8"/><rect class="part" style="--d:2.5" x="720" y="40" width="154" height="70" rx="8"/><rect class="part" style="--d:3.1" x="720" y="130" width="154" height="70" rx="8"/><rect class="part" style="--d:3.7" x="720" y="220" width="154" height="70" rx="8"/><rect class="part" style="--d:4.8" x="936" y="130" width="160" height="70" rx="8"/></g>
+      <g font-size="19" font-weight="500" fill="#13202A"><text x="298" y="172">Map</text><text x="518" y="82">Sources</text><text x="518" y="262">Set-up</text><text x="738" y="82">Customers</text><text x="738" y="172">Balances</text><text x="738" y="262">Reports</text><text x="954" y="172">Proof</text></g>
+      <g fill="none" stroke="#11705A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="ptick" style="--d:0" d="M400 166l7 7 13-16"/><path class="ptick" style="--d:.9" d="M620 76l7 7 13-16"/><path class="ptick" style="--d:1.5" d="M620 256l7 7 13-16"/><path class="ptick" style="--d:2.5" d="M840 76l7 7 13-16"/><path class="ptick" style="--d:3.1" d="M840 166l7 7 13-16"/><path class="ptick" style="--d:3.7" d="M840 256l7 7 13-16"/><path class="ptick" style="--d:4.8" d="M1060 166l7 7 13-16"/></g>
+    </svg>
+    <svg class="narrow" viewBox="0 0 330 520" role="img" aria-label="One large ticket becomes smaller ones, finished in order until the whole is in place">
+      <rect x="45" y="4" width="240" height="84" rx="9" fill="#13202A"/><text x="165" y="53" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Move the old warehouse</text><path d="M165 88V470" stroke="#54707F" stroke-width="3"/>
+      <g stroke="#13202A" stroke-width="3" fill="#fff"><rect class="part" style="--d:0" x="45" y="116" width="240" height="60" rx="8"/><rect class="part" style="--d:1" x="45" y="200" width="240" height="60" rx="8"/><rect class="part" style="--d:2" x="45" y="284" width="240" height="60" rx="8"/><rect class="part" style="--d:3" x="45" y="368" width="240" height="60" rx="8"/><rect class="part" style="--d:4" x="45" y="452" width="240" height="60" rx="8"/></g>
+      <g font-size="19" font-weight="500" fill="#13202A"><text x="66" y="152">Map</text><text x="66" y="236">Sources</text><text x="66" y="320">Customers</text><text x="66" y="404">Reports</text><text x="66" y="488">Proof</text></g>
+      <g fill="none" stroke="#11705A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="ptick" style="--d:0" d="M245 146l7 7 13-16"/><path class="ptick" style="--d:1" d="M245 230l7 7 13-16"/><path class="ptick" style="--d:2" d="M245 314l7 7 13-16"/><path class="ptick" style="--d:3" d="M245 398l7 7 13-16"/><path class="ptick" style="--d:4" d="M245 482l7 7 13-16"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band dark section"><h2 style="color:#fff">Works with the tools you already run</h2>
+  <dl class="works">
+    <div><dt>Tickets come from</dt><dd><span>Azure DevOps</span> <span>Jira</span></dd></div>
+    <div><dt>It reads</dt><dd><span>Confluence</span> <span>Azure DevOps wiki</span></dd></div>
+    <div><dt>It builds on</dt><dd><span>Microsoft Fabric</span> <span>SQL Server</span> <span>Azure SQL</span> <span>Azure Synapse</span> <span>Databricks</span></dd></div>
+    <div><dt>Pull requests go to</dt><dd><span>Azure Repos</span> <span>GitHub</span> <span>GitLab</span> <span>Bitbucket</span></dd></div>
+  </dl>
+  <p class="more"><a href="/integrations/">See how far each one has been proved, and what it needs from you</a></p>
+</section>
+
+<section class="band light section talk"><h2>See it on one of your own tickets</h2>
+  <p class="lede">Mearewright is in development, with early access for data teams in regulated firms.</p>
+  <p class="actions"><a class="btn main" href="mailto:hello@mearewright.com?subject=See%20Mearewright">Ask for a demo</a><a class="btn line" href="/docs/security/">Read how it is kept secure</a></p>
+</section>
 </main>
-<footer>
-  <span>&copy; 2026 Mearewright</span>
-  <span>Said &ldquo;meer-right&rdquo;: a mere is a boundary, a wright is a maker.</span>
-</footer>
+
+<footer class="band dark"><div><span>&copy; 2026 Mearewright. <a href="mailto:hello@mearewright.com">hello@mearewright.com</a></span><span>Said &ldquo;meer-right&rdquo;: a mere is a boundary, a wright is a maker.</span><span>Every name and figure in the pictures is made up.</span></div></footer>
+
+<style>
+.lens { transform: translate(120px, 92px); } .scene.on .lens { animation: lens 3.4s ease-in-out both; }
+@keyframes lens { 0% { transform: translate(120px, 92px); } 35% { transform: translate(226px, 122px); } 65% { transform: translate(132px, 178px); } 100% { transform: translate(222px, 214px); } }
+</style>
+<script>
+(function () {
+  var stage = document.getElementById("stage"), scenes = stage.querySelectorAll(".scene"), rail = stage.querySelectorAll(".rail li");
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches, pause = document.getElementById("pause");
+  var lasts = [4600, 6000, 10400, 4800, 6000, 5200], step = 0, timer = 0, playing = !still, seen = false;
+  var icon = { pause: "M5 3h3.4v14H5zM11.6 3H15v14h-3.4z", play: "M5 2.6 16.5 10 5 17.4z" };
+  function show(n) {
+    step = n; stage.dataset.step = n;
+    scenes.forEach(function (s) { s.classList.toggle("on", +s.dataset.s === n); });
+    rail.forEach(function (li, i) { li.classList.toggle("now", i === n); li.classList.toggle("past", i < n);
+      if (i === n) li.firstChild.setAttribute("aria-current", "step"); else li.firstChild.removeAttribute("aria-current"); });
+    stage.querySelectorAll(".decide button").forEach(function (b) { b.classList.remove("done"); });
+    next();
+  }
+  function decided(b) { b.classList.add("done"); clearTimeout(timer); timer = setTimeout(function () { show(+b.dataset.go); }, still ? 0 : 520); }
+  function next() {
+    clearTimeout(timer); stage.classList.toggle("running", playing && seen);
+    if (!playing || !seen) return;
+    timer = setTimeout(function () { var b = scenes[step].querySelector(".decide button"); if (b) decided(b); else show((step + 1) % 6); }, lasts[step]);
+  }
+  function set(on) { playing = on; pause.setAttribute("aria-label", on ? "Pause the animation" : "Play the animation");
+    pause.querySelector("path").setAttribute("d", on ? icon.pause : icon.play);
+    document.querySelectorAll(".motion").forEach(function (m) { m.classList.toggle("live", on && !still && m.dataset.near === "1"); }); next(); }
+  stage.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () {
+    if (b.closest(".decide")) decided(b); else { set(false); show(+b.dataset.go); } }); });
+  pause.addEventListener("click", function () { set(!playing); });
+  // the question: the same ticket, two answers, two counts
+  var ask = document.getElementById("ask"), said = document.getElementById("answer");
+  ask.querySelectorAll("[data-a]").forEach(function (b) { b.addEventListener("click", function () { var n = 0;
+    ask.querySelectorAll("[data-a]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    ask.querySelectorAll(".result li").forEach(function (li) { var yes = li.dataset[b.dataset.a] === "1"; if (yes) n++; li.classList.toggle("yes", yes); });
+    said.textContent = n + " of 10 accounts. Your answer is kept with the ticket."; }); });
+  // the migration picture: it redraws itself until the visitor takes over
+  var move = document.getElementById("move"), flip = document.getElementById("flip"), mine = false;
+  function redraw(on) { move.classList.toggle("moved", on); flip.textContent = on ? "Show the old system" : "Show the new design"; }
+  flip.addEventListener("click", function () { mine = true; redraw(!move.classList.contains("moved")); });
+  redraw(still); if (!still) setInterval(function () { if (!mine && move.classList.contains("live")) redraw(!move.classList.contains("moved")); }, 4600);
+  // the governance board: a control that is used writes a line in the record, and a changed line is found out
+  var gov = document.getElementById("gov"), trail = document.getElementById("trail"), verdict = document.getElementById("verdict"), stop = document.getElementById("stop"), tamper = document.getElementById("tamper");
+  function record(what) { var li = trail.querySelector(".p").closest("li").cloneNode(true); li.className = "new"; li.querySelector("b").textContent = "You"; li.querySelector(".what").textContent = what; li.querySelector("time").textContent = "just now"; trail.appendChild(li);
+    if (trail.children.length > 5) trail.removeChild(trail.firstElementChild); }
+  stop.addEventListener("click", function () { if (verdict.classList.contains("bad")) tamper.click(); var off = gov.classList.toggle("stopped"); stop.lastElementChild.textContent = off ? "Let them work again" : "Stop the agents"; record(off ? "stopped all agent work" : "let the agents work again"); });
+  var edited = null;
+  tamper.addEventListener("click", function () { var bad = verdict.classList.toggle("bad"), what;
+    if (bad) { edited = trail.children[1]; what = edited.querySelector(".what"); edited.dataset.was = what.textContent; what.textContent = "did nothing at all"; var old = document.createElement("del"); old.textContent = edited.dataset.was; edited.children[1].appendChild(old); edited.classList.add("bad"); }
+    else { edited.querySelector(".what").textContent = edited.dataset.was; edited.querySelector("del").remove(); edited.classList.remove("bad", "new"); }
+    verdict.firstElementChild.textContent = bad ? "Caught: this line was edited" : "No line has been altered"; tamper.textContent = bad ? "Put it back" : "Secretly edit a line"; });
+  // nothing moves while it is off the screen
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.target === stage) { seen = e.isIntersecting; next(); }
+    else { e.target.dataset.near = e.isIntersecting ? "1" : ""; e.target.classList.toggle("live", e.isIntersecting && playing && !still); } }); }, { threshold: .2 });
+  io.observe(stage); document.querySelectorAll(".motion").forEach(function (m) { io.observe(m); });
+  set(playing);
+})();
+</script>
 </body>
 </html>

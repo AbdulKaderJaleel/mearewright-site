@@ -1,8 +1,6 @@
-/* Mearewright documentation: the brand's ink, light and stake green on Material for MkDocs. Plex is served by the
+/* Mearewright documentation: the brand's ink, light and stake green on Material for MkDocs. Familjen Grotesk is served by the
    site itself (/fonts), the same files the home page uses, so no outside font host is called. */
-@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Familjen"; src: url("/fonts/familjen.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
   --md-primary-fg-color: #13202A;
@@ -12,7 +10,7 @@
   --md-accent-fg-color: #0B7A63;
   --md-accent-fg-color--transparent: rgba(11, 122, 99, .1);
   --md-typeset-a-color: #0B7A63;
-  --md-text-font: "Plex";
+  --md-text-font: "Familjen";
   --md-code-font: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-md-color-scheme="slate"] {
