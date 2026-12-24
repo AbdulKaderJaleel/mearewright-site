@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mearewright.com/sitemap.xml
+Sitemap: https://mearewright.com/docs/sitemap.xml
